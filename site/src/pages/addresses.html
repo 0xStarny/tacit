@@ -19,7 +19,7 @@
             <p class="box-hint">Each address starts with zeros and comes as a token you use once to deploy any contract there, on Ethereum.</p>
             <dl class="rows">
               <div><dt>Leading zeros <button type="button" class="qi" aria-label="About leading zeros" data-tip="The more zeros an address starts with, the rarer it is. Each count on sale gets its own choice once the list loads."></button></dt>
-                <dd><span class="seg opts" data-role="zeros"><button type="button" data-v="all" aria-pressed="true">All</button></span></dd></div>
+                <dd><span class="seg opts"><button type="button" data-v="all" aria-pressed="true">All</button></span></dd></div>
             </dl>
             <input class="search" type="search" placeholder="Search the addresses" aria-label="Search the addresses" spellcheck="false">
             <div class="empty">
@@ -62,12 +62,12 @@
               <div><dt>Selling <button type="button" class="qi" aria-label="About selling" data-tip="List a card you hold at a price in TAC, ETH or both, for 1, 3, 7 or 30 days. Only the wallet that listed it can take it off sale."></button></dt><dd>1% fee on a sale</dd></div>
             </dl>
             <div class="sh-acts">
-              <button type="button" class="btn btn-line" data-role="sell">Sell a card</button>
-              <button type="button" class="btn btn-line" data-role="mine">Your cards</button>
+              <button type="button" class="btn btn-line" data-open="sell">Sell a card</button>
+              <button type="button" class="btn btn-line" data-open="mine">Your cards</button>
             </div>
           </div>
         </div>
-        <div class="box-sub" data-kind-sub="nft" hidden><span>Missing a collection?</span><button type="button" class="link" data-role="ask">Ask for it</button></div>
+        <div class="box-sub" data-kind-sub="nft" hidden><span>Missing a collection?</span><button type="button" class="link" data-open="ask">Ask for it</button></div>
       </div>
 
       <!-- FACE: the sale whose biggest buyer wins 0x...FACE -->
@@ -93,7 +93,7 @@
           </div>
           <button type="button" class="btn go" data-out="Sign in to buy" data-in="Review buy" data-review-title="Buy in the FACE sale" data-action="Buy">Sign in to buy</button>
         </div>
-        <div class="box-sub"><button type="button" class="link" data-role="board">Leaderboard</button><button type="button" class="link" data-role="claim">Your buys</button></div>
+        <div class="box-sub"><button type="button" class="link" data-open="board">Leaderboard</button><button type="button" class="link" data-open="claim">Your buys</button></div>
       </div>
     </div>
   </div>

@@ -45,12 +45,10 @@
     T().assetBtn(a1, one);
     f2.hidden = !pair;
     if (pair) { a2.dataset.chain = F.priv ? 'Private pool' : 'Ethereum'; T().assetBtn(a2, F.priv ? F.b : 'tac'); }
-    $('.fld-l', f1).textContent = pair ? 'You put in' : 'You put in';
     fill($('[data-role="quick"]', f1), QUICK[one] || []);
     setRp(asRp, F.priv
-      ? [['exit', `tETH and ${T().assets[F.b]?.sym || ''}`.replace(/^tETH and (SPX)$/, '$&'), 'Out of the farm and the pool, private'], ['lp', 'Keep it as liquidity', 'Unbond: a private LP note, still earning swap fees']]
+      ? [['exit', F.name, 'Out of the farm and the pool, private'], ['lp', 'Keep it as liquidity', 'Unbond: a private LP note, still earning swap fees']]
       : [['both', 'ETH and TAC'], ['eth', 'ETH', 'The TAC half is swapped'], ['tac', 'TAC', 'The ETH half is swapped']]);
-    if (k === 'spx-tac') { const c = JSON.parse(asRp.dataset.choices); c[0][1] = 'SPX and TAC'; asRp.dataset.choices = JSON.stringify(c); guard = true; T().setChoice(asRp, asRp.dataset.value); guard = false; }
     $('[data-role="as-tip"]', fm).dataset.tip = F.priv
       ? 'Exit takes your share out of the farm and the pool. Keeping it as liquidity unbonds it from the farm only. Harvest first: rewards not yet claimed are given up when you leave.'
       : 'ETH or TAC alone swaps the other half on the way out.';
@@ -92,7 +90,7 @@
     goText($('.go', mk), out ? 'Sign in to withdraw' : 'Sign in to add liquidity', 'Review', out ? 'Withdraw' : 'Add liquidity');
   });
 
-  /* ---------- swap fees, stake, providers, rewards ---------- */
+  /* ---------- swap fees, stake, providers ---------- */
   const lp = $('[data-role="lp"]');
   const lpTok = $('[data-role="lp-tok"]', lp), lpWith = $('[data-role="lp-with"]', lp), lpA = $('[data-role="lp-a"]', lp);
   function lpSync() {
@@ -202,7 +200,7 @@
     const { page: pk, view: v, q } = e.detail;
     if (pk !== 'defi') return;
     view = v;
-    const want = q?.get('p') || q?.get('s') || q?.get('m');
+    const want = q?.get('p') || q?.get('s');
     if (want) pick[v] = want;
     SYNC[v]?.();
     mark();

@@ -7,6 +7,7 @@
   const pct = (x, d = 1) => (isFinite(x) ? (x * 100).toFixed(d).replace(/\.0+$/, '') + '%' : 'None');
   const usd = (x) => (isFinite(x) && x > 0 ? '$' + T().fmtUsd(x) : 'None');
   const fmt = (x) => T().fmtNum(x);
+  let loaded = false;   /* the price read has finished: a price still missing reads Unavailable, not Loading */
 
   /* each market's terms, as deployed (CollateralEngine for BTC, TacVaults for TAC) */
   const MARKET = {
@@ -135,7 +136,9 @@
       $('[data-role="free"]', act).textContent = `${fmt(free)} TAC`;
       $('[data-role="back"]', act).textContent = `${fmt(now.coll)} TAC`;
       $('[data-role="min"]', pos).textContent = `${m.min[debtId]} ${sym}`;
-      $('[data-role="sells"]', pos).textContent = `Where ${sym} trades`;
+      const sells = $('[data-role="sells"]', pos);
+      sells.textContent = `Where ${sym} trades`;
+      sells.href = debtId === 'tace' ? '#/defi/market?p=tace-eth' : '#/defi/market?p=tacd-usdc';
     }
 
     /* the panel: now, and what the loan becomes */
@@ -266,7 +269,6 @@
     });
   }
 
-  let loaded = false;
   document.addEventListener('tacit:prices', () => { loaded = true; both(); });
   document.addEventListener('tacit:session', both);
   document.addEventListener('tacit:view', (e) => { if (e.detail.page === 'borrow') both(); });

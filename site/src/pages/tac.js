@@ -137,7 +137,7 @@
   const OPEN = {
     orders: () => T().dialog('Your orders', T().session.in
       ? `<div class="empty">${ART}<b>Your orders load from tacit.finance</b><p>Limit orders on Ethereum and on the Bitcoin order book, with what has filled. Cancel one any time; an expired one waits for you to reclaim it. This preview has no data feed.</p></div>`
-      : `<div class="empty">${ART}<b>Sign in to see your orders</b><p>Limit orders on Ethereum and on the Bitcoin order book, with what has filled.</p><button type="button" class="btn" data-sign>Sign in</button></div>`),
+      : `<div class="empty">${ART}<b>Sign in to see your orders</b><p>Limit orders on Ethereum and on the Bitcoin order book, with what has filled.</p><button type="button" class="btn btn-ink btn-sm" data-sign>Sign in</button></div>`),
   };
   page.addEventListener('click', (e) => {
     const b = e.target.closest('[data-open]');

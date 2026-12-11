@@ -5,7 +5,7 @@
     <div class="side">
       <div class="box bw-pos" data-view="btc" data-market="btc">
         <div class="box-head"><span class="box-t">Your loan <button type="button" class="qi" aria-label="About this panel" data-tip="What you have borrowed against BTC now, and what it becomes once the box on the right is signed."></button></span><span class="box-end bw-state" data-role="state">No loan yet</span></div>
-        <div class="box-body bw-room" data-role="room">
+        <div class="box-body bw-room">
           <div class="bw-room-top"><span class="fld-l">Room before liquidation <button type="button" class="qi" aria-label="About this gauge" data-tip="How far the BTC price can fall before the loan can be liquidated. Adding BTC or repaying moves the line left."></button></span><b class="bw-room-v" data-role="room-v">None</b></div>
           <div class="bw-room-bar" aria-hidden="true"><i class="bw-room-red" data-role="room-red"></i><i class="bw-room-ok" data-role="room-ok"></i></div>
           <div class="bw-room-foot"><span data-role="room-l">Liquidation price</span><span data-role="room-r">Price now</span></div>
@@ -36,7 +36,7 @@
             <div><dt>Interest <button type="button" class="qi" aria-label="About interest" data-tip="The stability fee is off. Governance can turn it on, capped at about 37% a year."></button></dt><dd>None today</dd></div>
             <div><dt>Bond <button type="button" class="qi" aria-label="About the bond" data-tip="An escrow in wstETH worth at least 1.5 times the lock makes spending the locked BTC a loss: a lock spent without a redeem can be slashed. Anyone may fund it."></button></dt><dd>1.5x the lock, in wstETH</dd></div>
             <div><dt>Smallest lock</dt><dd class="n">0.0001 BTC</dd></div>
-            <div><dt>Price <button type="button" class="qi" aria-label="About the price" data-tip="The loan reads BTC/USD from Chainlink, checked against a second source. This preview uses public market prices instead." data-role="px-tip"></button></dt><dd class="n" data-role="px">Loading</dd></div>
+            <div><dt>Price <button type="button" class="qi" aria-label="About the price" data-tip="The loan reads BTC/USD from Chainlink, checked against a second source. This preview uses public market prices instead."></button></dt><dd class="n" data-role="px">Loading</dd></div>
           </dl>
         </div>
         <div class="box-sub"><button type="button" class="link" data-open="loans">Your loans</button><button type="button" class="link" data-open="how-btc">How it works</button></div>
@@ -44,7 +44,7 @@
 
       <div class="box bw-pos" data-view="tac" data-market="tac" hidden>
         <div class="box-head"><span class="box-t">Your vault <button type="button" class="qi" aria-label="About this panel" data-tip="What you have borrowed against TAC now, and what it becomes once the box on the right is signed."></button></span><span class="box-end bw-state" data-role="state">No vault yet</span></div>
-        <div class="box-body bw-room" data-role="room">
+        <div class="box-body bw-room">
           <div class="bw-room-top"><span class="fld-l">Room before liquidation <button type="button" class="qi" aria-label="About this gauge" data-tip="How far the TAC price can fall before the vault is auctioned. Amber is where it is open to redemption first."></button></span><b class="bw-room-v" data-role="room-v">None</b></div>
           <div class="bw-room-bar" aria-hidden="true"><i class="bw-room-red" data-role="room-red"></i><i class="bw-room-amb" data-role="room-amb"></i><i class="bw-room-ok" data-role="room-ok"></i></div>
           <div class="bw-room-foot"><span data-role="room-l">Liquidation price</span><span data-role="room-r">Price now</span></div>
@@ -84,7 +84,7 @@
             <div><dt>Price <button type="button" class="qi" aria-label="About the price" data-tip="The vault reads TAC from its pools over several hours, so a brief dip does not liquidate you. This preview uses public market prices instead."></button></dt><dd class="n" data-role="px">Loading</dd></div>
           </dl>
         </div>
-        <div class="box-sub"><button type="button" class="link" data-open="vault">Your vault</button><a href="#/defi/market" data-role="sells">Where TACD trades</a><button type="button" class="link" data-open="how-tac">How it works</button></div>
+        <div class="box-sub"><button type="button" class="link" data-open="vault">Your vault</button><a href="#/defi/market?p=tacd-usdc" data-role="sells">Where TACD trades</a><button type="button" class="link" data-open="how-tac">How it works</button></div>
       </div>
     </div>
 
@@ -133,7 +133,7 @@
               <div><dt>Your locks</dt><dd data-role="locks">Sign in to see them</dd></div>
             </dl>
           </div>
-          <div class="ltv" data-role="ltv" data-max="0.6667" data-liq="0.7692" data-warn="0.5714" data-span="1">
+          <div class="ltv" data-role="ltv" data-span="1">
             <div class="ltv-top"><span class="fld-l">Loan to value <button type="button" class="qi" aria-label="About loan to value" data-tip="The debt as a share of what your collateral is worth. The line is the most you can borrow; red is where liquidation starts."></button></span><span><span class="ltv-risk" data-role="risk"></span> <b class="ltv-v" data-role="ltv-v">0%</b></span></div>
             <div class="ltv-track"><div class="ltv-zones" aria-hidden="true"><i style="width:57.14%"></i><i class="warn" style="width:19.78%"></i><i class="liq" style="flex:1"></i></div><div class="ltv-fill" data-role="fill" aria-hidden="true"></div><span class="ltv-mark" style="left:66.67%" aria-hidden="true"></span><input type="range" class="ltv-in" data-role="ltv-in" min="0" max="1000" value="0" style="width:66.67%" aria-label="Loan to value, up to the maximum"></div>
             <div class="ltv-foot" aria-hidden="true"><span style="left:0">0%</span><span class="to" style="left:66.67%">Max 66.7%</span><span class="liq" style="left:76.92%">76.9%</span></div>
@@ -189,7 +189,7 @@
               <div class="fld-bot"><span class="fld-chips"><button type="button" data-part=".25">25%</button><button type="button" data-part=".5">50%</button><button type="button" data-part=".75">75%</button><button type="button" data-part="1">Max</button></span><span class="fld-usd"></span></div>
             </div>
           </div>
-          <div class="ltv" data-role="ltv" data-max="0.2857" data-liq="0.5" data-warn="0.25" data-span="0.6">
+          <div class="ltv" data-role="ltv" data-span="0.6">
             <div class="ltv-top"><span class="fld-l">Loan to value <button type="button" class="qi" aria-label="About loan to value" data-tip="The debt as a share of what your TAC is worth. The line is the most you can borrow; amber is open to redemption, red is where auctions start."></button></span><span><span class="ltv-risk" data-role="risk"></span> <b class="ltv-v" data-role="ltv-v">0%</b></span></div>
             <div class="ltv-track"><div class="ltv-zones" aria-hidden="true"><i style="width:41.67%"></i><i class="warn" style="width:41.67%"></i><i class="liq" style="flex:1"></i></div><div class="ltv-fill" data-role="fill" aria-hidden="true"></div><span class="ltv-mark" style="left:47.62%" aria-hidden="true"></span><input type="range" class="ltv-in" data-role="ltv-in" min="0" max="1000" value="0" style="width:47.62%" aria-label="Loan to value, up to the maximum"></div>
             <div class="ltv-foot" aria-hidden="true"><span style="left:0">0%</span><span class="red" style="left:41.67%">25%</span><span class="to" style="left:47.62%">Max 28.6%</span><span class="liq" style="left:83.33%">50%</span></div>

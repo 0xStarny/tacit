@@ -1,5 +1,11 @@
-"""Assemble site/index.html from src/page.html and src/sections/<key>.html, and bundle section CSS and JS.
+"""Assemble site/index.html and its two bundles from src/.
 
+    src/page.html          the shell: head, nav, landing and app slots, footer, scripts
+    src/landing/<key>.*    one landing section per key (html, optional css and js), in LANDING order,
+                           after the shared kits in KITS
+    src/pages/<key>.*      one app page per key (html, optional css and js), in PAGES order
+
+Writes index.html, assets/landing.{css,js} and assets/pages.{css,js}. Never edit those by hand.
 Run from anywhere: python site/build.py
 """
 import re
@@ -8,75 +14,54 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
-SECTIONS = ["hero", "actions", "privacy", "assets", "how", "verify", "build", "footer"]
-LABELS = {"hero": "Hero", "actions": "Product", "privacy": "Privacy", "assets": "Assets", "how": "How it works", "verify": "Verify", "build": "Build", "footer": "Footer"}
-# five art directions: variant N of every section belongs to direction N (src/sections/<key>/v<N>.*, src/directions/d<N>.*)
-DIRECTIONS = 9
-# the client keeps only these two (2026-12-11); the other proposals stay in the repo, out of the page
-KEEP = (6, 7)
-# sections that show other proposals than KEEP (new rounds asked by the client; older files stay in the repo)
-SHOW = {"hero": (6, 7, 10, 11), "actions": (6, 7, 10, 11, 12), "how": (10, 11), "verify": (10, 11)}
-# the proposal each section opens on (the client's picks)
-DEFAULTS = {"hero": 6, "actions": 11, "privacy": 6, "assets": 7, "how": 11, "verify": 10, "build": 6, "footer": 6}
-# directions shown by name in the switcher (layouts after these sites, in the app's own look)
-NAMES = {6: "Arcium", 7: "Zama"}
-# app pages, each one <section class="page" data-page="<key>"> in src/pages/<key>.html (+ optional .css and .js)
+
+# shared layout helpers, loaded before the sections that use them
+KITS = ["kit-panel", "kit-frame"]
+# landing sections, top to bottom; each file's root is <div class="v"> inside <section id="<key>">
+LANDING = ["hero", "actions", "privacy", "assets", "how", "verify", "build", "footer"]
+# app pages; each file is <section class="page" data-page="<key>"> and is shown by the hash router in assets/app.js
 PAGES = ["portfolio", "swap", "shield", "bridge", "defi", "borrow", "tac", "etch", "addresses", "build", "assets", "help", "missing"]
 
 
-def main() -> None:
-    page = (SRC / "page.html").read_text(encoding="utf-8")
+def read(path: Path) -> str | None:
+    return path.read_text(encoding="utf-8").strip() if path.exists() else None
+
+
+def bundle(folder: Path, keys: list[str], wrap=None) -> tuple[list[str], list[str], list[str]]:
     html, css, js = [], [], []
-    for n in KEEP:
-        for ext, out in ((".css", css), (".js", js)):
-            f = SRC / "directions" / f"d{n}{ext}"
-            if f.exists():
-                out.append(f"/* ---- direction {n} ---- */\n" + f.read_text(encoding="utf-8").strip())
-    for key in SECTIONS:
-        folder = SRC / "sections" / key
-        parts = []
-        for n in SHOW.get(key, KEEP):
-            h, c, j = folder / f"v{n}.html", folder / f"v{n}.css", folder / f"v{n}.js"
-            if h.exists():
-                t = h.read_text(encoding="utf-8").strip()
-                if n in NAMES and "data-name=" not in t.split(">", 1)[0]:
-                    t = t.replace(f'data-v="{n}"', f'data-v="{n}" data-name="{NAMES[n]}"', 1)
-                parts.append(f"<!-- {key} v{n} -->\n" + t)
-            if c.exists():
-                css.append(f"/* ---- {key} v{n} ---- */\n" + c.read_text(encoding="utf-8").strip())
-            if j.exists():
-                js.append(f"/* ---- {key} v{n} ---- */\n" + j.read_text(encoding="utf-8").strip())
-        if not parts:
-            # nothing new yet: the earlier proposals stand in, so the page is never empty
-            old = SRC / "_old" / key
-            for ext, out in ((".css", css), (".js", js)):
-                if old.with_suffix(ext).exists():
-                    out.append(f"/* ---- {key} (earlier) ---- */\n" + old.with_suffix(ext).read_text(encoding="utf-8").strip())
-            if old.with_suffix(".html").exists():
-                html.append(f"<!-- section: {key} (earlier) -->\n" + old.with_suffix(".html").read_text(encoding="utf-8").strip())
-            continue
-        html.append(f'<!-- section: {key} -->\n<section class="sec" id="{key}" data-section="{key}" data-label="{LABELS[key]}" data-default="{DEFAULTS.get(key, 1)}">\n'
-                    + "\n\n".join(parts) + "\n</section>")
-    phtml, pcss, pjs = [], [], []
-    for key in PAGES:
-        base = SRC / "pages" / key
-        h, c, j = base.with_suffix(".html"), base.with_suffix(".css"), base.with_suffix(".js")
-        if h.exists():
-            phtml.append(f"<!-- page: {key} -->\n" + h.read_text(encoding="utf-8").strip())
-        if c.exists():
-            pcss.append(f"/* ---- {key} ---- */\n" + c.read_text(encoding="utf-8").strip())
-        if j.exists():
-            pjs.append(f"/* ---- {key} ---- */\n" + j.read_text(encoding="utf-8").strip())
-    out = page.replace("<!-- sections -->", "\n\n".join(html)).replace("<!-- pages -->", "\n\n".join(phtml))
+    for key in keys:
+        h, c, j = (read(folder / f"{key}{ext}") for ext in (".html", ".css", ".js"))
+        if h is not None:
+            html.append(wrap(key, h) if wrap else f"<!-- {key} -->\n{h}")
+        if c is not None:
+            css.append(f"/* ---- {key} ---- */\n{c}")
+        if j is not None:
+            js.append(f"/* ---- {key} ---- */\n{j}")
+    return html, css, js
+
+
+def main() -> None:
+    page = read(SRC / "page.html")
+    _, kcss, kjs = bundle(SRC / "landing", KITS)
+    lhtml, lcss, ljs = bundle(SRC / "landing", LANDING,
+                              lambda k, h: f'<!-- {k} -->\n<section class="sec" id="{k}">\n{h}\n</section>')
+    phtml, pcss, pjs = bundle(SRC / "pages", PAGES)
+
+    out = page.replace("<!-- sections -->", "\n\n".join(lhtml)).replace("<!-- pages -->", "\n\n".join(phtml))
+    # cache-bust the local CSS and JS on every build
     stamp = str(int(time.time()))
-    out = re.sub(r'((?:href|src)="assets/[\w./-]+\.(?:css|js))"', lambda m: m.group(1) + "?v=" + stamp + '"', out)
-    (ROOT / "index.html").write_text(out, encoding="utf-8")
-    (ROOT / "assets" / "sections.css").write_text("\n\n".join(css) + "\n", encoding="utf-8")
-    (ROOT / "assets" / "sections.js").write_text("\n\n".join(js) + "\n", encoding="utf-8")
-    (ROOT / "assets" / "pages.css").write_text("\n\n".join(pcss) + "\n", encoding="utf-8")
-    (ROOT / "assets" / "pages.js").write_text("\n\n".join(pjs) + "\n", encoding="utf-8")
-    print(f"pages: {len(phtml)} of {len(PAGES)}")
-    print(f"index.html: {len(html)} sections, {sum(len(x) for x in css)} chars css, {sum(len(x) for x in js)} chars js")
+    out = re.sub(r'((?:href|src)="assets/[\w./-]+\.(?:css|js))"', lambda m: f'{m.group(1)}?v={stamp}"', out)
+
+    files = {
+        "index.html": out + "\n",
+        "assets/landing.css": "\n\n".join(kcss + lcss) + "\n",
+        "assets/landing.js": "\n\n".join(kjs + ljs) + "\n",
+        "assets/pages.css": "\n\n".join(pcss) + "\n",
+        "assets/pages.js": "\n\n".join(pjs) + "\n",
+    }
+    for name, text in files.items():
+        (ROOT / name).write_text(text, encoding="utf-8")
+    print(f"landing: {len(lhtml)} of {len(LANDING)} sections, pages: {len(phtml)} of {len(PAGES)}")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
    - Router: '#/' or no hash is the landing; '#/<page>/<view>' shows <section class="page" data-page="<page>">
      and inside it the [data-view] whose name matches (or the page's data-default-view).
    - Nav: dropdown menus built from MENU, each with an ASCII drawing of the hovered item.
-   - Kit (window.Tacit): assets, session, sign-in, asset picker, review, toast, and the ticket behaviours. */
+   - Kit (window.Tacit): assets, prices, session, dialogs, toast, and the behaviours of the boxes, fields and row picks. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -26,7 +26,7 @@
       ['Learn', [['docs/', 'Docs', 'How Tacit works', 'paper'], ['#/help', 'Help', 'Ask a question', 'paper'], ['brand/', 'Brand', 'Logo, colours, type', 'tac'], ['https://github.com/src-company/tacit', 'Source', 'Open source, MIT', 'build']]],
     ] },
   ];
-  /* the live app's addresses, and this app's earlier ones, sent to their new place */
+  /* older addresses, sent to their new place with their options kept */
   const ALIAS = {
     'trade': '#/swap', 'trade/swap': '#/swap', 'trade/shield': '#/shield', 'trade/bridge': '#/bridge',
     'defi/swap': '#/swap', 'earn/rewards': '#/portfolio/rewards', 'rewards': '#/portfolio/rewards',
@@ -48,20 +48,16 @@
     pay: [['p', 'M21 3L10.5 13.5'], ['p', 'M21 3l-6.5 18-4-7.5L3 9.5z']],
     borrow: [['p', 'M3 9.5L12 4l9 5.5'], ['p', 'M5.5 10v8M10 10v8M14 10v8M18.5 10v8'], ['p', 'M3 20.5h18']],
     more: [['r', 4, 4, 6.5, 6.5], ['r', 13.5, 4, 6.5, 6.5], ['r', 4, 13.5, 6.5, 6.5], ['r', 13.5, 13.5, 6.5, 6.5]],
-    btc: [['c', 7.6, 8, 4.4], ['c', 16.4, 8, 4.4], ['p', 'M5 17.5h14'], ['p', 'M19 21.5H5']],
     chain: [['p', 'M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z'], ['p', 'M9 12l2.2 2.2L15.5 10']],
     bridge: [['p', 'M3 17h18'], ['p', 'M5 17v-3a7 7 0 0 1 14 0v3'], ['p', 'M9 17v-4.5M15 17v-4.5M12 17v-6']],
     farm: [['p', 'M6.5 14.2A4.2 4.2 0 0 1 7.8 6.1a4.6 4.6 0 0 1 8.4 0 4.2 4.2 0 0 1 1.3 8.1'], ['p', 'M6.5 14.2V19a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-4.8'], ['p', 'M6.5 16.8h11']],
-    rewards: [['r', 3, 8, 18, 4], ['p', 'M12 8v13'], ['p', 'M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8'], ['p', 'M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5']],
     etch: [['p', 'M4 20l4.2-1 10.6-10.6a2.1 2.1 0 0 0-3-3L5.2 16z'], ['p', 'M13.6 7.4l3 3']],
     shop: [['p', 'M6.5 4h11L21 9l-9 11L3 9z'], ['p', 'M3 9h18'], ['p', 'M9.5 4L8 9l4 11 4-11-1.5-5']],
     face: [['p', 'M6 20V10a6 6 0 0 1 12 0v10l-2-2-2 2-2-2-2 2-2-2z'], ['p', 'M9.5 11.5h1M13.5 11.5h1']],
     portfolio: [['p', 'M3 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11']],
     payments: [['c', 6, 12, 3], ['p', 'M10 12h10'], ['c', 18, 12, 1.5]],
     defi: [['c', 8.5, 12, 5.5], ['c', 15.5, 12, 5.5]],
-    chains: [['p', 'M9 12h6'], ['p', 'M7 8a4 4 0 0 0 0 8'], ['p', 'M17 8a4 4 0 0 1 0 8']],
     tasks: [['p', 'M9 11l3 3 8-8'], ['p', 'M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9']],
-    trade: [['p', 'M4 17l5-6 4 4 7-8']],
     build: [['p', 'M8 7l-5 5 5 5'], ['p', 'M16 7l5 5-5 5'], ['p', 'M14 4l-4 16']],
     crowd: [['c', 9, 8, 3.5], ['p', 'M3 20v-1a6 6 0 0 1 12 0v1'], ['p', 'M16 4.8a3.5 3.5 0 0 1 0 6.4'], ['p', 'M18 14.2a6 6 0 0 1 3 5.2v.6']],
     nodes: [['c', 12, 5, 2], ['c', 5, 19, 2], ['c', 19, 19, 2], ['p', 'M11 7l-5 10M13 7l5 10M7 19h10']],
@@ -74,9 +70,9 @@
     link: [['p', 'M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1'], ['p', 'M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1']],
   };
   const svgOf = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true">${(G[key] || G.tac).map(([k, a, b, c, d]) => (k === 'p' ? `<path d="${a}"/>` : k === 'c' ? `<circle cx="${a}" cy="${b}" r="${c}"/>` : k === 'e' ? `<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}"/>` : `<rect x="${a}" y="${b}" width="${c}" height="${d}" rx="1"/>`)).join('')}</svg>`;
-  const LOGO = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>';
 
-  function drawGlyph(canvas, key, accent, size) {
+  /* a glyph drawn on a canvas, its last stroke in the signal colour, then redrawn as characters */
+  function drawGlyph(canvas, key) {
     const shapes = G[key] || G.tac;
     const r = canvas.getBoundingClientRect();
     if (!r.width) return;
@@ -86,16 +82,16 @@
     const x = src.getContext('2d');
     const s = Math.min(W, H) / 24 * 0.82 * dpr;
     x.setTransform(s, 0, 0, s, (W * dpr - 24 * s) / 2, (H * dpr - 24 * s) / 2);
-    x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 2.1; x.strokeStyle = '#fff';
+    x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 2.1;
     shapes.forEach(([k, a, b, c, d], i) => {
-      x.strokeStyle = accent && i === shapes.length - 1 ? '#F7931A' : '#fff';
+      x.strokeStyle = i === shapes.length - 1 ? '#F7931A' : '#fff';
       x.beginPath();
       if (k === 'p') x.stroke(new Path2D(a));
       else { if (k === 'c') x.arc(a, b, c, 0, Math.PI * 2); else if (k === 'e') x.ellipse(a, b, c, d, 0, 0, Math.PI * 2); else x.rect(a, b, c, d); x.stroke(); }
     });
     if (!window.TacitAscii) { canvas.getContext('2d').drawImage(src, 0, 0); return; }
     const css = getComputedStyle(canvas);
-    TacitAscii.post(src, canvas, { W, H, dpr, size: size || 9, base: css.getPropertyValue('--ink-2').trim() || '#A2A9B8', ink: css.getPropertyValue('--ink').trim() || '#ECEEF3', sig: css.getPropertyValue('--signal').trim() || '#F7931A' });
+    TacitAscii.post(src, canvas, { W, H, dpr, size: 9, base: css.getPropertyValue('--ink-2').trim() || '#A2A9B8', ink: css.getPropertyValue('--ink').trim() || '#ECEEF3', sig: css.getPropertyValue('--signal').trim() || '#F7931A' });
   }
 
   /* ---------------- assets ---------------- */
@@ -161,8 +157,7 @@
   function setSession(on, how) {
     session.in = on; session.how = on ? how : ''; session.id = on ? 'tacit1 preview' : '';
     try { sessionStorage.setItem('tacit-session', JSON.stringify(session)); } catch (e) {}
-    document.documentElement.classList.toggle('signed-in', on);
-    syncSign(); syncTickets();
+    syncSign(); syncSession();
     emit('tacit:session', { ...session });
   }
 
@@ -224,11 +219,9 @@
       <div class="dlg-list">
         <a class="dlg-row" href="#/portfolio" data-close><b>Portfolio</b><span>What you hold, private and public, on both chains</span></a>
         <button type="button" class="dlg-row" data-q><b>Quantum-safe key</b><span>A post-quantum lane for your tacit1 ID, backed up by a passkey and 24 words</span></button>
-        <button type="button" class="dlg-row" data-seal><b>${document.documentElement.classList.contains('sealed') ? 'Show amounts' : 'Seal amounts'}</b><span>Hide every figure on screen behind a seal</span></button>
       </div>
       <div class="dlg-acts"><button type="button" class="btn btn-line" data-out>Sign out</button></div>`);
     d.querySelector('[data-out]').onclick = () => { setSession(false); d.close(); toast('Signed out'); };
-    d.querySelector('[data-seal]').onclick = () => { document.documentElement.classList.toggle('sealed'); d.close(); };
     d.querySelector('[data-q]').onclick = quantum;
   }
 
@@ -281,7 +274,7 @@
     clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600);
   }
 
-  /* ---------------- tickets: behaviour from markup ---------------- */
+  /* ---------------- boxes and fields: behaviour from markup ---------------- */
   const SRC_ICON = {
     wallet: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.2h9.6a1.4 1.4 0 0 1 1.4 1.4v6.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4V3.6a1.4 1.4 0 0 1 1.4-1.4h7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="9" r=".95" fill="currentColor"/></svg>',
     private: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
@@ -291,7 +284,7 @@
   function assetBtn(btn, id) {
     const a = ASSETS[id] || ASSETS.tac;
     btn.dataset.asset = id;
-    btn.innerHTML = `${icon(id, 32)}<span class="ab-t"><b>${esc(a.sym)}</b>${btn.dataset.chain ? `<small>${esc(btn.dataset.chain)}</small>` : ''}</span>`;
+    btn.innerHTML = `${icon(id, 32)}<span class="ab-t"><b>${esc(a.sym)}</b></span>`;
     const f = btn.closest('.fld');
     if (!f) return;
     const s = $('.src[data-auto]', f);
@@ -419,23 +412,24 @@
     go.textContent = idle ? (go.dataset.idle || 'Enter an amount') : session.in ? (go.dataset.in || go.textContent) : (go.dataset.out || 'Sign in');
   }
   const refreshGo = () => $$('.go').forEach(goState);
-  function syncTickets() {
-    $$('.tix-go, .go').forEach((b) => {
-      const out = b.dataset.out || 'Sign in', inn = b.dataset.in || b.textContent;
-      if (!b.dataset.in) b.dataset.in = inn;
-      b.textContent = session.in ? b.dataset.in : out;
-      if (b.classList.contains('go')) goState(b);
+  /* what the session changes on screen: main buttons, balances, [data-when] blocks */
+  function syncSession() {
+    $$('.go').forEach((b) => {
+      if (!b.dataset.in) b.dataset.in = b.textContent;
+      b.textContent = session.in ? b.dataset.in : b.dataset.out || 'Sign in';
+      goState(b);
     });
     $$('.fld-bal').forEach((el) => { el.textContent = session.in ? 'Balance 0' : ''; });
     $$('[data-when="in"]').forEach((el) => (el.hidden = !session.in));
     $$('[data-when="out"]').forEach((el) => (el.hidden = session.in));
   }
-  function collect(tix) {
+  /* the review's rows, read from what a box shows: route, fields, rows and toggles */
+  function collect(scope) {
     const rows = [];
-    const shown = (el) => { for (let n = el; n && n !== tix; n = n.parentElement) if (n.hidden) return false; return true; };
-    const ch = $$('.chain', tix).filter(shown);
+    const shown = (el) => { for (let n = el; n && n !== scope; n = n.parentElement) if (n.hidden) return false; return true; };
+    const ch = $$('.chain', scope).filter(shown);
     if (ch.length === 2) rows.push(['Route', esc(ch[0].querySelector('.rp-v').textContent.trim() + ' to ' + ch[1].querySelector('.rp-v').textContent.trim())]);
-    $$('.fld', tix).filter(shown).forEach((f) => {
+    $$('.fld', scope).filter(shown).forEach((f) => {
       const lab = $('.fld-l', f)?.textContent.trim();
       if (!lab) return;
       const amt = $('.fld-amt', f), a = $('[data-asset]', f)?.dataset.asset, to = $('.fld-to', f), tx = $('.fld-txt', f), src = $$('.src', f).find(shown);
@@ -448,21 +442,21 @@
       else if (to) rows.push([lab, `<span class="mono">${esc(to.value || 'not set')}</span>`]);
       else if (tx && tx.value) rows.push([lab, /pin/i.test(lab) ? 'Set' : esc(tx.value)]);
     });
-    $$('.rows > div, .tix-rows > div', tix).filter(shown).forEach((r) => {
+    $$('.rows > div', scope).filter(shown).forEach((r) => {
       const dd = $$('dd', r).find(shown);
       if (!dd || dd.classList.contains('mute')) return;
       const v = $('.rp .rp-v', dd)?.textContent || $('.seg [aria-pressed="true"]', dd)?.textContent || dd.textContent;
       rows.push([($('dt', r)?.textContent || '').trim(), esc(v.trim())]);
     });
-    $$('.tg', tix).filter(shown).forEach((g) => rows.push([$('b', g).textContent.trim(), $('input', g).checked ? 'On' : 'Off']));
+    $$('.tg', scope).filter(shown).forEach((g) => rows.push([$('b', g).textContent.trim(), $('input', g).checked ? 'On' : 'Off']));
     return rows;
   }
   document.addEventListener('click', (e) => {
     const t = e.target;
     const ab = t.closest('[data-pick]');
     if (ab) {
-      const tix = ab.closest('[data-view]') || ab.closest('.tix') || ab.closest('.box');
-      pick({ title: ab.dataset.pickTitle || 'Pick an asset', ids: ab.dataset.pick.split(','), current: ab.dataset.asset, onPick: (id) => { assetBtn(ab, id); tix?.dispatchEvent(new CustomEvent('tacit:pick', { bubbles: true, detail: { id, field: ab.closest('.fld') } })); } });
+      const scope = ab.closest('[data-view]') || ab.closest('.box');
+      pick({ title: ab.dataset.pickTitle || 'Pick an asset', ids: ab.dataset.pick.split(','), current: ab.dataset.asset, onPick: (id) => { assetBtn(ab, id); scope?.dispatchEvent(new CustomEvent('tacit:pick', { bubbles: true, detail: { id, field: ab.closest('.fld') } })); } });
       return;
     }
     const rp = t.closest('.rp');
@@ -474,12 +468,12 @@
       return;
     }
     if (fl) {
-      const tix = fl.closest('[data-view]') || fl.closest('.tix') || fl.closest('.box'), f = $$('.fld', tix);
+      const scope = fl.closest('[data-view]') || fl.closest('.box'), f = $$('.fld', scope);
       if (f.length < 2) return;
       const [a, b] = f.map((x) => $('[data-asset]', x)), [ia, ib] = f.map((x) => $('.fld-amt', x));
       if (a && b) { const x = a.dataset.asset, y = b.dataset.asset, cx = a.dataset.chain, cy = b.dataset.chain; a.dataset.chain = cy || ''; b.dataset.chain = cx || ''; assetBtn(a, y); assetBtn(b, x); }
       if (ia && ib) { const v = ia.value; ia.value = ib.value; ib.value = v; }
-      tix.dispatchEvent(new CustomEvent('tacit:flip', { bubbles: true }));
+      scope.dispatchEvent(new CustomEvent('tacit:flip', { bubbles: true }));
       f.forEach(usdLine); refreshGo();
       return;
     }
@@ -492,7 +486,7 @@
     }
     const ch = t.closest('[data-fill]');
     if (ch) {
-      const inp = $('.fld-amt', ch.closest('.fld') || ch.closest('[data-view]') || ch.closest('.tix'));
+      const inp = $('.fld-amt', ch.closest('.fld') || ch.closest('[data-view]'));
       if (inp) { inp.value = session.in && /%|max/i.test(ch.dataset.fill) ? '0' : ch.dataset.fill.replace(/[^\d.]/g, '') || inp.value; inp.dispatchEvent(new Event('input', { bubbles: true })); }
       return;
     }
@@ -502,37 +496,32 @@
       if (w) { w.hidden = !w.hidden; ad.setAttribute('aria-expanded', String(!w.hidden)); if (!w.hidden) w.focus(); f.dispatchEvent(new CustomEvent('tacit:addr', { bubbles: true, detail: { on: !w.hidden } })); }
       return;
     }
-    const go = t.closest('.tix-go, .go');
+    const go = t.closest('.go');
     if (go) {
+      const scope = go.closest('[data-view]') || go.closest('.box');
       if (go.classList.contains('idle')) {
-        const scope = go.closest('[data-view]') || go.closest('.box');
         $$('input.fld-amt:not([readonly])', scope).find((i) => i.offsetParent !== null)?.focus();
         return;
       }
       if (!session.in) return signIn();
-      const tix = go.closest('[data-view]') || go.closest('.tix') || go.closest('.box');
-      review({ title: go.dataset.reviewTitle || 'Review', what: go.dataset.what || '', rows: collect(tix), note: go.dataset.note || '', action: go.dataset.action || 'Sign and send' });
+      review({ title: go.dataset.reviewTitle || 'Review', what: go.dataset.what || '', rows: collect(scope), note: go.dataset.note || '', action: go.dataset.action || 'Sign and send' });
       return;
     }
     const cp = t.closest('[data-copy]');
     if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => toast('Copied'), () => toast('Copy did not work here')); return; }
-    const jp = t.closest('[data-jump]');
-    if (jp) { const el = document.getElementById(jp.dataset.jump); if (el) { e.preventDefault(); scrollTo({ top: el.getBoundingClientRect().top + scrollY - 88, behavior: 'smooth' }); } return; }
     if (t.closest('[data-sign]')) { e.preventDefault(); session.in ? account() : signIn(); }
   });
   document.addEventListener('input', (e) => {
     const i = e.target.closest('.fld-amt');
     if (!i) return;
-    const v = i.value.replace(',', '.').replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1');
+    /* digits and one decimal point: a comma reads as the point, any later point is dropped */
+    const [whole, ...dec] = i.value.replace(',', '.').replace(/[^\d.]/g, '').split('.');
+    const v = dec.length ? whole + '.' + dec.join('') : whole;
     if (v !== i.value) i.value = v;
     const f = i.closest('.fld');
     if (f) usdLine(f);
     const scope = i.closest('[data-view]') || i.closest('.box');
     if (scope) $$('.go', scope).forEach(goState);
-  });
-  document.addEventListener('click', (e) => {
-    const row = e.target.closest('tr[data-href]');
-    if (row && !e.target.closest('a,button')) location.hash = row.dataset.href;
   });
 
   /* ---------------- "?" bubbles ---------------- */
@@ -579,16 +568,12 @@
   }
 
   /* ---------------- nav: menus ---------------- */
-  const nav = $('.nav'), links = $('#nav-links'), mm = $('#mm'), sheet = $('#nav-sheet');
-  const all = [];
-  MENU.forEach((m) => {
-    if (m.items) m.items.forEach((i) => all.push({ sec: m.key, href: i[0], name: i[1], line: i[2], art: i[3] }));
-    if (m.groups) m.groups.forEach(([, l]) => l.forEach((i) => all.push({ sec: m.key, href: i[0], name: i[1], line: i[2], art: i[3] })));
-  });
-  const ext = (h) => !h.startsWith('#');
+  const links = $('#nav-links'), mm = $('#mm'), sheet = $('#nav-sheet');
+  /* every address listed in a menu, to light the menu a page sits in */
+  const menuHrefs = MENU.flatMap((m) => (m.groups || []).flatMap(([, l]) => l.map((i) => i[0])));
   function item(i) { return `<a class="mm-i" href="${i[0]}" data-art="${i[3]}"${/^https?:/.test(i[0]) ? ' rel="noopener"' : ''}><b>${esc(i[1])}</b><span>${esc(i[2])}</span></a>`; }
   if (links) {
-    links.innerHTML = MENU.map((m) => m.href && !m.items && !m.groups ? `<a class="nl" href="${m.href}" data-sec="${m.key}">${esc(m.label)}</a>`
+    links.innerHTML = MENU.map((m) => !m.groups ? `<a class="nl" href="${m.href}" data-sec="${m.key}">${esc(m.label)}</a>`
       : `<a class="nl" ${m.href ? `href="${m.href}"` : 'href="#" role="button"'} data-sec="${m.key}" data-menu="${m.key}" aria-haspopup="true" aria-expanded="false">${esc(m.label)}</a>`).join('');
   }
   let openKey = null, closeT = 0;
@@ -597,15 +582,14 @@
     const m = MENU.find((x) => x.key === key);
     if (!m || !mm) return;
     if (openKey !== key) {
-      const list = m.items ? `<div class="mm-list">${m.items.map(item).join('')}</div>`
-        : `<div class="mm-cols" style="--cols:${m.groups.length}">${m.groups.map(([g, l]) => `<div class="mm-col"><p class="mm-g">${esc(g)}</p>${l.map(item).join('')}</div>`).join('')}</div>`;
-      mm.innerHTML = `<div class="mm-in${m.groups ? ' mm-wide' : ''}">${list}<div class="mm-art" aria-hidden="true"><canvas></canvas></div></div>`;
+      const cols = m.groups.map(([g, l]) => `<div class="mm-col"><p class="mm-g">${esc(g)}</p>${l.map(item).join('')}</div>`).join('');
+      mm.innerHTML = `<div class="mm-in"><div class="mm-cols" style="--cols:${m.groups.length}">${cols}</div><div class="mm-art" aria-hidden="true"><canvas></canvas></div></div>`;
       mm.hidden = false;
       const cv = $('canvas', mm);
-      requestAnimationFrame(() => drawGlyph(cv, m.art, true));
+      requestAnimationFrame(() => drawGlyph(cv, m.art));
       $$('.mm-i', mm).forEach((a) => {
-        a.addEventListener('pointerenter', () => drawGlyph(cv, a.dataset.art, true));
-        a.addEventListener('focus', () => drawGlyph(cv, a.dataset.art, true));
+        a.addEventListener('pointerenter', () => drawGlyph(cv, a.dataset.art));
+        a.addEventListener('focus', () => drawGlyph(cv, a.dataset.art));
         a.addEventListener('click', () => closeMenu(true));
       });
       openKey = key;
@@ -622,13 +606,12 @@
     now ? go() : (closeT = setTimeout(go, 160));
   }
   if (links && mm) {
-    const fine = matchMedia('(hover: hover) and (pointer: fine)');
     $$('[data-menu]', links).forEach((a) => {
-      a.addEventListener('pointerenter', () => { if (fine.matches) openMenu(a.dataset.menu, a); });
+      a.addEventListener('pointerenter', () => { if (finePtr.matches) openMenu(a.dataset.menu, a); });
       a.addEventListener('pointerleave', () => closeMenu());
       a.addEventListener('focus', () => openMenu(a.dataset.menu, a));
       a.addEventListener('click', (e) => {
-        if (!a.getAttribute('href') || a.getAttribute('href') === '#' || !fine.matches) { e.preventDefault(); openKey === a.dataset.menu ? closeMenu(true) : openMenu(a.dataset.menu, a); }
+        if (!a.getAttribute('href') || a.getAttribute('href') === '#' || !finePtr.matches) { e.preventDefault(); openKey === a.dataset.menu ? closeMenu(true) : openMenu(a.dataset.menu, a); }
         else closeMenu(true);
       });
     });
@@ -644,8 +627,8 @@
   function closeSheet() { if (!sheet || sheet.hidden) return; sheet.hidden = true; menuBtn?.setAttribute('aria-expanded', 'false'); if (menuBtn) menuBtn.textContent = 'Menu'; document.documentElement.classList.remove('sheet-open'); }
   if (sheet) {
     sheet.innerHTML = `<div class="ns-in">${MENU.map((m) => {
-      const its = m.items || (m.groups ? m.groups.flatMap(([, l]) => l) : null);
-      return `<div class="ns-sec"><a class="ns-h" href="${m.href || its?.[0]?.[0] || '#/assets'}">${esc(m.label)}</a>${its ? `<div class="ns-items">${its.map((i) => `<a href="${i[0]}">${esc(i[1])}</a>`).join('')}</div>` : ''}</div>`;
+      const its = m.groups && m.groups.flatMap(([, l]) => l);
+      return `<div class="ns-sec"><a class="ns-h" href="${m.href || its[0][0]}">${esc(m.label)}</a>${its ? `<div class="ns-items">${its.map((i) => `<a href="${i[0]}">${esc(i[1])}</a>`).join('')}</div>` : ''}</div>`;
     }).join('')}</div>`;
     sheet.addEventListener('click', (e) => { if (e.target.closest('a')) closeSheet(); });
     menuBtn?.addEventListener('click', () => {
@@ -678,7 +661,7 @@
       document.title = TITLE;
       $$('[data-sec]', links).forEach((a) => a.removeAttribute('aria-current'));
       if (was && !location.hash.slice(1)) scrollTo(0, 0);
-      if (was) emit('tacit:show', { section: '*' });
+      if (was) emit('tacit:show');
       last = '';
       emit('tacit:tone');
       return;
@@ -688,8 +671,7 @@
     if (al && !(r.parts.length === 1 && $(`.page[data-page="${CSS.escape(r.parts[0])}"]`, pages))) { location.replace(al + (qs ? (al.includes('?') ? '&' : '?') + qs : '')); return; }
     if (RENAMED[r.parts[0]]) { location.replace('#/' + [RENAMED[r.parts[0]], ...r.parts.slice(1)].join('/') + (qs ? '?' + qs : '')); return; }
     let [pk, view] = r.parts;
-    let page = pages && $(`.page[data-page="${CSS.escape(pk)}"]`, pages);
-    if (!page) { page = pages && $('.page[data-page="missing"]', pages); }
+    const page = pages && ($(`.page[data-page="${CSS.escape(pk)}"]`, pages) || $('.page[data-page="missing"]', pages));
     document.body.classList.add('in-app');
     if (landing) landing.hidden = true;
     if (foot) foot.hidden = false;
@@ -710,7 +692,7 @@
     }
     const tab = view && $(`a[data-view="${CSS.escape(view)}"]`, page);
     document.title = `${tab ? (tab.dataset.label || (tab.querySelector('b') || tab).textContent.trim()) + ', ' : ''}${page.dataset.title || pk} | Tacit`;
-    const sec = (MENU.find((m) => m.key === pk || (m.pages || []).includes(pk)) || {}).key || (all.find((i) => i.href.split(/[/?]/)[1] === pk) ? 'more' : '');
+    const sec = (MENU.find((m) => m.key === pk || (m.pages || []).includes(pk)) || {}).key || (menuHrefs.some((h) => h.split(/[/?]/)[1] === pk) ? 'more' : '');
     $$('[data-sec]', links).forEach((a) => (a.dataset.sec === sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     const key = pk + '/' + (view || '');
     if (key !== last) {
@@ -718,21 +700,17 @@
       const h = $('h1', page); if (h && last && last.split('/')[0] !== pk) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     }
     last = key;
-    requestAnimationFrame(() => {
-      $$('canvas[data-glyph]', page).forEach((c) => drawGlyph(c, c.dataset.glyph, true, +c.dataset.size || 0));
-      $$('.fld[data-stamp]', page).forEach(stamp);
-    });
+    requestAnimationFrame(() => $$('.fld[data-stamp]', page).forEach(stamp));
     prices();
-    syncTickets();
+    syncSession();
     emit('tacit:view', { page: pk, view, parts: r.parts, q: r.q });
-    emit('tacit:show', { section: '*' });
+    emit('tacit:show');
     emit('tacit:tone');
   }
   addEventListener('hashchange', route);
-  document.addEventListener('tacit:theme', () => { const p = $('.page:not([hidden])', pages); if (p) $$('canvas[data-glyph]', p).forEach((c) => drawGlyph(c, c.dataset.glyph, true, +c.dataset.size || 0)); });
 
   /* ---------------- boot ---------------- */
-  window.Tacit = { stamp, svg: svgOf, px: () => PX, assets: ASSETS, icon, session, signIn: () => signIn(), account, pick, review, toast, go: (h) => (location.hash = h), menu: MENU, logo: LOGO, esc, glyph: drawGlyph, setChoice, assetBtn, quantum, dialog, prices, usdOf, fmtUsd, fmtNum, refreshGo, usdLine };
+  window.Tacit = { stamp, svg: svgOf, px: () => PX, assets: ASSETS, icon, session, signIn: () => signIn(), pick, review, toast, go: (h) => (location.hash = h), esc, setChoice, assetBtn, quantum, dialog, prices, usdOf, fmtUsd, fmtNum, refreshGo, usdLine };
   function ground() {
     const p = pages && $('.page:not([hidden])', pages);
     if (!p) return [];
@@ -746,9 +724,8 @@
       TacitAscii.field(cv, ground);
     }
     cipher();
-    document.documentElement.classList.toggle('signed-in', session.in);
     $$('.ab[data-asset]').forEach((b) => assetBtn(b, b.dataset.asset));
-    $$('.rp[data-value]').forEach((b) => { if (!b.querySelector('.rp-v')?.children.length && b.classList.contains('src')) setChoice(b, b.dataset.value); });
+    $$('.rp.src[data-value]').forEach((b) => { if (!b.querySelector('.rp-v')?.children.length) setChoice(b, b.dataset.value); });
     syncSign();
     route();
     if (parse()?.q.get('quantum') === '1') quantum();

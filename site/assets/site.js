@@ -1,10 +1,10 @@
-/* Theme: black by default, light on request, shared by every page under the key tacit-theme. */
+/* Theme: dark by default, light on request, shared by every page under the key tacit-theme. */
 (() => {
   const root = document.documentElement;
   if (!root.dataset.theme) root.dataset.theme = 'dark';
   const sync = () => {
     const dark = root.dataset.theme !== 'light';
-    document.querySelectorAll('[data-theme-toggle]').forEach((b) => { b.textContent = dark ? 'Light' : 'Dark'; b.setAttribute('aria-label', dark ? 'Switch to the light theme' : 'Switch to the black theme'); });
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) => { b.textContent = dark ? 'Light' : 'Dark'; b.setAttribute('aria-label', dark ? 'Switch to the light theme' : 'Switch to the dark theme'); });
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131417' : '#E6E6E4');
   };
   document.addEventListener('click', (e) => {

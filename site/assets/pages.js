@@ -169,9 +169,7 @@
   const page = document.querySelector('.page[data-page="swap"]');
   if (!page) return;
   const $ = (s, r = page) => r.querySelector(s);
-  const $$ = (s, r = page) => [...r.querySelectorAll(s)];
   const T = () => window.Tacit;
-  const goText = (b, out, inn) => { b.dataset.out = out; b.dataset.in = inn; T().refreshGo(); };
   const QUICK = { eth: ['0.1', '0.5', '1'], teth: ['0.1', '0.5', '1'], tac: ['500', '1000', '5000'], btc: ['0.001', '0.01'], cbtc: ['0.001', '0.01'], cusd: ['100', '500'], usdc: ['100', '500'], usdt: ['100', '500'] };
   const chips = (id) => (QUICK[id] || []).map((v) => `<button type="button" data-fill="${v}">${Number(v).toLocaleString('en-US')}</button>`).join('');
 
@@ -257,8 +255,6 @@
   const $$ = (s, r = page) => [...r.querySelectorAll(s)];
   const T = () => window.Tacit;
   const goText = (b, out, inn) => { b.dataset.out = out; b.dataset.in = inn; T().refreshGo(); };
-  const QUICK = { eth: ['0.1', '0.5', '1'], teth: ['0.1', '0.5', '1'], tac: ['500', '1000', '5000'], btc: ['0.001', '0.01'], cbtc: ['0.001', '0.01'], cusd: ['100', '500'], usdc: ['100', '500'], usdt: ['100', '500'] };
-  const chips = (id) => (QUICK[id] || []).map((v) => `<button type="button" data-fill="${v}">${Number(v).toLocaleString('en-US')}</button>`).join('');
 
   /* ---------- shield ---------- */
   const sh = $('[data-role="shield"]');
@@ -425,7 +421,6 @@
     go.dataset.reviewTitle = swap ? 'Review swap' : 'Review bridge';
     go.dataset.note = swap ? 'Keep this page open until it says Done.' : fast ? 'If no provider takes it, your lock opens again.' : dir === 'in' ? 'A bridge cannot be undone once its burn confirms on Bitcoin.' : 'You can follow it under Your bridges.';
     T().refreshGo();
-
   }
   function quote() {
     const v = parseFloat(sendIn.value) || 0, a = send.dataset.asset, g = get.dataset.asset;
@@ -501,7 +496,7 @@
 
   /* old addresses and links: ?a=tac, ?speed=fast, ?dir=out */
   document.addEventListener('tacit:view', (e) => {
-    const { page: pk, view, q } = e.detail;
+    const { page: pk, q } = e.detail;
     if (pk !== 'bridge') return;
     if (q && (q.get('a') || q.get('dir') || q.get('speed'))) {
       const a = q.get('a') || send.dataset.asset, dir = q.get('dir') || (a === 'eth' ? 'out' : 'in');
@@ -561,12 +556,10 @@
     T().assetBtn(a1, one);
     f2.hidden = !pair;
     if (pair) { a2.dataset.chain = F.priv ? 'Private pool' : 'Ethereum'; T().assetBtn(a2, F.priv ? F.b : 'tac'); }
-    $('.fld-l', f1).textContent = pair ? 'You put in' : 'You put in';
     fill($('[data-role="quick"]', f1), QUICK[one] || []);
     setRp(asRp, F.priv
-      ? [['exit', `tETH and ${T().assets[F.b]?.sym || ''}`.replace(/^tETH and (SPX)$/, '$&'), 'Out of the farm and the pool, private'], ['lp', 'Keep it as liquidity', 'Unbond: a private LP note, still earning swap fees']]
+      ? [['exit', F.name, 'Out of the farm and the pool, private'], ['lp', 'Keep it as liquidity', 'Unbond: a private LP note, still earning swap fees']]
       : [['both', 'ETH and TAC'], ['eth', 'ETH', 'The TAC half is swapped'], ['tac', 'TAC', 'The ETH half is swapped']]);
-    if (k === 'spx-tac') { const c = JSON.parse(asRp.dataset.choices); c[0][1] = 'SPX and TAC'; asRp.dataset.choices = JSON.stringify(c); guard = true; T().setChoice(asRp, asRp.dataset.value); guard = false; }
     $('[data-role="as-tip"]', fm).dataset.tip = F.priv
       ? 'Exit takes your share out of the farm and the pool. Keeping it as liquidity unbonds it from the farm only. Harvest first: rewards not yet claimed are given up when you leave.'
       : 'ETH or TAC alone swaps the other half on the way out.';
@@ -608,7 +601,7 @@
     goText($('.go', mk), out ? 'Sign in to withdraw' : 'Sign in to add liquidity', 'Review', out ? 'Withdraw' : 'Add liquidity');
   });
 
-  /* ---------- swap fees, stake, providers, rewards ---------- */
+  /* ---------- swap fees, stake, providers ---------- */
   const lp = $('[data-role="lp"]');
   const lpTok = $('[data-role="lp-tok"]', lp), lpWith = $('[data-role="lp-with"]', lp), lpA = $('[data-role="lp-a"]', lp);
   function lpSync() {
@@ -718,7 +711,7 @@
     const { page: pk, view: v, q } = e.detail;
     if (pk !== 'defi') return;
     view = v;
-    const want = q?.get('p') || q?.get('s') || q?.get('m');
+    const want = q?.get('p') || q?.get('s');
     if (want) pick[v] = want;
     SYNC[v]?.();
     mark();
@@ -751,6 +744,7 @@
   const pct = (x, d = 1) => (isFinite(x) ? (x * 100).toFixed(d).replace(/\.0+$/, '') + '%' : 'None');
   const usd = (x) => (isFinite(x) && x > 0 ? '$' + T().fmtUsd(x) : 'None');
   const fmt = (x) => T().fmtNum(x);
+  let loaded = false;   /* the price read has finished: a price still missing reads Unavailable, not Loading */
 
   /* each market's terms, as deployed (CollateralEngine for BTC, TacVaults for TAC) */
   const MARKET = {
@@ -879,7 +873,9 @@
       $('[data-role="free"]', act).textContent = `${fmt(free)} TAC`;
       $('[data-role="back"]', act).textContent = `${fmt(now.coll)} TAC`;
       $('[data-role="min"]', pos).textContent = `${m.min[debtId]} ${sym}`;
-      $('[data-role="sells"]', pos).textContent = `Where ${sym} trades`;
+      const sells = $('[data-role="sells"]', pos);
+      sells.textContent = `Where ${sym} trades`;
+      sells.href = debtId === 'tace' ? '#/defi/market?p=tace-eth' : '#/defi/market?p=tacd-usdc';
     }
 
     /* the panel: now, and what the loan becomes */
@@ -1010,7 +1006,6 @@
     });
   }
 
-  let loaded = false;
   document.addEventListener('tacit:prices', () => { loaded = true; both(); });
   document.addEventListener('tacit:session', both);
   document.addEventListener('tacit:view', (e) => { if (e.detail.page === 'borrow') both(); });
@@ -1194,7 +1189,7 @@
   const OPEN = {
     orders: () => T().dialog('Your orders', T().session.in
       ? `<div class="empty">${ART}<b>Your orders load from tacit.finance</b><p>Limit orders on Ethereum and on the Bitcoin order book, with what has filled. Cancel one any time; an expired one waits for you to reclaim it. This preview has no data feed.</p></div>`
-      : `<div class="empty">${ART}<b>Sign in to see your orders</b><p>Limit orders on Ethereum and on the Bitcoin order book, with what has filled.</p><button type="button" class="btn" data-sign>Sign in</button></div>`),
+      : `<div class="empty">${ART}<b>Sign in to see your orders</b><p>Limit orders on Ethereum and on the Bitcoin order book, with what has filled.</p><button type="button" class="btn btn-ink btn-sm" data-sign>Sign in</button></div>`),
   };
   page.addEventListener('click', (e) => {
     const b = e.target.closest('[data-open]');
@@ -1629,9 +1624,9 @@
       : signBox('see your buys', 'What you bought in the FACE sale, when it unlocks, and the claim.')),
   };
   page.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-role]');
-    if (!b || b.tagName !== 'BUTTON' || !OPEN[b.dataset.role]) return;
-    OPEN[b.dataset.role]();
+    const b = e.target.closest('[data-open]');
+    if (!b || !OPEN[b.dataset.open]) return;
+    OPEN[b.dataset.open]();
     window.TacitAscii?.boot?.();
   });
 })();
@@ -1665,7 +1660,6 @@
   document.addEventListener('tacit:view', (e) => {
     if (e.detail.page !== 'build') return;
     const v = e.detail.view;
-    if (v === 'ceremony') { location.replace('#/build/praxis'); return; }
     if (v === 'prove' || v === 'relay' || v === 'bitcoin') { part(v); proveTab.setAttribute('aria-current', 'page'); }
   });
 
@@ -1710,7 +1704,7 @@
   /* actions that need a wallet, and the small dialogs */
   const art = '<div class="empty-art" data-ascii="mark" data-ascii-size="7" aria-hidden="true"></div>';
   const signBox = (why) => `<div class="empty">${art}<b>Sign in first</b><p>${why}</p><button type="button" class="btn btn-ink btn-sm" data-sign>Sign in</button></div>`;
-  const ACT = {
+  const OPEN = {
     settle: () => T().dialog('Send a waiting settle', T().session.in
       ? `<p class="small dlg-lead">The board of proved settles is read on tacit.finance. Each one pays its fee to the wallet that sends it.</p><dl class="rows"><div><dt>You pay</dt><dd>The network fee</dd></div><div><dt>You get</dt><dd>The settle's fee</dd></div></dl><button type="button" class="btn btn-ink" data-close>Send one</button>`
       : signBox('A settle is sent from your own wallet, and its fee is paid to it.')),
@@ -1740,8 +1734,8 @@
       <p class="micro dlg-foot">Downloads and every file the key was built from are on tacit.finance.</p>`),
   };
   page.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-act]');
-    if (b && ACT[b.dataset.act]) { ACT[b.dataset.act](); window.TacitAscii?.boot?.(); return; }
+    const b = e.target.closest('[data-open]');
+    if (b && OPEN[b.dataset.open]) { OPEN[b.dataset.open](); window.TacitAscii?.boot?.(); return; }
     const j = e.target.closest('[data-job]');
     if (!j) return;
     const done = j.hasAttribute('data-done');

@@ -19,7 +19,7 @@
 
   /* one line per asset */
   .pf-list { padding-top: 6px; }
-  .pf-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 110px; gap: 12px; width: 100%; text-align: left; min-height: 62px; padding: 10px 8px; margin: 0 -8px; width: calc(100% + 16px); border-radius: 12px; border-bottom: 0; transition: background-color .15s; }
+  .pf-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 110px; gap: 12px; text-align: left; min-height: 62px; padding: 10px 8px; margin: 0 -8px; width: calc(100% + 16px); border-radius: 12px; border-bottom: 0; transition: background-color .15s; }
   button.pf-row:hover, button.pf-row:focus-visible { background: var(--field); }
   .pf-row .who > span { display: grid; gap: 2px; min-width: 0; }
   .pf-row .who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -54,10 +54,9 @@
 .pf-sheet { display: flex; align-items: center; gap: 14px; }
 .pf-sheet img { width: 40px; height: 40px; }
 .pf-sheet div { display: grid; gap: 2px; }
-.pf-sheet b { font: 400 var(--t-24, 24px)/1.1 var(--mono); letter-spacing: -0.03em; }
+.pf-sheet b { font: 400 24px/1.1 var(--mono); letter-spacing: -0.03em; }
 .pf-sheet small { color: var(--ink-2); font-size: var(--t-13); }
 .dlg.pop { width: min(480px, calc(100vw - 24px)); background: none; box-shadow: none; overflow: visible; }
 .dlg.pop .pop-box { max-height: calc(100vh - 48px); overflow-y: auto; }
 .dlg.pop .box-head .dlg-x { margin-left: auto; }
 .dlg.pop .pop-in > [data-view] { display: block; }
-.dlg.pop .pop-in > [data-view][hidden] { display: none; }

@@ -7,7 +7,6 @@
       <div class="box er-ways">
         <div class="box-head"><span class="box-t">Liquidity providing <button type="button" class="qi" aria-label="About liquidity providing" data-tip="Pick one and its box opens. Farm rates are read live from tacit.finance's public data; the rest are the protocol's own terms. Nothing here locks what you put in."></button></span><span class="box-end mono small" data-role="asof"></span></div>
         <div class="box-body">
-
           <div class="er-g">
             <div class="er-gh"><b>Farms</b><span>TAC every second, no lock</span></div>
             <div class="er-h" aria-hidden="true"><span></span><span></span><span>A day</span><span>APR</span></div>
@@ -127,13 +126,12 @@
 
     <!-- the box for what is picked: only what it takes to act -->
     <div class="box er-act" id="er-act">
-
       <!-- farms -->
       <div data-view="farm" data-role="farm">
         <div class="box-head"><span class="box-t er-tt"><span class="er-ic two" data-role="icons"></span><span data-role="title">tETH and TAC</span></span><span class="seg" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Add</button><button type="button" data-v="out" aria-pressed="false">Withdraw</button><button type="button" data-v="claim" aria-pressed="false">Claim</button></span></div>
         <div class="box-body">
           <div data-dir="in" class="er-svc">
-            <dl class="rows er-with">
+            <dl class="rows">
               <div><dt>Pay with <button type="button" class="qi" aria-label="About paying" data-role="with-tip" data-tip=""></button></dt>
                 <dd><button type="button" class="rp" data-role="with" data-title="Pay with" data-value="eth" data-choices='[]'><span class="rp-v">ETH</span></button></dd></div>
             </dl>
@@ -188,7 +186,7 @@
           <p class="box-hint" data-role="hint">TACE is what Borrow TAC lends against TAC. Your liquidity is where people buy and sell it.</p>
           <dl class="rows">
             <div><dt>Range <button type="button" class="qi" aria-label="About the ranges" data-tip="Peg sits close to the price, from 0.9 to 1.111 of it, and earns 0.05% a swap. Backstop covers 0.5 to 2 of the price and earns 0.30% a swap. Outside its range a position stops trading and stops earning."></button></dt>
-              <dd><span class="seg" data-role="tier"><button type="button" data-v="peg" aria-pressed="true">Peg, 0.05%</button><button type="button" data-v="back" aria-pressed="false">Backstop, 0.30%</button></span></dd></div>
+              <dd><span class="seg"><button type="button" data-v="peg" aria-pressed="true">Peg, 0.05%</button><button type="button" data-v="back" aria-pressed="false">Backstop, 0.30%</button></span></dd></div>
           </dl>
           <div data-dir="in" class="er-svc">
             <div class="fld">
@@ -229,7 +227,7 @@
             <dl class="rows">
               <div><dt>Token</dt><dd><button type="button" class="ab" data-role="lp-tok" data-pick="tac,usdt,usdc,cusd,cbtc,spx" data-pick-title="Pair tETH with" data-asset="usdt"></button></dd></div>
               <div><dt>Fee <button type="button" class="qi" aria-label="About the fee" data-tip="Each pool has one fee, set by whoever starts it. 0.30% suits most tokens, 0.05% and 0.01% suit pairs that barely move, 1% suits the wild ones."></button></dt>
-                <dd><button type="button" class="rp" data-role="tier" data-title="Fee" data-value="30" data-choices='[["30","0.30%","Most tokens"],["5","0.05%","Pairs that barely move"],["100","1%","Volatile tokens"],["1","0.01%","Near the same price"]]'><span class="rp-v">0.30%</span></button></dd></div>
+                <dd><button type="button" class="rp" data-title="Fee" data-value="30" data-choices='[["30","0.30%","Most tokens"],["5","0.05%","Pairs that barely move"],["100","1%","Volatile tokens"],["1","0.01%","Near the same price"]]'><span class="rp-v">0.30%</span></button></dd></div>
               <div><dt>Pay with</dt><dd><button type="button" class="rp" data-role="lp-with" data-title="Pay with" data-value="eth" data-choices='[["eth","ETH","Half buys the token, then both go in","eth"],["priv","Private tETH and the token","Both from your private balance","teth"]]'><span class="rp-v">ETH</span></button></dd></div>
             </dl>
             <div class="fld">

@@ -2,7 +2,7 @@
 
 Landing and app are one page (`index.html`). `#/` is the landing; every other `#/<page>/<view>` shows one app page.
 How the pages are grouped, and where each page of tacit.finance went, is in [`IA.md`](./IA.md). House rules and the
-facts the copy may use are in `BRIEF.md`.
+facts the copy may use are in [`DESIGN.md`](./DESIGN.md).
 
 ## The rule
 
@@ -44,7 +44,7 @@ h1.vh                       the page name, for screen readers
 | Segments | `.seg > button[data-v][aria-pressed]` (`.seg.full` fills the row) | fires `tacit:seg` |
 | Main button | `button.btn.go[data-out][data-in][data-review-title][data-action][data-note]` | grey "Enter an amount" until the box's first amount is above 0 (`data-idle` for other words); then sign in, or a review built from the visible fields, rows and toggles |
 | Toggle row | `label.tg > svg + .tg-t (b + small) + input[type=checkbox][role=switch]` | as "Swap privately" on tacit.finance |
-| Loan slider | `.ltv[data-max][data-liq][data-span] > .ltv-top + .ltv-track (.ltv-zones, .ltv-fill, .ltv-mark, input.ltv-in) + .ltv-foot` | driven by `borrow.js` |
+| Loan slider | `.ltv[data-span] > .ltv-top + .ltv-track (.ltv-zones, .ltv-fill, .ltv-mark, input.ltv-in) + .ltv-foot` | driven by `borrow.js` |
 | Now and after | `table.cmp` with `td.after[data-z]` | `data-z="warn"` or `"liq"` colours it |
 | Lists | `.list > .li(.cols) > .who + .li-v + .li-acts > .mini` | |
 | Empty state | `.empty > .empty-art[data-ascii="mark"] + b + p` | |

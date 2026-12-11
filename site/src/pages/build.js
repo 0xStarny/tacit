@@ -26,7 +26,6 @@
   document.addEventListener('tacit:view', (e) => {
     if (e.detail.page !== 'build') return;
     const v = e.detail.view;
-    if (v === 'ceremony') { location.replace('#/build/praxis'); return; }
     if (v === 'prove' || v === 'relay' || v === 'bitcoin') { part(v); proveTab.setAttribute('aria-current', 'page'); }
   });
 
@@ -71,7 +70,7 @@
   /* actions that need a wallet, and the small dialogs */
   const art = '<div class="empty-art" data-ascii="mark" data-ascii-size="7" aria-hidden="true"></div>';
   const signBox = (why) => `<div class="empty">${art}<b>Sign in first</b><p>${why}</p><button type="button" class="btn btn-ink btn-sm" data-sign>Sign in</button></div>`;
-  const ACT = {
+  const OPEN = {
     settle: () => T().dialog('Send a waiting settle', T().session.in
       ? `<p class="small dlg-lead">The board of proved settles is read on tacit.finance. Each one pays its fee to the wallet that sends it.</p><dl class="rows"><div><dt>You pay</dt><dd>The network fee</dd></div><div><dt>You get</dt><dd>The settle's fee</dd></div></dl><button type="button" class="btn btn-ink" data-close>Send one</button>`
       : signBox('A settle is sent from your own wallet, and its fee is paid to it.')),
@@ -101,8 +100,8 @@
       <p class="micro dlg-foot">Downloads and every file the key was built from are on tacit.finance.</p>`),
   };
   page.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-act]');
-    if (b && ACT[b.dataset.act]) { ACT[b.dataset.act](); window.TacitAscii?.boot?.(); return; }
+    const b = e.target.closest('[data-open]');
+    if (b && OPEN[b.dataset.open]) { OPEN[b.dataset.open](); window.TacitAscii?.boot?.(); return; }
     const j = e.target.closest('[data-job]');
     if (!j) return;
     const done = j.hasAttribute('data-done');

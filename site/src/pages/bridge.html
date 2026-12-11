@@ -1,7 +1,7 @@
 <section class="page" data-page="bridge" data-title="Bridge" data-default-view="bridge" data-tone="paper" hidden>
   <h1 class="vh">Bridge</h1>
   <div class="stage">
-    <div class="box br-box">
+    <div class="box">
       <div class="box-head">
         <nav class="box-tabs" aria-label="Bridge">
           <a href="#/bridge" data-view="bridge">Bridge</a>
@@ -49,40 +49,40 @@
         <div class="box-sub"><button type="button" class="link" data-open="token">Another token</button><a href="docs/">How the bridge works</a></div>
       </div>
 
-        <div data-view="moving" hidden>
-          <div class="box-body" data-role="moving"></div>
-          <div class="box-sub"><button type="button" class="link" data-open="find">Can't see a bridge?</button><label class="br-ntf"><input type="checkbox" data-role="notify"> Tell me when one arrives</label></div>
-        </div>
-        <div data-view="notes" hidden>
-          <div class="box-body" data-role="notes"></div>
-          <div class="box-sub"><button type="button" class="link" data-open="receive">Receive TAC on Bitcoin</button><span></span></div>
-        </div>
-        <div data-view="providers" hidden>
-          <div class="box-body">
-            <p class="box-hint">Providers bridge and swap across the chains in minutes for a fee. Each swap locks both sides, so a provider never holds your money.</p>
-            <div class="br-pv">
-              <div class="br-pr">
-                <span class="br-ic"><img src="assets/tokens/tac.svg" alt=""></span>
-                <span class="br-n"><b>TAC</b><small>Bitcoin and Ethereum in minutes, both ways</small></span>
-                <span class="br-pt"><b>From 0.30% + 0.1 TAC</b><small>10 to 1,000 TAC a bridge</small></span>
-              </div>
-              <div class="br-pr">
-                <span class="br-ic"><img src="assets/tokens/teth.svg" alt=""></span>
-                <span class="br-n"><b>tETH</b><small>From Bitcoin back to private ETH</small></span>
-                <span class="br-pt"><b>A provider's fee</b><small>from Bitcoin only</small></span>
-              </div>
-              <div class="br-pr">
-                <span class="br-ic two"><img src="assets/tokens/btc.svg" alt=""><img src="assets/tokens/eth.svg" alt=""></span>
-                <span class="br-n"><b>BTC and ETH</b><small>Swap one for the other, both ways</small></span>
-                <span class="br-pt"><b>From 0.30% + 1,000 sats</b><small>at least 50,000 sats</small></span>
-              </div>
+      <div data-view="moving" hidden>
+        <div class="box-body" data-role="moving"></div>
+        <div class="box-sub"><button type="button" class="link" data-open="find">Can't see a bridge?</button><label class="br-ntf"><input type="checkbox" data-role="notify"> Tell me when one arrives</label></div>
+      </div>
+      <div data-view="notes" hidden>
+        <div class="box-body" data-role="notes"></div>
+        <div class="box-sub"><button type="button" class="link" data-open="receive">Receive TAC on Bitcoin</button><span></span></div>
+      </div>
+      <div data-view="providers" hidden>
+        <div class="box-body">
+          <p class="box-hint">Providers bridge and swap across the chains in minutes for a fee. Each swap locks both sides, so a provider never holds your money.</p>
+          <div class="br-pv">
+            <div class="br-pr">
+              <span class="br-ic"><img src="assets/tokens/tac.svg" alt=""></span>
+              <span class="br-n"><b>TAC</b><small>Bitcoin and Ethereum in minutes, both ways</small></span>
+              <span class="br-pt"><b>From 0.30% + 0.1 TAC</b><small>10 to 1,000 TAC a bridge</small></span>
             </div>
-            <dl class="rows">
-              <div><dt>Online now <button type="button" class="qi" aria-label="About providers online" data-tip="Who is online, their fees and the room each has are read live on tacit.finance. The figures above are the default terms a provider starts with."></button></dt><dd class="mute">Live on tacit.finance</dd></div>
-            </dl>
+            <div class="br-pr">
+              <span class="br-ic"><img src="assets/tokens/teth.svg" alt=""></span>
+              <span class="br-n"><b>tETH</b><small>From Bitcoin back to private ETH</small></span>
+              <span class="br-pt"><b>A provider's fee</b><small>from Bitcoin only</small></span>
+            </div>
+            <div class="br-pr">
+              <span class="br-ic two"><img src="assets/tokens/btc.svg" alt=""><img src="assets/tokens/eth.svg" alt=""></span>
+              <span class="br-n"><b>BTC and ETH</b><small>Swap one for the other, both ways</small></span>
+              <span class="br-pt"><b>From 0.30% + 1,000 sats</b><small>at least 50,000 sats</small></span>
+            </div>
           </div>
-          <div class="box-sub"><a href="#/defi/provide">Run a provider</a><span></span></div>
+          <dl class="rows">
+            <div><dt>Online now <button type="button" class="qi" aria-label="About providers online" data-tip="Who is online, their fees and the room each has are read live on tacit.finance. The figures above are the default terms a provider starts with."></button></dt><dd class="mute">Live on tacit.finance</dd></div>
+          </dl>
         </div>
+        <div class="box-sub"><a href="#/defi/provide">Run a provider</a><span></span></div>
+      </div>
     </div>
   </div>
 </section>

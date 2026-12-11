@@ -1,9 +1,8 @@
 /* Tacit ASCII layer.
-   - [data-ascii="flow|mark|hatch|micro"] gets a canvas of monospace characters behind its content.
-     Options: data-ascii-size (px, default 13), data-ascii-fade (y | x | xy | none),
-     data-ascii-cy (mark centre, fraction of height), data-ascii-scale (mark size), data-ascii-fit (contain | width),
-     data-ascii-notes (flow: how many orange notes travel through it).
-   - TacitAscii.post(src, view, opts) redraws any canvas as characters (used by the hero's two chains).
+   - [data-ascii="flow|mark|hatch"] gets a canvas of monospace characters behind its content.
+     Options: data-ascii-size (px, default 13), data-ascii-fade (y | x | xy | none), data-ascii-scale (mark size).
+   - TacitAscii.post(src, view, opts) redraws any canvas as characters (used by the landing kits and the app's menu art).
+   - TacitAscii.field(canvas, ground) is the glyph field behind the app.
    - A small lattice tile is exposed as --ascii-tile for the page margins (see tokens.css).
    Never put reading text on a flow: art and text live in separate zones. */
 (() => {
@@ -23,12 +22,12 @@
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
   /* the Tacit logo (ring and t, 32 units), rasterised once per size; returns per-cell coverage of ring and t */
-  function logoCells(W, H, m, mode, k, cy) {
+  function logoCells(W, H, m, k) {
     const R = 2, cw = Math.ceil(W / R), ch = Math.ceil(H / R);
     const c = document.createElement('canvas'); c.width = cw; c.height = ch;
     const x = c.getContext('2d', { willReadFrequently: true });
-    const s = (mode === 'width' ? W / 32 : Math.min(W / 32, H / 32) * k) / R;
-    const ox = (cw - 32 * s) / 2, oy = mode === 'width' ? 0 : ch * cy - 16 * s;
+    const s = Math.min(W / 32, H / 32) * k / R;
+    const ox = (cw - 32 * s) / 2, oy = ch * 0.5 - 16 * s;
     x.setTransform(s, 0, 0, s, ox, oy);
     x.lineCap = 'round'; x.lineJoin = 'round';
     x.strokeStyle = '#f00'; x.lineWidth = 2.5; x.beginPath(); x.arc(16, 16, 13, 0, Math.PI * 2); x.stroke();
@@ -72,8 +71,8 @@
 
     function colors() {
       col = {
-        base: prop(el, '--ascii', prop(el, '--tint', '#6B7898')),
-        ink: prop(el, '--ascii-ink', prop(el, '--ink', '#ECEEF3')),
+        base: prop(el, '--tint', '#6B7898'),
+        ink: prop(el, '--ink', '#ECEEF3'),
         sig: prop(el, '--signal', '#F7931A'),
       };
     }
@@ -85,7 +84,7 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       m = measure(size);
       cols = Math.ceil(W / m.w); rows = Math.ceil(H / m.h);
-      const n = +el.dataset.asciiNotes || (mode === 'flow' ? Math.max(2, Math.round(rows / 7)) : 0);
+      const n = mode === 'flow' ? Math.max(2, Math.round(rows / 7)) : 0;
       notes = Array.from({ length: n }, (_, i) => ({ r: Math.floor((i + 0.5) * rows / n + (Math.random() - 0.5) * 2), c0: Math.random() * cols, v: (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 5) }));
       return true;
     }
@@ -130,17 +129,13 @@
         }
       } else if (mode === 'mark') {
         if (!logo || logo.W !== W || logo.H !== H) {
-          logo = logoCells(W, H, m, el.dataset.asciiFit || 'contain', +el.dataset.asciiScale || 0.86, +el.dataset.asciiCy || 0.5);
+          logo = logoCells(W, H, m, +el.dataset.asciiScale || 0.86);
           logo.W = W; logo.H = H;
         }
-        const bg = el.dataset.asciiBg === 'hatch';
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             const i = r * logo.cols + c, a = logo.ring[i] || 0, b = logo.tee[i] || 0;
-            if (a < 0.12 && b < 0.12) {
-              if (bg && ((c + 2 * r) % 6 === 0 || ((c - 2 * r) % 6 + 6) % 6 === 0)) put(L.low, c, r, (c + 2 * r) % 6 === 0 ? '/' : '\\');
-              continue;
-            }
+            if (a < 0.12 && b < 0.12) continue;
             const w = Math.sin(c * 0.5 + r * 0.8 - t * 1.6) + 0.5 * Math.sin(r * 1.1 - c * 0.3 + t * 0.9);
             const v = Math.max(a, b);
             const ch = v > 0.55 ? (w > 0.6 ? '@' : w > -0.3 ? '#' : '%') : v > 0.3 ? (w > 0 ? '%' : 'x') : (w > 0 ? '+' : '=');
@@ -154,15 +149,6 @@
             if (f <= 0.05) continue;
             const a = (c + 2 * r) % 6 === 0, b = ((c - 2 * r) % 6 + 6) % 6 === 0;
             if (a || b) put(f > 0.6 ? L.mid : L.low, c, r, a && b ? 'X' : a ? '/' : '\\');
-          }
-        }
-      } else if (mode === 'micro') {
-        const word = 'tacit ';
-        for (let r = 0; r < rows; r++) {
-          const off = (r % 2) * 3;
-          for (let c = 0; c < cols; c++) {
-            const ch = word[(c + off) % word.length];
-            if (ch !== ' ' && fade(c, r) > 0.05) put(L.low, c, r, ch);
           }
         }
       }

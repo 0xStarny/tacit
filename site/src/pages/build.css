@@ -1,12 +1,10 @@
 .page[data-page="build"] {
   .pv-art { height: 132px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-2); }
   .bd-part { display: grid; gap: 10px; }
-  .bd-part[hidden] { display: none; }
   /* a quiet heading between groups of a part, in sentence case */
   .bd-h { margin: 14px 2px 0; font: 600 var(--t-15)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
   .bd-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .bd-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .bd-step[hidden], .bd-step [hidden] { display: none; }
   /* a setup line: the command, and a way to copy it */
   .bd-cmd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--field); text-align: left; cursor: copy; transition: background-color .15s; }
   .bd-cmd:hover { background: var(--raise); }

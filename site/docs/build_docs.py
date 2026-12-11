@@ -96,9 +96,8 @@ def prepare(md: str) -> str:
             indent = len(lm.group(1))
             if indent == 0 and not in_list and out and out[-1].strip():
                 out.append("")
-            if 0 < indent < 4:
-                line = " " * (indent * 2) + line[indent:]
-            elif indent >= 4:
+            if indent:
+                # GitHub nests a list at 2 spaces, python-markdown wants 4: double the indent
                 line = " " * (indent * 2) + line[indent:]
             in_list = True
             out.append(line)
@@ -138,7 +137,8 @@ def fix_slug(s: str) -> str:
 def clean_text(t: str, heading: bool) -> str:
     if not t.strip():
         return t
-    if t.strip() == "—" or t.strip() == "–":
+    if t.strip() in ("—", "–"):
+        # a lone dash is an empty table cell
         return t.replace("—", "none").replace("–", "none")
     t = re.sub(r"\s*→\s*", " to ", t)
     t = re.sub(r"\s*[⇄↔⇆]\s*", " and ", t)

@@ -30,7 +30,7 @@
   const themeBtn = $('#theme');
   function syncTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
-    themeBtn.textContent = dark ? 'Light' : 'Black';
+    themeBtn.textContent = dark ? 'Light' : 'Dark';
     themeBtn.setAttribute('aria-pressed', String(dark));
     document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#131417' : '#E6E6E4');
   }
@@ -56,6 +56,7 @@
 
   /* ---------- rendering ---------- */
   let current = null;
+  let headEls = [];
 
   function enhance(root) {
     root.querySelectorAll('pre').forEach((pre) => {
@@ -125,7 +126,6 @@
   addEventListener('hashchange', route);
 
   /* ---------- on this page follows the reading ---------- */
-  let headEls = [];
   let ticking = false;
   function spy() {
     ticking = false;

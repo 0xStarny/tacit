@@ -8,7 +8,6 @@
   .tac-when { font-size: var(--t-13); color: var(--ink-3); margin-left: auto; }
   .tac-chart { position: relative; height: clamp(220px, 32vh, 340px); margin: 10px 0 0; touch-action: pan-y; }
   .tac-art, .tac-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .tac-cv[hidden], .tac-art[hidden] { display: none; }
   .tac-hi, .tac-lo { position: absolute; right: 16px; font: 400 11.5px/1 var(--mono); color: var(--ink-3); pointer-events: none; }
   .tac-hi { top: 2px; }
   .tac-lo { bottom: 6px; }
@@ -21,7 +20,6 @@
 
   /* governance */
   .tac-gp { display: grid; gap: 8px; }
-  .tac-gp[hidden] { display: none; }
   .tac-gov .box-body > .rows { padding-bottom: 4px; }
   .tac-gf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .tac-gf .seg.opts { flex-wrap: wrap; }
@@ -29,7 +27,6 @@
   .tac-opts { display: grid; gap: 8px; }
   .tac-abs-t { font-size: var(--t-13); color: var(--ink-2); }
   .tac-add { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .tac-add [hidden] { display: none; }
   .tac-cnt { font: 400 12px/1 var(--mono); color: var(--ink-3); }
   .tac-ta { resize: vertical; min-height: 84px; font: 400 14px/1.5 var(--sans); }
 
@@ -53,6 +50,6 @@
     .tac-ul { grid-template-columns: minmax(0, 1fr); }
     .tac-ov .box-head, .tac-gov .box-head { flex-wrap: wrap; row-gap: 10px; }
     .tac-ov .box-head > .seg, .tac-gov .box-head > .seg { margin-left: 0; width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-    .tac-px { font-size: var(--t-36, 36px); }
+    .tac-px { font-size: var(--t-36); }
   }
 }

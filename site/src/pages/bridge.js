@@ -125,7 +125,6 @@
     go.dataset.reviewTitle = swap ? 'Review swap' : 'Review bridge';
     go.dataset.note = swap ? 'Keep this page open until it says Done.' : fast ? 'If no provider takes it, your lock opens again.' : dir === 'in' ? 'A bridge cannot be undone once its burn confirms on Bitcoin.' : 'You can follow it under Your bridges.';
     T().refreshGo();
-
   }
   function quote() {
     const v = parseFloat(sendIn.value) || 0, a = send.dataset.asset, g = get.dataset.asset;
@@ -201,7 +200,7 @@
 
   /* old addresses and links: ?a=tac, ?speed=fast, ?dir=out */
   document.addEventListener('tacit:view', (e) => {
-    const { page: pk, view, q } = e.detail;
+    const { page: pk, q } = e.detail;
     if (pk !== 'bridge') return;
     if (q && (q.get('a') || q.get('dir') || q.get('speed'))) {
       const a = q.get('a') || send.dataset.asset, dir = q.get('dir') || (a === 'eth' ? 'out' : 'in');

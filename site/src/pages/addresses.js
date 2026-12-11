@@ -73,9 +73,9 @@
       : signBox('see your buys', 'What you bought in the FACE sale, when it unlocks, and the claim.')),
   };
   page.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-role]');
-    if (!b || b.tagName !== 'BUTTON' || !OPEN[b.dataset.role]) return;
-    OPEN[b.dataset.role]();
+    const b = e.target.closest('[data-open]');
+    if (!b || !OPEN[b.dataset.open]) return;
+    OPEN[b.dataset.open]();
     window.TacitAscii?.boot?.();
   });
 })();

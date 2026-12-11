@@ -70,10 +70,10 @@
             <div class="list">
               <div class="li">
                 <div class="who"><div><b>Send a waiting settle</b><small>One settle, from the wallet you sign in with.</small></div></div>
-                <div class="li-acts"><button type="button" class="mini" data-act="settle">Send one</button></div>
+                <div class="li-acts"><button type="button" class="mini" data-open="settle">Send one</button></div>
               </div>
             </div>
-            <label class="sw"><span>Send them while this tab is open <button type="button" class="qi" aria-label="About sending from this tab" data-tip="A relay account kept in this browser sends each settle whose fee covers its gas with 20% to spare. It sends through Flashbots Protect, so a settle another wallet sends first costs nothing."></button></span><input type="checkbox" role="switch" data-role="auto" aria-label="Send them while this tab is open"></label>
+            <label class="sw"><span>Send them while this tab is open <button type="button" class="qi" aria-label="About sending from this tab" data-tip="A relay account kept in this browser sends each settle whose fee covers its gas with 20% to spare. It sends through Flashbots Protect, so a settle another wallet sends first costs nothing."></button></span><input type="checkbox" role="switch" aria-label="Send them while this tab is open"></label>
 
             <h2 class="bd-h">Run it on your machine</h2>
             <div class="list">
@@ -101,11 +101,11 @@
             <div class="list">
               <div class="li">
                 <div class="who"><div><b>Advance the header relay</b><small>Sends Bitcoin's block headers to BitcoinLightRelay.advanceTip, which checks each one's proof of work. Up to 40 headers a transaction.</small></div></div>
-                <div class="li-acts"><button type="button" class="mini" data-act="advance">Advance the relay</button></div>
+                <div class="li-acts"><button type="button" class="mini" data-open="advance">Advance the relay</button></div>
               </div>
               <div class="li">
                 <div class="who"><div><b>Submit a proof <button type="button" class="qi" aria-label="About proofs" data-tip="Each proof covers one batch of Bitcoin blocks. Tacit's prover looks for a new batch every 30 seconds. One batch cannot span more than 2,016 blocks."></button></b><small>Any wallet can submit a proof that is still waiting.</small></div></div>
-                <div class="li-acts"><button type="button" class="mini" data-act="proof">Submit the proof</button></div>
+                <div class="li-acts"><button type="button" class="mini" data-open="proof">Submit the proof</button></div>
               </div>
             </div>
           </div>
@@ -113,7 +113,7 @@
       </div>
 
       <!-- tasks: the jobs listed on tacit.finance/tasks -->
-      <div data-view="tasks" data-role="tasks" hidden>
+      <div data-view="tasks" hidden>
         <div class="box-body">
           <p class="box-hint">Small jobs anyone can do from a wallet. Each repays its network fees in TAC, with a tip.</p>
           <h2 class="bd-h">Open jobs</h2>
@@ -133,7 +133,7 @@
             <button type="button" class="li" data-job="Test the USDT bridge" data-done><div class="who"><div><b>Test the USDT bridge</b><small>Sending 5 USDT to Bitcoin and back: the first mainnet round trips of USDT, on 6 November.</small></div></div><span class="bd-st">Done</span></button>
           </div>
         </div>
-        <div class="box-sub"><span>Each step is paid to the account that sends it.</span><button type="button" class="link" data-act="how-tasks">How a task pays</button></div>
+        <div class="box-sub"><span>Each step is paid to the account that sends it.</span><button type="button" class="link" data-open="how-tasks">How a task pays</button></div>
       </div>
 
       <!-- praxis: the key smart contracts on Bitcoin run on, and the EVM pool's ceremony -->
@@ -149,7 +149,7 @@
           </dl>
           <input class="search" type="search" data-role="find" placeholder="Find yours: name, 0x address or hash" spellcheck="false" aria-label="Find your contribution">
           <p class="micro mute" data-role="find-note" hidden>The wall of contributions is read on tacit.finance.</p>
-          <button type="button" class="btn btn-ink bd-start" data-act="key">Get the key</button>
+          <button type="button" class="btn btn-ink bd-start" data-open="key">Get the key</button>
 
           <h2 class="bd-h">EVM pool ceremony</h2>
           <dl class="rows">
