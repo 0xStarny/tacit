@@ -1,0 +1,41 @@
+/* Direction 7: a framed layout. Sections alternate between framed panels (a rounded sheet inset from the window by a
+   small, even gap, with its own surface) and plain bands on the page ground, each opened by a centred header.
+   Everything else is the app's: Graphite surfaces, the box, fields, rows, buttons, art in characters. */
+.v[data-v="7"] {
+  --z-gap: clamp(10px, 2.2vw, 32px);
+  --z-wl: 1392px;
+  --z-wm: 1280px;
+  --z-pad: clamp(20px, 3.4vw, 48px);
+  --z-r: 20px;
+  --ascii-clear: calc(var(--z-wl) / 2 + var(--z-gap));
+
+  /* a framed section: the panel nearly fills the window, with an even gap around it */
+  .z7-frame { width: 100%; max-width: calc(var(--z-wl) + 2 * var(--z-gap)); margin-inline: auto; padding: var(--z-gap); }
+  .z7-panel { position: relative; border-radius: var(--z-r); background: var(--white); box-shadow: 0 0 0 1px var(--line); color: var(--ink); --surface: var(--white); }
+  /* a plain section: content on the page ground in a centred container */
+  .z7-plain { width: 100%; max-width: calc(var(--z-wm) + 2 * var(--z-gap)); margin-inline: auto; padding: clamp(56px, 7vw, 112px) var(--z-gap); }
+  .z7-plain.is-wide { max-width: calc(var(--z-wl) + 2 * var(--z-gap)); }
+
+  /* the centred section header: title, then one paragraph */
+  .z7-sh { display: grid; justify-items: center; gap: 18px; max-width: 55rem; margin: 0 auto clamp(36px, 4.4vw, 56px); text-align: center; }
+  .z7-sh .h2 { max-width: 100%; }
+  .z7-sh .lead { max-width: 44rem; }
+
+  .z7-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); transition: text-decoration-color .2s var(--ease), color .2s var(--ease); }
+  .z7-link:hover { text-decoration-color: currentColor; }
+  .z7-mono { font-family: var(--mono); font-size: .86em; letter-spacing: 0; }
+  .z7-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  /* a dark sheet that keeps the night set in either theme */
+  .z7-night {
+    --ink: var(--n-ink); --ink-2: var(--n-ink-2); --ink-3: var(--n-ink-3); --line: var(--n-line); --line-3: rgba(228, 228, 225, .22);
+    --paper: var(--night); --white: var(--night-2); --field: var(--night-3); --raise: #2A2B31; --card-top: #2A2B2F; --surface: var(--night);
+    --float: 0 0 0 1px rgba(228, 228, 225, .04), 0 40px 90px -50px #000;
+    background: var(--night); color: var(--n-ink);
+  }
+  .z7-night .btn-ink { background: var(--n-ink); color: var(--night); }
+}
+@media (min-width: 1800px) { .v[data-v="7"] { --z-wl: 1600px; --z-wm: 1440px; } }
+@media (min-width: 2200px) { .v[data-v="7"] { --z-wl: 1880px; --z-wm: 1680px; } }
+/* words in a value column keep their own spacing; only figures are tabular */
+.v[data-v="7"] .rows dd:not(.n) { font-variant-numeric: normal; }

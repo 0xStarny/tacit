@@ -1,0 +1,42 @@
+/* Direction 1, product first: the app's own boxes, large and working, next to plain left-aligned type.
+   Shared by every section's v1. Section headers sit on the left; the page margins stay clean. */
+.v[data-v="1"] {
+  /* no lattice in the margins: the product is the picture */
+  &::before { content: none; }
+
+  .d1-pad { padding-block: var(--sec); }
+  .d1-head { display: grid; gap: 16px; justify-items: start; margin-bottom: clamp(36px, 4.6vw, 64px); }
+  .d1-head .h2 { max-width: 100%; }
+  .d1-head .lead { max-width: 44rem; }
+  .d1-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .2s var(--ease), color .2s var(--ease); }
+  .d1-link:hover { text-decoration-color: currentColor; }
+  .d1-mono { font-family: var(--mono); font-size: .86em; letter-spacing: 0; }
+
+  /* a typed value: the orange caret is the visitor's own hand */
+  .d1-caret { display: none; width: 2px; height: .86em; margin-left: 2px; vertical-align: -0.06em; background: var(--signal); animation: d1-blink 1s steps(1) infinite; }
+  .typing .d1-caret { display: inline-block; }
+
+  /* the main button of a box, as the app draws it, here a link into the app */
+  .d1-go {
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; height: 54px; margin-top: 4px; border-radius: 12px;
+    font: 500 15.5px/1 var(--sans); letter-spacing: -0.01em;
+    background: var(--ink); color: var(--white);
+    transition: transform .2s var(--ease), box-shadow .2s, background-color .2s, color .2s;
+  }
+  .d1-go:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--signal); }
+  .d1-go.is-idle { background: var(--field); color: var(--ink-3); }
+  .d1-go.is-idle:hover { transform: none; box-shadow: none; }
+  .d1-go.is-busy { background: var(--field); color: var(--ink); }
+  .d1-go .d1-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--signal); transform: scaleX(0); transform-origin: 0 50%; }
+  .d1-go.is-busy .d1-bar { transform: scaleX(1); transition: transform var(--busy, 1.6s) linear; }
+}
+@keyframes d1-blink { 50% { opacity: 0; } }
+
+/* big screens: the page grows with the window, as the app does, instead of floating small in the middle */
+@media (min-width: 1800px) { .v[data-v="1"] > * { zoom: 1.15; } }
+@media (min-width: 2200px) { .v[data-v="1"] > * { zoom: 1.3; } }
+@media (min-width: 2500px) { .v[data-v="1"] > * { zoom: 1.45; } }
+
+/* landing, every direction: the tabular comma of the app font leaves a gap in text values */
+#landing .sec .rows dd { font-variant-numeric: normal; }

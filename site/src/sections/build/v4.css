@@ -1,0 +1,73 @@
+/* Build, Swiss ledger: the four papers as light sheets set like book covers on the grid (the app's box in its own
+   light Graphite, whatever the page theme), then what to build from them and who already has, as the app's lists. */
+#build > .v[data-v="4"] {
+  .bd4-papers { row-gap: clamp(28px, 3cqi, 48px); }
+  .bd4-papers > li { grid-column: span 3; }
+  .bd4-doc { display: grid; gap: clamp(14px, 1.4cqi, 22px); border-radius: 20px; }
+  .bd4-sheet {
+    /* the app's light Graphite steps, kept on the sheet in both themes: paper is light */
+    --card-top: #F7F7F6; --white: #F1F1EF; --field: #E7E7E6; --ink: #17181B; --ink-2: #5C5D62; --ink-3: #636468;
+    --line: rgba(23, 24, 27, .10); --line-3: rgba(23, 24, 27, .24); --tint: #7C7D85; --surface: var(--white);
+    display: flex; flex-direction: column; gap: clamp(10px, 1cqi, 16px);
+    aspect-ratio: 1 / 1.414; padding: clamp(16px, 1.7cqi, 30px);
+    color: var(--ink); overflow: hidden;
+    transition: transform .35s var(--ease);
+  }
+  .bd4-doc:hover .bd4-sheet, .bd4-doc:focus-visible .bd4-sheet { transform: translateY(-8px); }
+  .bd4-doc:hover .bd4-cap .u4 { text-decoration-color: currentColor; }
+  .bd4-top {
+    display: flex; align-items: center; gap: 8px; padding-bottom: clamp(10px, 1cqi, 16px); border-bottom: 1px solid var(--line);
+    font-size: clamp(11px, .85cqi, 15px); color: var(--ink-2);
+    & .mark { width: clamp(16px, 1.3cqi, 24px); height: auto; aspect-ratio: 1; color: var(--ink); }
+  }
+  .bd4-title {
+    margin-top: clamp(8px, 1.4cqi, 28px);
+    font-size: clamp(26px, 2.9cqi, 56px); line-height: .95; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance;
+  }
+  .bd4-abs { font-size: clamp(11.5px, .92cqi, 17px); line-height: 1.45; color: var(--ink-2); text-wrap: pretty; max-width: 22em; }
+  .bd4-paid {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-block: 1px solid var(--line);
+    font-size: clamp(11px, .85cqi, 15px); color: var(--ink-2);
+  }
+  .bd4-z {
+    padding: 4px 10px; border-radius: 8px; background: var(--field); outline: 1px dashed var(--line-3); outline-offset: -1px;
+    font: 400 clamp(12px, 1cqi, 18px)/1.2 var(--mono); color: var(--ink-3); letter-spacing: -0.02em;
+  }
+  .bd4-foot {
+    margin-top: auto; padding-top: clamp(10px, 1cqi, 16px); border-top: 1px solid var(--line);
+    font: 400 clamp(10.5px, .8cqi, 14px)/1.3 var(--mono); color: var(--ink-3); letter-spacing: -0.01em; word-break: break-all;
+  }
+  .bd4-cap { display: grid; gap: 3px; font-size: var(--t-15); color: var(--ink-2); }
+  .bd4-cap b { font-size: var(--t-17); font-weight: 600; color: var(--ink); letter-spacing: -0.012em; }
+  .bd4-cap .u4 { justify-self: start; margin-top: 6px; color: var(--ink); }
+
+  .bd4-more { margin-top: clamp(48px, 5.4cqi, 104px); row-gap: clamp(20px, 2cqi, 32px); align-items: start; }
+  .bd4-paths { grid-column: 1 / span 7; }
+  .bd4-with { grid-column: 8 / -1; }
+  .bd4-box .box-head { padding: clamp(14px, 1.4cqi, 22px) clamp(16px, 1.6cqi, 28px) 4px; }
+  .bd4-list { padding: 0 clamp(16px, 1.6cqi, 28px); }
+  .bd4-list .li { min-height: 72px; transition: background-color .15s; }
+  .bd4-list .li:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .bd4-list .li-v { font-size: 13px; color: var(--ink-2); text-align: right; }
+  .bd4-list li:last-child .li { border-bottom: 0; }
+  .bd4-box .box-sub { padding-inline: clamp(16px, 1.6cqi, 28px); }
+
+  @container (max-width: 1100px) {
+    .bd4-papers > li { grid-column: span 6; }
+    .bd4-paths, .bd4-with { grid-column: 1 / -1; }
+    .bd4-title { font-size: clamp(26px, 5cqi, 56px); }
+    .bd4-abs { font-size: clamp(12px, 1.7cqi, 17px); }
+    .bd4-top, .bd4-paid { font-size: clamp(11px, 1.5cqi, 15px); }
+    .bd4-foot { font-size: clamp(10.5px, 1.4cqi, 14px); }
+  }
+  @container (max-width: 760px) {
+    .bd4-list .li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .bd4-list .li-v { text-align: left; }
+  }
+  @container (max-width: 520px) {
+    .bd4-title { font-size: 7.4cqi; }
+    .bd4-abs { font-size: 11px; }
+    .bd4-sheet { padding: 14px; gap: 8px; }
+    .bd4-paid { display: none; }
+  }
+}

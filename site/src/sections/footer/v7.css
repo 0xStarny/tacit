@@ -1,0 +1,27 @@
+/* Footer: a compact framed banner (the ask on the left, the mark in characters on the right, kept apart),
+   then five columns under a hairline. */
+#footer > .v[data-v="7"] {
+  .z7f-banner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px; min-height: clamp(380px, 30vw, 460px); padding: 8px; overflow: hidden; background: linear-gradient(var(--card-top) 0, var(--white) 220px); }
+  .z7f-copy { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; padding: clamp(24px, 3.4vw, 48px); }
+  .z7f-head { display: grid; gap: 16px; }
+  .z7f-head .lead { max-width: 34rem; }
+  .z7f-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .z7f-art { position: relative; border-radius: 14px; background: var(--field); min-height: 260px; }
+
+  .z7f { max-width: calc(var(--z-wl) + 2 * var(--z-gap)); margin: 0 auto; padding: clamp(32px, 4vw, 56px) calc(var(--z-gap) + 8px) 28px; }
+  .z7f-menu { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 32px; padding: 40px 0 clamp(48px, 7vw, 96px); border-top: 1px solid var(--line); }
+  .z7f-brand { display: grid; gap: 14px; align-content: start; }
+  .z7f-brand .small { max-width: 18rem; }
+  .z7f-col { display: grid; gap: 10px; align-content: start; font-size: var(--t-15); }
+  .z7f-col b { font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .z7f-col a { color: var(--ink-2); transition: color .15s; }
+  .z7f-col a:hover { color: var(--ink); }
+  .z7f-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 900px) {
+    .z7f-banner { grid-template-columns: minmax(0, 1fr); }
+    .z7f-art { min-height: 220px; order: -1; }
+    .z7f-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .z7f-brand { grid-column: 1 / -1; }
+  }
+}

@@ -1,0 +1,34 @@
+/* Verify, product first: the app's Contracts box in the middle, every address with Copy and Etherscan, and what
+   you trust and don't trust on either side of it. */
+#verify > .v[data-v="1"] {
+  .f1 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .f1-col { padding-top: 14px; }
+  .f1-col h3 { margin-bottom: 10px; }
+  .f1-col li { display: grid; gap: 3px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .f1-col b { font-weight: 500; font-size: var(--t-15); line-height: 1.4; }
+  .f1-col small { font-size: var(--t-13); line-height: 1.45; color: var(--ink-2); }
+  .f1-live { margin-top: 18px; color: var(--ink-2); }
+
+  .f1-net { margin-left: auto; font-size: var(--t-13); color: var(--ink-3); }
+  .f1-addrs { display: grid; gap: 6px; }
+  .f1-addrs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--field); }
+  .f1-n { grid-column: 1 / -1; font-size: var(--t-13); color: var(--ink-2); }
+  .f1-addrs .addr { font-size: 13px; color: var(--ink); min-width: 0; }
+  .f1-acts { display: inline-flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--ink-2); }
+  .f1-acts a:hover, .f1-copy:hover { color: var(--ink); }
+  .f1-copy { font-size: 12.5px; color: var(--ink-2); }
+  .f1-rows { margin-top: 6px; }
+  .f1-rows dd { color: var(--ink); }
+  .box-sub { justify-content: flex-start; gap: 8px 20px; }
+
+  .f1-foot { margin-top: 40px; max-width: 52rem; color: var(--ink-2); text-wrap: pretty; }
+
+  @media (max-width: 1080px) {
+    .f1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .f1-box { grid-column: 1 / -1; grid-row: 1; max-width: 600px; }
+  }
+  @media (max-width: 640px) {
+    .f1 { grid-template-columns: minmax(0, 1fr); }
+    .box-body { padding-inline: 12px; }
+  }
+}

@@ -1,0 +1,63 @@
+/* Direction 6: the layout of a centred, panel-led page. Inset panels on the 1160 grid alternate with open, centred
+   headers; panels sit close together, open headers breathe. Everything else is the app's own: Graphite surfaces, the box,
+   fields, rows, buttons, type, and art drawn in characters. */
+.v[data-v="6"] {
+  --d6-r: 20px;
+  --d6-gap: 20px;
+  --d6-open: clamp(80px, 9vw, 128px);
+
+  /* a large panel: the app's box, lit from the top, at page scale */
+  .d6-panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: var(--d6-r); color: var(--ink); --surface: var(--white);
+    background: linear-gradient(var(--card-top) 0, var(--white) 340px);
+    box-shadow: 0 0 0 1px var(--line), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+  /* an island in the dark set, on either theme: the app's own dark tokens */
+  .d6-night {
+    --paper: #131417; --white: #1A1B1F; --field: #232428; --raise: #2A2B31; --card-top: #2A2B2F;
+    --ink: #E4E4E1; --ink-2: #9A9BA1; --ink-3: #86878D;
+    --line: rgba(228, 228, 225, .09); --line-2: rgba(228, 228, 225, .06); --line-3: rgba(228, 228, 225, .22);
+    --tint: #7C7D85; --surface: #0F1013;
+    --float: 0 0 0 1px rgba(228, 228, 225, .04), 0 40px 90px -50px #000;
+    background: #0F1013; color: var(--ink); color-scheme: dark;
+  }
+  .d6-panel.d6-night { background: #0F1013; box-shadow: 0 0 0 1px var(--line), 0 40px 90px -60px rgb(0 0 0 / .8); }
+  .d6-night .btn-ink { background: var(--ink); color: #131417; }
+  .d6-night .btn-ink:hover { background: #fff; }
+
+  /* word values in rows: no tabular figures, so a comma keeps its own width */
+  .rows dd:not(.n) { font-variant-numeric: normal; }
+
+  /* an open, centred header */
+  .d6-head { display: grid; justify-items: center; text-align: center; gap: 18px; max-width: 60rem; margin: 0 auto clamp(40px, 5vw, 56px); }
+  .d6-head .h2 { text-wrap: balance; }
+  .d6-head .lead { max-width: 42rem; text-wrap: balance; }
+  .d6-head .ctas { margin-top: 8px; }
+
+  /* art zones: a canvas of characters, never under text */
+  .d6-art { position: relative; overflow: hidden; }
+  .d6-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  /* a strip that runs sideways */
+  .d6-marq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .d6-marq-track { display: flex; width: max-content; animation: d6-marq var(--d6-marq-dur, 70s) linear infinite; }
+  .d6-marq-track > * { flex: none; margin-right: clamp(40px, 5vw, 72px); }
+  .d6-marq:hover .d6-marq-track { animation-play-state: paused; }
+  .d6-marq.paused .d6-marq-track { animation-play-state: paused; }
+
+  /* a fact: the figure in Plex Mono, then what it is */
+  .d6-fact { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; font-size: var(--t-15); color: var(--ink-2); }
+  .d6-fact b { font: 500 var(--t-17)/1 var(--mono); letter-spacing: -0.02em; color: var(--ink); }
+}
+@keyframes d6-marq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .v[data-v="6"] .d6-marq { -webkit-mask-image: none; mask-image: none; }
+  .v[data-v="6"] .d6-marq-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+  .v[data-v="6"] .d6-marq-track > [aria-hidden] { display: none; }
+}
+
+/* big screens: the layout grows with the window, as the app does */
+@media (min-width: 1800px) { .v[data-v="6"] > .d6-z { zoom: 1.18; } }
+@media (min-width: 2200px) { .v[data-v="6"] > .d6-z { zoom: 1.36; } }
+@media (min-width: 2800px) { .v[data-v="6"] > .d6-z { zoom: 1.62; } }

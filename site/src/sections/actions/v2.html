@@ -1,0 +1,52 @@
+<div class="v" data-v="2" data-tone="white">
+  <div class="d2-wrap pad">
+    <header class="d2-sh">
+      <h2 class="d2-h">What you can do</h2>
+      <p class="lead">One ID works on Bitcoin, in the private pool on Ethereum and on the Tacit chain. Each place has its own plate.</p>
+    </header>
+
+    <div class="box ac">
+      <div class="box-head">
+        <div class="box-tabs" role="tablist" aria-label="Where it happens">
+          <a href="#actions" role="tab" data-k="0" aria-current="true" aria-selected="true">Bitcoin</a>
+          <a href="#actions" role="tab" data-k="1" aria-selected="false">Private pool</a>
+          <a href="#actions" role="tab" data-k="2" aria-selected="false">Tacit chain</a>
+          <a href="#actions" role="tab" data-k="3" aria-selected="false">Between chains</a>
+        </div>
+        <a class="btn btn-line btn-sm ac-open" href="#/swap" data-role="open">Open in the app</a>
+      </div>
+      <div class="box-body">
+        <div class="d2-art ac-band" aria-hidden="true"></div>
+
+        <ul class="ac-list" data-k="0" role="tabpanel" aria-label="Bitcoin">
+          <li class="d2-li"><div><b>Issue assets</b><p>Hidden or fair-launch supply. An issuer can publish its supply opening for anyone to audit.</p></div></li>
+          <li class="d2-li"><div><b>Transfer</b><p>Amounts hidden, conservation proven by a kernel signature. Recipients recover credits from their key alone.</p></div></li>
+          <li class="d2-li"><div><b>Atomic offers</b><p>Sell an asset for BTC in one transaction. Bids are filled by a watchtower while the buyer is offline.</p></div></li>
+          <li class="d2-li"><div><b>A native AMM</b><p>Swaps, routes over up to four pools, and batch clearing at a uniform price. LP farms on top.</p></div></li>
+          <li class="d2-li"><div><b>Lock BTC for cBTC</b><p>A lock at your own address backs cBTC in the pool. Your key, no custodian.</p></div></li>
+          <li class="d2-li"><div><b>Calls into Ethereum</b><p>Bitcoin-signed calls reach the pool on Ethereum, paid in BTC only.</p></div></li>
+        </ul>
+        <ul class="ac-list" data-k="1" role="tabpanel" aria-label="Private pool" hidden>
+          <li class="d2-li"><div><b>Wrap and unwrap</b><p>ETH or ERC-20s become notes. Unwrap to any address.</p></div></li>
+          <li class="d2-li"><div><b>A confidential AMM</b><p>Swaps, routes, uniform-price batches and liquidity on one set of reserves.</p></div></li>
+          <li class="d2-li"><div><b>Pay by stealth</b><p>The recipient gets a one-time key. The sender can refund it if it stays unclaimed.</p></div></li>
+          <li class="d2-li"><div><b>Borrow cUSD</b><p>Against cBTC, at 150% to mint and 130% to liquidate.</p></div></li>
+          <li class="d2-li"><div><b>Gasless relays</b><p>Any operation relayed without gas, the relayer's fee bound inside the proof.</p></div></li>
+          <li class="d2-li"><div><b>Prove it yourself</b><p>Anyone can prove and settle their own operations, with no relayer at all.</p></div></li>
+        </ul>
+        <ul class="ac-list" data-k="2" role="tabpanel" aria-label="Tacit chain" hidden>
+          <li class="d2-li"><div><b>Private TAC payments</b><p>Each payment is proved on the payer's device. About a cent of TAC, landing in about a minute.</p></div></li>
+          <li class="d2-li"><div><b>One proof per block</b><p>Each block is one SP1 proof, checked on Ethereum.</p></div></li>
+          <li class="d2-li"><div><b>No ETH needed</b><p>Shield TAC from an Ethereum wallet without holding any ETH.</p></div></li>
+          <li class="d2-li"><div><b>Leaders and a forced queue</b><p>Leaders lock 1,000 TAC for a seat and take turns. A queue on Ethereum takes any spend no leader takes.</p></div></li>
+        </ul>
+        <ul class="ac-list" data-k="3" role="tabpanel" aria-label="Between chains" hidden>
+          <li class="d2-li"><div><b>Bitcoin to Ethereum</b><p>A full proof-of-work header relay feeds an SP1 guest. Roots are accepted after 24 confirmations.</p></div></li>
+          <li class="d2-li"><div><b>Bridge burn</b><p>Burn a note on Bitcoin paying only BTC. The pool mints it once on Ethereum.</p></div></li>
+          <li class="d2-li"><div><b>Fast lane</b><p>A bound Bitcoin note is spent directly on Ethereum, and can never be spent twice.</p></div></li>
+          <li class="d2-li"><div><b>Ethereum to Bitcoin</b><p>An SP1 light-client proof of pool storage, verified recursively on the Bitcoin side.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

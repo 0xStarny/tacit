@@ -1,0 +1,35 @@
+<div class="v" data-v="2" data-tone="night">
+  <div class="d2-wrap pad">
+    <header class="d2-sh">
+      <h2 class="d2-h">One note, two chains</h2>
+      <p class="lead">Banknotes print half a figure on each side, and it only closes when both sides are in register. A Tacit note is the same secp256k1 Pedersen commitment on Bitcoin and on Ethereum, so its value moves by proof, never by custody.</p>
+    </header>
+
+    <div class="hw">
+      <div class="d2-art hw-art" aria-hidden="true"></div>
+      <div class="hw-key" aria-hidden="true"><span>Bitcoin side</span><span>Ethereum side</span></div>
+
+      <div class="box hw-steps">
+        <ol class="hw-list">
+          <li><button type="button" class="hw-s" data-k="0" aria-pressed="true"><span class="hw-w">On Bitcoin</span><b>Sealed on Bitcoin</b><span class="hw-d">A note is issued or received in a Taproot envelope. Its amount is a Pedersen commitment with a range proof, so anyone can check that it balances and nobody can read it.</span></button></li>
+          <li><button type="button" class="hw-s" data-k="1" aria-pressed="false"><span class="hw-w">Bitcoin to Ethereum</span><b>Proven across</b><span class="hw-d">A full proof-of-work header relay feeds an SP1 guest, which folds Tacit envelopes into roots the pool accepts after 24 confirmations.</span></button></li>
+          <li><button type="button" class="hw-s" data-k="2" aria-pressed="false"><span class="hw-w">On Ethereum</span><b>Private on Ethereum</b><span class="hw-d">The same commitment is spent in the immutable pool to swap, lend against, farm or pay, relayed without gas with the fee bound inside the proof.</span></button></li>
+          <li><button type="button" class="hw-s" data-k="3" aria-pressed="false"><span class="hw-w">Ethereum to Bitcoin</span><b>Back to Bitcoin</b><span class="hw-d">An SP1 light-client proof of the pool's storage is verified recursively on the Bitcoin side, and the note is re-minted there. It can never be spent on both chains.</span></button></li>
+        </ol>
+      </div>
+
+      <div class="box hw-progs">
+        <div class="box-head"><span class="box-t">The programs that prove it</span></div>
+        <div class="box-body">
+          <p class="box-hint">Each is pinned by ELF hash to an immutable verifying key, and each rebuilds byte for byte. No multisig, federation or attestor set signs a bridge message.</p>
+          <dl class="rows hw-rows">
+            <div><dt>Settle guest</dt><dd>Proves pool operations</dd></div>
+            <div><dt>Bitcoin reflection guest</dt><dd>Folds Bitcoin blocks into roots the pool accepts</dd></div>
+            <div><dt>Ethereum reflection guest</dt><dd>Proves pool storage through sp1-helios</dd></div>
+            <div><dt>Block program</dt><dd>Checks a whole Tacit chain block in one run</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

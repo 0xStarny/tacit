@@ -1,0 +1,22 @@
+#hero > .v[data-v="3"] {
+  .d1 { font-size: clamp(46px, 6.1vw, 96px); }
+  .lead { margin-top: 24px; max-width: 34rem; }
+  .h3-live { margin-top: 26px; font-size: var(--t-13); color: var(--ink-3); }
+  .d3-step:first-child { padding-top: clamp(40px, 8svh, 96px); }
+  .d3-box .box-body { gap: 6px; }
+  .fld-row { justify-content: space-between; min-height: 40px; }
+  .h3-amt { font: 400 clamp(26px, 2.2vw, 34px)/1.1 var(--mono); letter-spacing: -0.04em; color: var(--ink-3); }
+  .h3-tk { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--t-15)/1 var(--sans); }
+  .h3-tk img { width: 22px; height: 22px; }
+  .h3-only { font-size: 12.5px; color: var(--ink-3); }
+  .rows dd[data-h3-home] { transition: color .2s; }
+}
+@media (min-width: 1900px) {
+  #hero > .v[data-v="3"] .d1 { font-size: clamp(96px, 5vw, 128px); }
+}
+@media (max-width: 820px) {
+  #hero > .v[data-v="3"] {
+    .d3-fig { aspect-ratio: 1 / 1.02; }
+    .d3-step:first-child { padding-top: calc(var(--nav-h) + 12px); }
+  }
+}

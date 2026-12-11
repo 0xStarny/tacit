@@ -1,0 +1,42 @@
+<div class="v" data-v="4" data-tone="paper">
+  <div class="w4 p4">
+    <header class="g4 s4">
+      <h2>What stays private</h2>
+      <p>Tacit hides what you hold and what you move. It does not hide that you use it.</p>
+    </header>
+
+    <div class="g4 pv4">
+      <section class="pv4-col" aria-labelledby="pv4-a">
+        <h3 class="pv4-w" id="pv4-a">Public</h3>
+        <p class="pv4-d">Anyone can read these, the same way anyone reads Bitcoin.</p>
+        <div class="box pv4-box">
+          <div class="box-head"><span class="box-t">Read by anyone</span></div>
+          <dl class="pv4-rows">
+            <div><dt>Bitcoin addresses and the transaction graph</dt><dd>Anyone</dd></div>
+            <div><dt>Asset ids on Bitcoin</dt><dd>Anyone</dd></div>
+            <div><dt>Deposits into and withdrawals out of the pool</dt><dd>Anyone</dd></div>
+            <div><dt>AMM reserves and their changes</dt><dd>Anyone</dd></div>
+            <div><dt>CDP position amounts<small>The owner stays unlinkable</small></dt><dd>Anyone</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="pv4-col" aria-labelledby="pv4-b">
+        <h3 class="pv4-w" id="pv4-b">Sealed</h3>
+        <p class="pv4-d">Sealed by commitments and proofs. Your key opens them, nothing else does.</p>
+        <div class="box pv4-box pv4-sealed" data-read="anyone">
+          <div class="box-head"><span class="box-t">Read as</span><span class="seg" role="group" aria-label="Read the sealed page as"><button type="button" data-v="anyone" aria-pressed="true">Anyone</button><button type="button" data-v="key" aria-pressed="false">Your key</button></span></div>
+          <dl class="pv4-rows">
+            <div style="--i:0"><dt>Amounts<small>Pedersen commitments and range proofs</small></dt><dd><span class="pv4-c"><span class="pv4-z">#%x#.##</span><span class="pv4-o">Every amount, in full</span></span></dd></div>
+            <div style="--i:1"><dt>Which of your notes a spend consumes<small>The pool sees a nullifier, never the note</small></dt><dd><span class="pv4-c"><span class="pv4-z">x#%##x%</span><span class="pv4-o">The note that paid</span></span></dd></div>
+            <div style="--i:2"><dt>Stealth recipients<small>Each payment goes to a one-time key</small></dt><dd><span class="pv4-c"><span class="pv4-z">%#x#%##</span><span class="pv4-o">Sender and recipient</span></span></dd></div>
+            <div style="--i:3"><dt>Trade sizes in prover-blind batches<small>Hidden even from the prover</small></dt><dd><span class="pv4-c"><span class="pv4-z">##x%#.#</span><span class="pv4-o">Yours, not the prover's</span></span></dd></div>
+          </dl>
+          <p class="pv4-say box-hint" aria-live="polite">Anyone can check the proofs. Nobody can read these lines.</p>
+        </div>
+      </section>
+
+      <p class="pv4-end">Every balance recovers from your key and the chain data alone.</p>
+    </div>
+  </div>
+</div>

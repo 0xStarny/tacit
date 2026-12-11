@@ -1,0 +1,63 @@
+/* Assets, Swiss ledger: a register of the four assets with the tickers set large and the prices read live, then
+   TAC line by line and its exit fee as a schedule that marks your own row. */
+#assets > .v[data-v="4"] {
+  .as4-head { padding: clamp(16px, 1.6cqi, 28px) clamp(16px, 1.6cqi, 28px) 0; justify-content: space-between; }
+  .as4-src { font-size: var(--t-13); color: var(--ink-3); }
+  .as4 .bx4 { padding-top: clamp(20px, 2.2cqi, 36px); }
+  .as4-t {
+    & td, & tbody th { vertical-align: middle; padding-block: clamp(16px, 1.6cqi, 26px); }
+    & td:nth-child(2) { color: var(--ink); max-width: 22em; }
+    & thead th:first-child { width: 22%; }
+  }
+  .as4-r { text-align: right; }
+  .as4-a { display: inline-flex; align-items: center; gap: clamp(12px, 1.2cqi, 20px); }
+  .as4-a img { width: clamp(32px, 2.8cqi, 52px); height: auto; aspect-ratio: 1; border-radius: 50%; }
+  .as4-a b { font-size: clamp(30px, 3.7cqi, 72px); line-height: 1; font-weight: 600; letter-spacing: -0.045em; color: var(--ink); }
+  .as4-t td.m4 { color: var(--ink); font-size: clamp(15px, 1.2cqi, 21px); white-space: nowrap; }
+  .as4-go { text-align: right; white-space: nowrap; }
+
+  .as4-tac { margin-top: clamp(20px, 2cqi, 32px); row-gap: clamp(20px, 2cqi, 32px); align-items: start; }
+  .as4-box .box-head { padding: clamp(14px, 1.4cqi, 22px) clamp(16px, 1.6cqi, 28px) 4px; }
+  .as4-facts { grid-column: 1 / span 7; }
+  .as4-fee { grid-column: 8 / -1; }
+  .as4-fee .box-body { padding: 10px clamp(16px, 1.6cqi, 28px) clamp(16px, 1.6cqi, 28px); gap: 12px; }
+  .as4-rows {
+    padding: 0 clamp(16px, 1.6cqi, 28px) clamp(8px, 1cqi, 16px);
+    & > div { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.2fr); gap: 16px; align-items: baseline; padding: 15px 0; border-top: 1px solid var(--line); }
+    & > div:first-child { border-top: 0; }
+    & dt { font-size: var(--t-15); color: var(--ink-2); }
+    & dd { font-size: var(--t-15); color: var(--ink); }
+  }
+  .as4-tiers {
+    margin-top: 6px;
+    & td { padding-block: 12px; transition: color .2s var(--ease), background-color .2s var(--ease); }
+    & td:first-child { padding-left: 10px; }
+    & td:last-child { padding-right: 10px; }
+    & thead th:first-child { padding-left: 10px; }
+    & thead th:last-child { padding-right: 10px; }
+    /* the row you would pay: yours, so marked in the signal colour */
+    & tr.on td { background: var(--field); color: var(--ink); }
+    & tr.on td:last-child { color: var(--signal); }
+    & tr.on td:first-child { border-radius: 10px 0 0 10px; }
+    & tr.on td:last-child { border-radius: 0 10px 10px 0; }
+  }
+
+  @container (max-width: 1100px) {
+    .as4-t thead th:nth-child(4), .as4-t td:nth-child(4) { display: none; }
+    .as4-facts, .as4-fee { grid-column: 1 / -1; }
+  }
+  @container (max-width: 760px) {
+    .as4-head { flex-direction: column; align-items: flex-start; }
+    .as4-t, .as4-t tbody { display: block; }
+    .as4-t thead { display: none; }
+    .as4-t tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .as4-t td, .as4-t tbody th { display: block; border: 0; padding: 0 !important; }
+    .as4-t tbody th { grid-column: 1; }
+    .as4-t td[data-k="Price now"] { grid-column: 2; grid-row: 1; align-self: center; }
+    .as4-t td:nth-child(2), .as4-t td:nth-child(3) { grid-column: 1 / -1; font-size: var(--t-13); }
+    .as4-t td:nth-child(3)::before { content: attr(data-k) ': '; color: var(--ink-3); }
+    .as4-go { grid-column: 1 / -1; text-align: left; padding-top: 6px !important; }
+    .as4-a b { font-size: 30px; }
+    .as4-rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+}

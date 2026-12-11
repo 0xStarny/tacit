@@ -1,0 +1,79 @@
+<div class="v" data-v="7" data-tone="paper">
+  <div class="z7-frame">
+    <div class="z7-panel z7-night z7v">
+      <div class="z7-sh">
+        <h2 class="h2">Check it yourself</h2>
+        <p class="lead">You rely on the chains and the proofs, not on the people running the servers. Every line here points to something you can read or run without asking anyone.</p>
+      </div>
+
+      <div class="box z7v-win">
+        <div class="box-head z7v-head">
+          <div class="box-tabs" role="tablist" aria-label="Files">
+            <a href="#verify" role="tab" data-f="0" aria-current="true">deployment.txt</a>
+            <a href="#verify" role="tab" data-f="1">trust.txt</a>
+            <a href="#verify" role="tab" data-f="2">proofs.txt</a>
+          </div>
+          <a class="btn btn-line btn-sm" href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Security policy</a>
+        </div>
+        <div class="box-body">
+          <div class="z7v-code">
+            <div class="z7v-bar"><span class="z7v-cap" data-role="cap">Ethereum mainnet, deploy block 25998736</span><button type="button" class="lnk" data-role="copy">Copy</button></div>
+            <div class="z7v-body">
+<pre class="z7v-file" data-f="0" data-cap="Ethereum mainnet, deploy block 25998736"><code><i># live on Ethereum mainnet since 2026-09-18</i>
+<b>ConfidentialPool</b>   0x000000000Ed1eabD231Be41d93b719056F7febFC
+<b>TAC ERC-20</b>         0xA1313eb9f3A445606D9583bcAc3ebeB56a858279
+<b>EVM pool</b>           0x000000c2A20657CE25f2Ba99737933D031AFBEE9
+<b>TAC asset id</b>       0xf0bbe868af10c6c67652a99709bf32048d1aa7194efe3e9a1ef1bde43f94762b
+
+<i># the pool, router and guests</i>
+<b>proxy</b>              none
+<b>upgrade path</b>       none
+<b>pause switch</b>       none
+<b>admin key</b>          none over escrow, exits or payouts
+
+<i># the periphery: CollateralEngine, FarmManager</i>
+<b>governed by</b>        2-of-5 ops multisig, one-hour delay, on-chain bounds
+
+<i># compare what runs on mainnet with the repository</i>
+<s>$</s> node tools/verify-live.mjs</code></pre>
+<pre class="z7v-file" data-f="1" data-cap="What the system rests on" hidden><code><i># you trust</i>
+Bitcoin and Ethereum consensus
+SP1 and Groth16 soundness
+the sp1-helios sync committee
+the ceremonies, only for the circuits that use them
+price feeds for cUSD and the cBTC escrow
+
+<i># you don't trust</i>
+<b>relayers</b>           their fee is bound inside your proof
+<b>the hosted API</b>     every balance recovers from your key plus chain data
+<b>IPFS gateways</b>      the app is static files you can serve yourself
+
+<i># liveness only depends on someone proving, and anyone can</i>
+<i># no multisig, federation or attestor set signs a bridge message</i></code></pre>
+<pre class="z7v-file" data-f="2" data-cap="SP1 programs and the ceremony" hidden><code><i># three SP1 programs, plus the Tacit chain's block program</i>
+<b>settle guest</b>                proves pool ops
+<b>bitcoin reflection guest</b>    folds Tacit envelopes into roots the pool accepts
+<b>ethereum reflection guest</b>   proves pool storage via sp1-helios
+<b>block program</b>               checks a Tacit chain block in one run
+
+<i># each pinned by ELF hash to an immutable verifying key</i>
+<i># each rebuilds byte for byte</i>
+
+<i># EVM pool key ceremony</i>
+<b>contributions</b>      176, from 120 keys
+<b>dates</b>              26 and 27 September 2026
+<b>sealed with</b>        Bitcoin block 968,840</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="z7v-links small" aria-label="Read further">
+        <a class="z7-link" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">See the audits</a>
+        <a class="z7-link" href="https://github.com/src-company/tacit/blob/main/docs/REPRODUCIBLE-BUILDS.md" rel="noopener">Rebuild the programs</a>
+        <a class="z7-link" href="https://github.com/src-company/tacit/blob/main/docs/CEREMONY.md" rel="noopener">Read the ceremony</a>
+        <a class="z7-link" href="https://tacit.finance/verify.html" rel="noopener">Recompute the TAC supply</a>
+      </nav>
+    </div>
+  </div>
+</div>

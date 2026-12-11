@@ -1,0 +1,63 @@
+/* How it works, Swiss ledger: two ledgers in the app's boxes, one per chain, the same commitment set large in both
+   on one baseline; the proofs that keep them in step sit in the narrow column between; then the four programs. */
+#how > .v[data-v="4"] {
+  .hw4 { row-gap: clamp(20px, 2.4cqi, 40px); align-items: stretch; }
+  .hw4-side { grid-column: span 5; display: flex; flex-direction: column; }
+  .hw4-btc { grid-column: 1 / span 5; }
+  .hw4-eth { grid-column: 8 / span 5; }
+  .hw4-side .box-head { padding: clamp(14px, 1.4cqi, 22px) clamp(16px, 1.6cqi, 28px) 0; justify-content: space-between; }
+  .hw4-side .src.static { margin-right: 0; padding: 0; height: auto; }
+  .hw4-f {
+    padding: clamp(28px, 3.4cqi, 64px) clamp(16px, 1.6cqi, 28px) clamp(24px, 3cqi, 56px);
+    font: 400 clamp(30px, 4.1cqi, 80px)/1 var(--mono); letter-spacing: -0.05em; white-space: nowrap; color: var(--ink);
+  }
+  .hw4-rows {
+    margin-top: auto; padding: 0 clamp(16px, 1.6cqi, 28px) clamp(8px, 1cqi, 16px);
+    & > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+    & dt { font-size: var(--t-15); font-weight: 500; color: var(--ink); }
+    & dd { font-size: var(--t-15); color: var(--ink-2); text-align: right; }
+  }
+
+  .hw4-mid { grid-column: 6 / span 2; display: flex; flex-direction: column; gap: clamp(24px, 2.6cqi, 44px); padding-top: clamp(14px, 1.4cqi, 22px); }
+  .hw4-x { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line-3); }
+  .hw4-xk { font-size: var(--t-13); color: var(--ink-3); }
+  .hw4-xt { font-size: clamp(17px, 1.45cqi, 26px); line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+  .hw4-xs { font-size: var(--t-13); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  .hw4-live { margin-top: auto; padding: 0; border-top: 1px solid var(--line); }
+  .hw4-live > div { border-bottom: 1px solid var(--line); }
+
+  .hw4-prim {
+    grid-column: 1 / span 8; margin-top: clamp(8px, 1cqi, 16px);
+    font-size: clamp(17px, 1.5cqi, 25px); line-height: 1.42; color: var(--ink-2); text-wrap: pretty;
+  }
+
+  .hw4-prog { margin-top: clamp(48px, 5cqi, 96px); }
+  .hw4-prog .box-head { padding: clamp(14px, 1.4cqi, 22px) clamp(16px, 1.6cqi, 28px) 0; }
+  .hw4-prog .bx4 { padding-top: clamp(18px, 2cqi, 32px); }
+  .hw4-t {
+    & thead th:first-child { width: 30%; }
+    & thead th:last-child { width: 22%; }
+    & tbody th b { font-size: clamp(17px, 1.5cqi, 26px); font-weight: 600; letter-spacing: -0.025em; }
+    & td:nth-child(2) { color: var(--ink); }
+  }
+  .hw4-sub { padding-inline: clamp(16px, 1.6cqi, 28px); font-size: var(--t-15); }
+
+  @container (max-width: 1100px) {
+    .hw4-btc { grid-column: 1 / span 6; }
+    .hw4-eth { grid-column: 7 / span 6; grid-row: 1; }
+    .hw4-mid { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; padding-top: 0; }
+    .hw4-live { grid-column: 1 / -1; }
+    .hw4-prim { grid-column: 1 / -1; }
+  }
+  @container (max-width: 760px) {
+    .hw4-btc, .hw4-eth { grid-column: 1 / -1; grid-row: auto; }
+    .hw4-mid { grid-template-columns: minmax(0, 1fr); }
+    .hw4-f { font-size: 10.4cqi; }
+    .hw4-t, .hw4-t tbody { display: block; }
+    .hw4-t thead { display: none; }
+    .hw4-t tr { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .hw4-t td, .hw4-t tbody th { display: block; border: 0; padding: 0; }
+    .hw4-t td:last-child { font-size: var(--t-13); color: var(--ink-3); }
+    .hw4-sub { font-size: var(--t-13); }
+  }
+}

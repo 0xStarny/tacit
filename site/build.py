@@ -11,7 +11,9 @@ SRC = ROOT / "src"
 SECTIONS = ["hero", "actions", "privacy", "assets", "how", "verify", "build", "footer"]
 LABELS = {"hero": "Hero", "actions": "Product", "privacy": "Privacy", "assets": "Assets", "how": "How it works", "verify": "Verify", "build": "Build", "footer": "Footer"}
 # five art directions: variant N of every section belongs to direction N (src/sections/<key>/v<N>.*, src/directions/d<N>.*)
-DIRECTIONS = 5
+DIRECTIONS = 7
+# directions shown by name in the switcher (layouts after these sites, in the app's own look)
+NAMES = {6: "Arcium", 7: "Zama"}
 # app pages, each one <section class="page" data-page="<key>"> in src/pages/<key>.html (+ optional .css and .js)
 PAGES = ["portfolio", "swap", "shield", "bridge", "defi", "borrow", "tac", "etch", "addresses", "build", "assets", "help", "missing"]
 
@@ -30,7 +32,10 @@ def main() -> None:
         for n in range(1, DIRECTIONS + 1):
             h, c, j = folder / f"v{n}.html", folder / f"v{n}.css", folder / f"v{n}.js"
             if h.exists():
-                parts.append(f"<!-- {key} v{n} -->\n" + h.read_text(encoding="utf-8").strip())
+                t = h.read_text(encoding="utf-8").strip()
+                if n in NAMES and "data-name=" not in t.split(">", 1)[0]:
+                    t = t.replace(f'data-v="{n}"', f'data-v="{n}" data-name="{NAMES[n]}"', 1)
+                parts.append(f"<!-- {key} v{n} -->\n" + t)
             if c.exists():
                 css.append(f"/* ---- {key} v{n} ---- */\n" + c.read_text(encoding="utf-8").strip())
             if j.exists():

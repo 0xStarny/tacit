@@ -1,0 +1,53 @@
+/* Product, Swiss ledger: one wide ledger of every action, a column per place it runs, filtered with the app's
+   segmented switch. The verbs are set large; each line opens the app. */
+#actions > .v[data-v="4"] {
+  .ac4-head { padding: clamp(16px, 1.6cqi, 28px) clamp(16px, 1.6cqi, 28px) 0; justify-content: space-between; }
+  .ac4 .bx4 { padding-top: clamp(20px, 2.2cqi, 36px); }
+  .ac4-t {
+    table-layout: fixed;
+    & th:nth-child(1) { width: 34%; }
+    & th:nth-child(2) { width: 19%; }
+    & th:nth-child(3) { width: 21%; }
+    & th:nth-child(4) { width: 17%; }
+    & th:nth-child(5) { width: 9%; }
+    & td { padding-block: clamp(18px, 1.7cqi, 28px); transition: color .2s var(--ease), background-color .2s var(--ease); }
+    & td:first-child { padding-right: clamp(16px, 3cqi, 56px); }
+    & td[data-c] { color: var(--ink); }
+    & td:last-child { text-align: right; vertical-align: middle; }
+    & tbody tr { cursor: pointer; }
+    & tbody tr:hover td { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+    & tbody tr:hover .ac4-v { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+  }
+  .ac4-v {
+    display: block; font-size: clamp(26px, 3.1cqi, 60px); line-height: 1; font-weight: 600; letter-spacing: -0.045em;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .ac4-l { display: block; max-width: 30em; color: var(--ink-2); text-wrap: pretty; }
+  /* the switch: the picked place stays in ink, the others step back, lines that do not run there leave */
+  .ac4[data-on]:not([data-on="all"]) .ac4-t [data-c] { color: var(--ink-3); }
+  .ac4[data-on="btc"] .ac4-t [data-c="btc"],
+  .ac4[data-on="pool"] .ac4-t [data-c="pool"],
+  .ac4[data-on="chain"] .ac4-t [data-c="chain"] { color: var(--ink); }
+  .ac4-sub { padding-inline: clamp(16px, 1.6cqi, 28px); font-size: var(--t-15); }
+
+  @container (max-width: 980px) {
+    .ac4-t { table-layout: auto; }
+    .ac4-t th:nth-child(n) { width: auto; }
+  }
+  /* phones: each line becomes a short list of where it runs */
+  @container (max-width: 760px) {
+    .ac4-head .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .ac4-t, .ac4-t tbody { display: block; }
+    .ac4-t thead { display: none; }
+    .ac4-t tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; border-top: 1px solid var(--line); padding: 18px 0; }
+    .ac4-t tr[hidden] { display: none; }
+    .ac4-t td { display: block; border: 0; padding: 0; background: none !important; }
+    .ac4-t td:first-child { grid-column: 1; padding: 0; }
+    .ac4-t td:last-child { grid-column: 2; grid-row: 1; align-self: start; }
+    .ac4-t td[data-c] { grid-column: 1 / -1; font-size: var(--t-13); padding-top: 8px; }
+    .ac4-t td[data-c]::before { content: attr(data-k) ': '; color: var(--ink-3); }
+    .ac4-t td[data-c]:empty { display: none; }
+    .ac4-v { font-size: 30px; margin-bottom: 8px; }
+    .ac4-sub { font-size: var(--t-13); }
+  }
+}

@@ -1,0 +1,35 @@
+#privacy > .v[data-v="5"] {
+  .pv5 { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
+  .pv5-box .box-body { gap: 12px; }
+  .pv5-art { height: clamp(200px, 22vw, 280px); }
+  .pv5-cap { font-size: 12.5px; line-height: 1.5; color: var(--ink-3); padding: 0 2px; }
+  .pv5-box .rows > div + div { border-top: 1px solid var(--line-2); }
+  .pv5-box .rows dd { min-width: 0; }
+  .pv5-tk { width: 18px; height: 18px; margin-right: 2px; }
+  .pv5-id { max-width: 15ch; color: var(--ink-2); font-size: 12.5px; }
+
+  .pv5-lists { display: grid; gap: 40px; min-width: 0; padding-top: 6px; }
+  .pv5-l { display: grid; gap: 6px; min-width: 0; }
+  .pv5-l .h4 { font-weight: 600; }
+  .pv5-kv { display: grid; margin-top: 10px; border-top: 1px solid var(--line); }
+  .pv5-kv > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .pv5-kv dt { font-size: var(--t-15); font-weight: 500; color: var(--ink); display: grid; gap: 2px; }
+  .pv5-kv dt small { font-size: var(--t-13); font-weight: 400; color: var(--ink-2); }
+  .pv5-kv dd { font-size: var(--t-13); color: var(--ink-2); text-align: right; min-width: 0; max-width: 18ch; justify-self: end; }
+  .pv5-kv dd.n { font: 400 12.5px/1.3 var(--mono); color: var(--ink); letter-spacing: -0.01em; }
+  .pv5-kv .addr { font-size: 12.5px; }
+  .pv5-a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: .2em; }
+  .pv5-a:hover { text-decoration-color: currentColor; }
+  .pv5-res { max-width: 22ch; white-space: normal; }
+  .pv5-wait { font-family: var(--sans); color: var(--ink-3); }
+  .pv5-foot { font-size: var(--t-15); color: var(--ink-2); }
+
+  @media (max-width: 960px) {
+    .pv5 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .pv5-kv > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .pv5-kv dd { justify-self: stretch; text-align: left; max-width: 100%; }
+    .pv5-box .rows > div { flex-wrap: wrap; padding-block: 6px; }
+  }
+}

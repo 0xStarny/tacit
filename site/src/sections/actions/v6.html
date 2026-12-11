@@ -1,0 +1,138 @@
+<div class="v" data-v="6" data-tone="paper">
+  <div class="wrap d6-z a6">
+    <header class="d6-head">
+      <h2 class="h2">What you can do</h2>
+      <p class="lead">One ID works on Bitcoin, in the private pool on Ethereum and on the Tacit chain. Each action opens the same box in the app.</p>
+    </header>
+
+    <div class="d6-panel a6-panel">
+      <div class="a6-tabs" role="tablist" aria-label="Actions">
+        <button type="button" role="tab" id="a6-t-shield" aria-controls="a6-p-shield"><img src="assets/tokens/teth.svg" alt="" width="20" height="20">Shield</button>
+        <button type="button" role="tab" id="a6-t-swap" aria-controls="a6-p-swap"><img src="assets/tokens/tac.svg" alt="" width="20" height="20">Swap</button>
+        <button type="button" role="tab" id="a6-t-send" aria-controls="a6-p-send"><img src="assets/tokens/wtac.svg" alt="" width="20" height="20">Send</button>
+        <button type="button" role="tab" id="a6-t-earn" aria-controls="a6-p-earn"><img src="assets/tokens/tace.svg" alt="" width="20" height="20">Earn</button>
+        <button type="button" role="tab" id="a6-t-bridge" aria-controls="a6-p-bridge"><img src="assets/tokens/btc.svg" alt="" width="20" height="20">Bridge</button>
+        <button type="button" role="tab" id="a6-t-borrow" aria-controls="a6-p-borrow"><img src="assets/tokens/cusd.svg" alt="" width="20" height="20">Borrow</button>
+      </div>
+
+      <div class="a6-body">
+        <!-- shield -->
+        <div class="a6-p" role="tabpanel" id="a6-p-shield" aria-labelledby="a6-t-shield">
+          <div class="a6-copy">
+            <p class="a6-q">Move ETH or tokens into the private pool, one for one. Unwrap to any address when you leave.</p>
+            <dl class="rows a6-rows">
+              <div><dt>Where</dt><dd>The confidential pool on Ethereum</dd></div>
+              <div><dt>You hold</dt><dd>tETH, one for one with ETH</dd></div>
+              <div><dt>Network fee</dt><dd>Paid by a relay, bound inside the proof</dd></div>
+            </dl>
+            <a class="btn btn-ink" href="#/shield">Open Shield</a>
+          </div>
+          <div class="a6-media">
+            <div class="fld"><div class="fld-top"><span class="fld-l">You shield</span><span>Wallet, public</span></div>
+              <div class="fld-row"><span class="a6-amt">0.25</span><span class="ab static"><img class="tk" src="assets/tokens/eth.svg" width="32" height="32" alt=""><span class="ab-t"><b>ETH</b></span></span></div></div>
+            <div class="fld priv"><div class="fld-top"><span class="fld-l">You hold privately</span><span>Private pool</span></div>
+              <div class="fld-row"><span class="a6-amt"><span class="seal live" style="--w:5ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/teth.svg" width="32" height="32" alt=""><span class="ab-t"><b>tETH</b></span></span></div></div>
+          </div>
+        </div>
+
+        <!-- swap -->
+        <div class="a6-p" role="tabpanel" id="a6-p-swap" aria-labelledby="a6-t-swap" hidden>
+          <div class="a6-copy">
+            <p class="a6-q">Trade inside the pool. The reserves are public, your size is not.</p>
+            <dl class="rows a6-rows">
+              <div><dt>Route</dt><dd>Over up to four pools</dd></div>
+              <div><dt>Batches</dt><dd>Cleared at one uniform price</dd></div>
+              <div><dt>Trade size</dt><dd>Hidden, even from the prover</dd></div>
+            </dl>
+            <a class="btn btn-ink" href="#/swap">Open Swap</a>
+          </div>
+          <div class="a6-media">
+            <div class="fld priv"><div class="fld-top"><span class="fld-l">From</span><span>Private pool</span></div>
+              <div class="fld-row"><span class="a6-amt"><span class="seal live" style="--w:5ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/teth.svg" width="32" height="32" alt=""><span class="ab-t"><b>tETH</b></span></span></div></div>
+            <div class="fld priv"><div class="fld-top"><span class="fld-l">To</span><span>Private pool</span></div>
+              <div class="fld-row"><span class="a6-amt"><span class="seal live" style="--w:7ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/tac.svg" width="32" height="32" alt=""><span class="ab-t"><b>TAC</b></span></span></div></div>
+          </div>
+        </div>
+
+        <!-- send -->
+        <div class="a6-p" role="tabpanel" id="a6-p-send" aria-labelledby="a6-t-send" hidden>
+          <div class="a6-copy">
+            <p class="a6-q">Pay a tacit1 ID or a one-time stealth key. A payment nobody claims comes back to you.</p>
+            <dl class="rows a6-rows">
+              <div><dt>On the Tacit chain</dt><dd>About a cent of TAC</dd></div>
+              <div><dt>Lands</dt><dd>In about a minute</dd></div>
+              <div><dt>Proved</dt><dd>On your own device</dd></div>
+            </dl>
+            <a class="btn btn-ink" href="#/portfolio">Open Portfolio</a>
+          </div>
+          <div class="a6-media">
+            <div class="fld priv"><div class="fld-top"><span class="fld-l">You send</span><span>Tacit chain</span></div>
+              <div class="fld-row"><span class="a6-amt"><span class="seal live" style="--w:5ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/tac.svg" width="32" height="32" alt=""><span class="ab-t"><b>TAC</b></span></span></div></div>
+            <div class="fld"><div class="fld-top"><span class="fld-l">To</span><span>A tacit1 ID or a stealth key</span></div>
+              <div class="fld-row"><span class="a6-to mono">tacit1</span></div></div>
+          </div>
+        </div>
+
+        <!-- earn -->
+        <div class="a6-p" role="tabpanel" id="a6-p-earn" aria-labelledby="a6-t-earn" hidden>
+          <div class="a6-copy">
+            <p class="a6-q">Put liquidity into a farm and earn wTAC every second. Nothing is locked.</p>
+            <dl class="rows a6-rows">
+              <div><dt>Paid</dt><dd>wTAC, every second</dd></div>
+              <div><dt>The farms pay</dt><dd data-live="apr">Live on tacit.finance</dd></div>
+              <div><dt>Lock</dt><dd>None</dd></div>
+            </dl>
+            <a class="btn btn-ink" href="#/defi">Open Earn</a>
+          </div>
+          <div class="a6-media">
+            <div class="fld priv"><div class="fld-top"><span class="fld-l">You add to a farm</span><span>Private pool</span></div>
+              <div class="fld-row"><span class="a6-amt"><span class="seal live" style="--w:5ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/teth.svg" width="32" height="32" alt=""><span class="ab-t"><b>tETH</b></span></span></div></div>
+            <div class="fld"><div class="fld-top"><span class="fld-l">You earn</span><span>Withdraw any time</span></div>
+              <div class="fld-row"><span class="a6-to">Every second</span><span class="ab static"><img class="tk" src="assets/tokens/wtac.svg" width="32" height="32" alt=""><span class="ab-t"><b>wTAC</b></span></span></div></div>
+          </div>
+        </div>
+
+        <!-- bridge -->
+        <div class="a6-p" role="tabpanel" id="a6-p-bridge" aria-labelledby="a6-t-bridge" hidden>
+          <div class="a6-copy">
+            <p class="a6-q">Move a note between Bitcoin and Ethereum by proof. No multisig, federation or attestor set signs it.</p>
+            <dl class="rows a6-rows">
+              <div><dt>Bitcoin to Ethereum</dt><dd>After 24 confirmations</dd></div>
+              <div><dt>Burn on Bitcoin</dt><dd>Paid in BTC only</dd></div>
+              <div><dt>The note</dt><dd>The same commitment on both sides</dd></div>
+            </dl>
+            <a class="btn btn-ink" href="#/bridge">Open Bridge</a>
+          </div>
+          <div class="a6-media">
+            <div class="pair a6-pair">
+              <span class="rp static"><span class="rp-l">From</span><span class="rp-v"><img src="assets/tokens/btc.svg" alt="">Bitcoin</span></span>
+              <span class="a6-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+              <span class="rp static"><span class="rp-l">To</span><span class="rp-v"><img src="assets/tokens/eth.svg" alt="">Ethereum</span></span>
+            </div>
+            <div class="fld priv"><div class="fld-top"><span class="fld-l">The note</span><span>Sealed on both chains</span></div>
+              <div class="fld-row"><span class="a6-amt"><span class="seal live" style="--w:6ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/tac.svg" width="32" height="32" alt=""><span class="ab-t"><b>TAC</b></span></span></div></div>
+          </div>
+        </div>
+
+        <!-- borrow -->
+        <div class="a6-p" role="tabpanel" id="a6-p-borrow" aria-labelledby="a6-t-borrow" hidden>
+          <div class="a6-copy">
+            <p class="a6-q">Lock BTC at your own address for cBTC, then borrow cUSD against it. No bitcoin is sold.</p>
+            <dl class="rows a6-rows">
+              <div><dt>Mint at</dt><dd>150% collateral</dd></div>
+              <div><dt>Liquidation at</dt><dd>130%</dd></div>
+              <div><dt>Repay</dt><dd>Any time</dd></div>
+            </dl>
+            <a class="btn btn-ink" href="#/borrow/btc">Open Borrow</a>
+          </div>
+          <div class="a6-media">
+            <div class="fld"><div class="fld-top"><span class="fld-l">You lock</span><span>Your own address</span></div>
+              <div class="fld-row"><span class="a6-amt">0.10</span><span class="ab static"><img class="tk" src="assets/tokens/btc.svg" width="32" height="32" alt=""><span class="ab-t"><b>BTC</b></span></span></div></div>
+            <div class="fld priv"><div class="fld-top"><span class="fld-l">You borrow</span><span>Nobody can tie it to you</span></div>
+              <div class="fld-row"><span class="a6-amt"><span class="seal live" style="--w:6ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/cusd.svg" width="32" height="32" alt=""><span class="ab-t"><b>cUSD</b></span></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

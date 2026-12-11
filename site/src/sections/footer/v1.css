@@ -1,0 +1,31 @@
+/* Footer, product first: the closing line beside the app's own sign-in choices, then the map. Flat, on night. */
+#footer > .v[data-v="1"] {
+  .o1 { padding-block: var(--sec) 32px; }
+  .o1-call { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 440px); gap: clamp(40px, 6vw, 104px); align-items: end; padding-bottom: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .o1-copy { display: grid; gap: 22px; justify-items: start; }
+  .o1-copy .lead { max-width: 34rem; }
+  .o1-ctas { justify-content: flex-start; margin-top: 4px; }
+  .o1-sign { display: grid; gap: 6px; }
+  .o1-sign-t { font-size: var(--t-15); font-weight: 500; margin-bottom: 6px; }
+  .o1-row { display: grid; gap: 2px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--n-ink) 6%, transparent); transition: background-color .15s; }
+  .o1-row:hover { background: color-mix(in srgb, var(--n-ink) 11%, transparent); }
+  .o1-row b { font-weight: 500; font-size: var(--t-15); }
+  .o1-row span { font-size: var(--t-13); color: var(--n-ink-2); }
+
+  .o1-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-block: 48px; }
+  .o1-map h3 { font-size: var(--t-13); font-weight: 500; color: var(--n-ink-3); margin-bottom: 12px; }
+  .o1-map li { padding: 5px 0; font-size: var(--t-15); }
+  .o1-map a { color: var(--n-ink-2); transition: color .15s; }
+  .o1-map a:hover { color: var(--n-ink); }
+
+  .o1-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .o1-bottom .wordmark { font-size: 18px; } .o1-bottom .mark { width: 22px; height: 22px; }
+
+  @media (max-width: 900px) {
+    .o1-call { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .o1-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .o1-ctas .btn { flex: 1 1 auto; }
+  }
+}

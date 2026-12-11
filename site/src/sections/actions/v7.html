@@ -1,0 +1,119 @@
+<div class="v" data-v="7" data-tone="paper">
+  <div class="z7-plain is-wide z7a">
+    <div class="z7-sh">
+      <h2 class="h2">What you can do with Tacit</h2>
+      <p class="lead">One tacit1 ID works on Bitcoin, in the private pool on Ethereum and on the Tacit chain. Every action shows what it will do before you sign.</p>
+    </div>
+
+    <div class="z7a-slider" aria-roledescription="carousel" aria-label="Actions">
+      <div class="z7a-track">
+        <article class="z7-panel z7a-slide" data-g="lock" aria-label="Shield">
+          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+          <div class="z7a-body">
+            <div class="z7a-text">
+              <h3 class="h3">Shield</h3>
+              <p class="body">Move ETH or tokens into the private pool, one for one. From there you can swap, send, farm or borrow without showing the amount.</p>
+              <dl class="rows z7a-rows">
+                <div><dt>You put in</dt><dd>ETH or an ERC-20, public</dd></div>
+                <div><dt>You hold</dt><dd>tETH or the token, sealed</dd></div>
+                <div><dt>Gas</dt><dd>None, the relayer's fee sits inside the proof</dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ink" href="#/shield">Open Shield</a>
+          </div>
+        </article>
+
+        <article class="z7-panel z7a-slide" data-g="trade" aria-label="Swap">
+          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+          <div class="z7a-body">
+            <div class="z7a-text">
+              <h3 class="h3">Swap</h3>
+              <p class="body">Trade inside the pool. The reserves are public, your size is not. On Bitcoin, a native AMM does the same with BTC.</p>
+              <dl class="rows z7a-rows">
+                <div><dt>Routes</dt><dd>Over up to four pools</dd></div>
+                <div><dt>Batches</dt><dd>Cleared at one uniform price</dd></div>
+                <div><dt>Trade size</dt><dd><span class="seal live" style="--w:7ch"></span></dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ink" href="#/swap">Open Swap</a>
+          </div>
+        </article>
+
+        <article class="z7-panel z7a-slide" data-g="pay" aria-label="Send">
+          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+          <div class="z7a-body">
+            <div class="z7a-text">
+              <h3 class="h3">Send</h3>
+              <p class="body">Pay a tacit1 ID or a one-time stealth key. If nobody claims a stealth payment, the sender can take it back.</p>
+              <dl class="rows z7a-rows">
+                <div><dt>On the Tacit chain</dt><dd>About a cent of TAC</dd></div>
+                <div><dt>Lands in</dt><dd>About a minute</dd></div>
+                <div><dt>Proof</dt><dd>Made on your own device</dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ink" href="#/portfolio">Open Send</a>
+          </div>
+        </article>
+
+        <article class="z7-panel z7a-slide" data-g="farm" aria-label="Earn">
+          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+          <div class="z7a-body">
+            <div class="z7a-text">
+              <h3 class="h3">Earn</h3>
+              <p class="body">Add liquidity to a farm and earn wTAC every second. Withdraw whenever you like, nothing is locked.</p>
+              <dl class="rows z7a-rows">
+                <div><dt>Rewards</dt><dd>wTAC, every second</dd></div>
+                <div><dt>Lock</dt><dd>None</dd></div>
+                <div><dt>Your position</dt><dd><span class="seal live" style="--w:7ch"></span></dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ink" href="#/defi">Open Earn</a>
+          </div>
+        </article>
+
+        <article class="z7-panel z7a-slide" data-g="bridge" aria-label="Bridge">
+          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+          <div class="z7a-body">
+            <div class="z7a-text">
+              <h3 class="h3">Bridge</h3>
+              <p class="body">Move a note between Bitcoin and Ethereum by proof. No multisig, federation or attestor set signs a bridge message.</p>
+              <dl class="rows z7a-rows">
+                <div><dt>Bitcoin to Ethereum</dt><dd>After 24 confirmations</dd></div>
+                <div><dt>Fast lane</dt><dd>A bound note, spent on Ethereum</dd></div>
+                <div><dt>Ethereum to Bitcoin</dt><dd>An SP1 light-client proof</dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ink" href="#/bridge">Open Bridge</a>
+          </div>
+        </article>
+
+        <article class="z7-panel z7a-slide" data-g="borrow" aria-label="Borrow">
+          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+          <div class="z7a-body">
+            <div class="z7a-text">
+              <h3 class="h3">Borrow</h3>
+              <p class="body">Lock BTC at your own address for cBTC, then borrow cUSD against it. No bitcoin is sold, and nobody can tie the loan to you.</p>
+              <dl class="rows z7a-rows">
+                <div><dt>Mint</dt><dd>At 150% collateral</dd></div>
+                <div><dt>Liquidation</dt><dd>At 130%</dd></div>
+                <div><dt>Repay</dt><dd>Any time</dd></div>
+              </dl>
+            </div>
+            <a class="btn btn-ink" href="#/borrow/btc">Open Borrow</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="z7a-ctl">
+        <div class="box-tabs z7a-tabs" role="tablist" aria-label="Pick an action">
+          <a href="#actions" role="tab" data-i="0" aria-current="true">Shield</a>
+          <a href="#actions" role="tab" data-i="1">Swap</a>
+          <a href="#actions" role="tab" data-i="2">Send</a>
+          <a href="#actions" role="tab" data-i="3">Earn</a>
+          <a href="#actions" role="tab" data-i="4">Bridge</a>
+          <a href="#actions" role="tab" data-i="5">Borrow</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

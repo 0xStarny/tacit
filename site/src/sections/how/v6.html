@@ -1,0 +1,27 @@
+<div class="v" data-v="6" data-tone="paper">
+  <div class="wrap d6-z w6">
+    <header class="d6-head w6-head">
+      <h2 class="h2">How it is built</h2>
+      <p class="lead">Two full ledgers, one on each chain, kept in step by zero-knowledge proofs in both directions. No multisig, federation or attestor set signs a bridge message.</p>
+    </header>
+
+    <div class="d6-panel d6-night w6-panel" data-tone="night">
+      <div class="w6-copy">
+        <h3 class="h2 w6-t">One note, two chains</h3>
+        <p class="body">The note is the same secp256k1 Pedersen commitment on both sides, so its value moves by proof, never by custody.</p>
+        <div class="w6-steps" role="tablist" aria-label="The note's way">
+          <button type="button" role="tab" id="w6-t-a" aria-controls="w6-p-a">Sealed on Bitcoin</button>
+          <div class="w6-p" role="tabpanel" id="w6-p-a" aria-labelledby="w6-t-a"><p class="small">A note is issued or received in a Taproot envelope. Its amount is a Pedersen commitment with a range proof: anyone can check that it balances, nobody can read it.</p></div>
+          <button type="button" role="tab" id="w6-t-b" aria-controls="w6-p-b">Proven across</button>
+          <div class="w6-p" role="tabpanel" id="w6-p-b" aria-labelledby="w6-t-b" hidden><p class="small">A full proof-of-work header relay feeds an SP1 guest, which folds Tacit envelopes into roots the pool accepts after 24 confirmations.</p></div>
+          <button type="button" role="tab" id="w6-t-c" aria-controls="w6-p-c">Private on Ethereum</button>
+          <div class="w6-p" role="tabpanel" id="w6-p-c" aria-labelledby="w6-t-c" hidden><p class="small">The same commitment is spent in the immutable pool to swap, borrow against, farm or pay. Any op can be relayed without gas, the relayer's fee bound inside the proof.</p></div>
+          <button type="button" role="tab" id="w6-t-d" aria-controls="w6-p-d">Back to Bitcoin</button>
+          <div class="w6-p" role="tabpanel" id="w6-p-d" aria-labelledby="w6-t-d" hidden><p class="small">An SP1 light-client proof of the pool's storage is verified recursively on the Bitcoin side. A note can never be spent on both chains.</p></div>
+        </div>
+        <a class="btn btn-line" href="docs/">Read how it works</a>
+      </div>
+      <div class="d6-art w6-art" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>

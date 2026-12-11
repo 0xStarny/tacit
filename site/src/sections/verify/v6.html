@@ -1,0 +1,78 @@
+<div class="v" data-v="6" data-tone="paper">
+  <div class="wrap d6-z c6">
+    <header class="d6-head">
+      <h2 class="h2">Check it yourself</h2>
+      <p class="lead">You rely on the chains and the proofs, not on the people running the servers. Each line below points to something you can read or run without asking anyone.</p>
+    </header>
+
+    <div class="c6-list">
+      <details class="c6-i" open>
+        <summary><span class="c6-q">What you trust</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <dl class="rows c6-rows">
+            <div><dt>Bitcoin and Ethereum consensus</dt><dd>The chains</dd></div>
+            <div><dt>SP1 and Groth16 soundness</dt><dd>The proofs</dd></div>
+            <div><dt>The sp1-helios sync committee</dt><dd>Ethereum's light client</dd></div>
+            <div><dt>The ceremonies</dt><dd>Only for circuits that use them</dd></div>
+            <div><dt>Price feeds</dt><dd>For cUSD and the cBTC escrow</dd></div>
+          </dl>
+        </div>
+      </details>
+      <details class="c6-i">
+        <summary><span class="c6-q">What you don't trust</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <dl class="rows c6-rows">
+            <div><dt>Relayers</dt><dd>Their fee is bound inside your proof</dd></div>
+            <div><dt>The hosted API</dt><dd>Every balance recovers from your key and chain data</dd></div>
+            <div><dt>IPFS gateways</dt><dd>The app is static files you can serve yourself</dd></div>
+          </dl>
+          <p class="small">Liveness only depends on someone proving, and anyone can. The periphery (CollateralEngine, FarmManager) is run by a 2-of-5 ops multisig with a one-hour delay, inside on-chain bounds.</p>
+        </div>
+      </details>
+      <details class="c6-i">
+        <summary><span class="c6-q">Contracts and verifying keys</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <p class="small">Every mainnet address and key, deployed at deterministic CREATE3 addresses. The pool, router and guests are immutable: no proxy, no upgrade path, no pause switch.</p>
+          <p class="c6-code"><span class="addr"><span>0x000000000Ed1eabD231Be41d93b7190</span><span>56F7febFC</span></span></p>
+          <a class="link small" href="https://github.com/src-company/tacit/blob/main/docs/DEPLOYMENTS.md" rel="noopener">Read the deployments</a>
+        </div>
+      </details>
+      <details class="c6-i">
+        <summary><span class="c6-q">Byte-for-byte builds</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <p class="small">The settle guest, the Bitcoin and Ethereum reflection guests and the Tacit chain's block program are each pinned by ELF hash to an immutable verifying key, and each rebuilds byte for byte from the repository.</p>
+          <a class="link small" href="https://github.com/src-company/tacit/blob/main/docs/REPRODUCIBLE-BUILDS.md" rel="noopener">Rebuild them</a>
+        </div>
+      </details>
+      <details class="c6-i">
+        <summary><span class="c6-q">The ceremony</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <p class="small">176 contributions from 120 keys on 26 and 27 September 2026, sealed with Bitcoin block 968,840.</p>
+          <a class="link small" href="https://github.com/src-company/tacit/blob/main/docs/CEREMONY.md" rel="noopener">Read the transcript</a>
+        </div>
+      </details>
+      <details class="c6-i">
+        <summary><span class="c6-q">TAC supply</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <p class="small">The page reads Bitcoin, IPFS and Ethereum in your browser and recomputes the supply, with no server asked.</p>
+          <a class="link small" href="https://tacit.finance/verify.html" rel="noopener">tacit.finance/verify.html</a>
+        </div>
+      </details>
+      <details class="c6-i">
+        <summary><span class="c6-q">The live deployment</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <p class="small">Compares what runs on mainnet with the code in the repository.</p>
+          <p class="c6-code">node tools/verify-live.mjs</p>
+          <a class="link small" href="https://github.com/src-company/tacit/blob/main/docs/VERIFY-LIVE.md" rel="noopener">How it checks</a>
+        </div>
+      </details>
+      <details class="c6-i">
+        <summary><span class="c6-q">Audits and the bug bounty</span><span class="c6-k" aria-hidden="true"></span></summary>
+        <div class="c6-a">
+          <p class="small">The full history of security reviews in one index, and how to report an issue in the production contracts.</p>
+          <p class="c6-links"><a class="link small" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">The audits</a><a class="link small" href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">The security policy</a></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>

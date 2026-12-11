@@ -1,0 +1,38 @@
+/* Build, product first: the repository as a file browser in the app's box. Pick a document, read what it covers,
+   open it on GitHub. The preview carries the mark in glyphs, as the app's empty states do. */
+#build > .v[data-v="1"] {
+  .b1-head { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+  .b1-repo { gap: 10px; }
+  .b1-repo .mark { width: 22px; height: 22px; }
+  .b1-br { font: 400 12.5px/1 var(--mono); color: var(--ink-2); padding: 6px 9px; border-radius: 7px; background: var(--field); }
+  .b1-gh { margin-left: auto; font-size: var(--t-13); color: var(--ink-2); }
+  .b1-gh:hover { color: var(--ink); }
+
+  .b1-body { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); min-height: 440px; }
+  .b1-tree { padding: 10px; border-right: 1px solid var(--line); }
+  .b1-dir { padding: 10px 12px 4px; font-size: var(--t-13); color: var(--ink-3); }
+  .b1-f { display: block; width: 100%; padding: 9px 12px 9px 24px; border-radius: 10px; text-align: left; font: 400 13.5px/1.3 var(--mono); letter-spacing: -0.01em; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: background-color .15s, color .15s; }
+  .b1-f:hover { color: var(--ink); background: var(--field); }
+  .b1-f[aria-selected="true"] { color: var(--ink); background: var(--raise); }
+
+  .b1-view { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; row-gap: 12px; padding: 30px 32px 28px; }
+  .b1-path { font: 400 13px/1.4 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+  .b1-view .body { max-width: 34rem; }
+  .b1-art { position: relative; min-height: 150px; margin-block: 12px 8px; border-radius: 12px; background: var(--field); overflow: hidden; }
+  .b1-go { justify-self: start; }
+
+  .b1-with { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(24px, 4vw, 64px); margin-top: 36px; }
+  .b1-with b { font-weight: 600; color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .b1-body { grid-template-columns: minmax(0, 1fr); }
+    .b1-tree { border-right: 0; border-bottom: 1px solid var(--line); }
+    .b1-view { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+    .b1-art { display: none; }
+    .b1-with { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .b1-head { padding: 12px 14px; }
+    .b1-gh { display: none; }
+  }
+}

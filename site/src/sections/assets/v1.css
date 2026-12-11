@@ -1,0 +1,49 @@
+/* Assets, product first: the app's portfolio drawn wide. The total and every balance are sealed; prices are public
+   and read now. A row opens in place to show what backs the asset and the way in. */
+#assets > .v[data-v="1"] {
+  .s1-pf { overflow: hidden; }
+  .s1-head { padding: 16px 22px 0; }
+  .s1-asof { margin-left: auto; font-size: var(--t-13); color: var(--ink-3); }
+
+  .s1-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; padding: 18px 22px 26px; }
+  .s1-total { display: grid; justify-items: start; gap: 10px; }
+  .s1-big { display: block; height: 1em; }
+  .s1-big .seal { height: 44px; border-radius: 6px; --seal-fs: 40px; vertical-align: 0; }
+  .s1-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .s1-acts a { display: grid; justify-items: center; gap: 7px; min-width: 76px; padding: 12px 10px 10px; border-radius: 12px; background: var(--field); font-size: var(--t-13); color: var(--ink-2); transition: background-color .15s, color .15s; }
+  .s1-acts a:hover { background: var(--raise); color: var(--ink); }
+  .s1-ic { width: 20px; height: 20px; display: grid; place-items: center; color: var(--ink); }
+  .s1-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .s1-table { border-top: 1px solid var(--line); padding: 4px 10px 10px; }
+  .s1-r { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, .8fr) 120px; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 10px 12px; border-radius: 12px; text-align: left; transition: background-color .15s; }
+  .s1-h { min-height: 40px; font-size: 12.5px; color: var(--ink-3); }
+  .s1-h span:nth-child(n+3), .s1-r > span:nth-child(n+3) { justify-self: end; text-align: right; }
+  button.s1-r:hover, .s1-item.is-open > .s1-r { background: var(--field); }
+  .s1-back { font-size: var(--t-15); color: var(--ink-2); }
+  .s1-px { white-space: nowrap; }
+  .s1-bal .seal { --seal-fs: 13px; height: 16px; }
+
+  /* the row opens in place */
+  .s1-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+  .s1-item.is-open .s1-more { grid-template-rows: 1fr; }
+  .s1-in { overflow: hidden; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; padding: 0 12px 0 56px; }
+  .s1-item.is-open .s1-in { padding-block: 14px 20px; }
+  .s1-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; flex: 1 1 520px; }
+  .s1-facts dt { font-size: 12.5px; color: var(--ink-3); }
+  .s1-facts dd { font-size: var(--t-15); line-height: 1.45; text-wrap: pretty; }
+
+  @media (max-width: 860px) {
+    .s1-r { grid-template-columns: minmax(0, 1fr) auto; }
+    .s1-back, .s1-bal, .s1-h span:nth-child(2), .s1-h span:nth-child(4) { display: none; }
+    .s1-in { padding-left: 12px; }
+    .s1-facts { grid-template-columns: minmax(0, 1fr); flex-basis: 100%; }
+  }
+  @media (max-width: 560px) {
+    .s1-head, .s1-top { padding-inline: 16px; }
+    .s1-asof { display: none; }
+    .s1-acts { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .s1-acts a { min-width: 0; padding: 10px 2px 8px; font-size: 12px; }
+    .s1-table { padding-inline: 4px; }
+  }
+}

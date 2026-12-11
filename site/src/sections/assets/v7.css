@@ -1,0 +1,13 @@
+/* Assets, as one row of four tall tiles: the coin struck in characters at the top, the facts at the foot. */
+#assets > .v[data-v="7"] {
+  .z7s-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+  .z7s-tile { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; padding: 8px 8px 24px; border-radius: var(--z-r); background: var(--white); }
+  .z7s-art { position: relative; flex: none; height: clamp(220px, 19vw, 340px); border-radius: 14px; background: var(--field); overflow: hidden; }
+  .z7s-text { display: grid; gap: 14px; padding: 0 16px; align-content: start; justify-items: start; }
+  .z7s-text .h4 { text-wrap: balance; min-height: calc(2.5em + 24px); }
+  .z7s-sym { display: block; font: 400 var(--t-13)/1.4 var(--mono); color: var(--ink-3); letter-spacing: 0; margin-bottom: 6px; }
+  .z7s-rows { width: 100%; border-top: 1px solid var(--line); padding: 4px 0 0; }
+  .z7s-rows > div { border-bottom: 1px solid var(--line-2); }
+  @media (max-width: 1100px) { .z7s-grid { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .z7s-grid { grid-template-columns: minmax(0, 1fr); } .z7s-tile { min-height: 0; } .z7s-art { flex: none; height: 200px; } }
+}

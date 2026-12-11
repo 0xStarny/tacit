@@ -1,0 +1,52 @@
+<div class="v" data-v="4" data-tone="paper">
+  <div class="w4 p4">
+    <header class="g4 s4">
+      <h2>What you trust</h2>
+      <p>You rely on the chains and the proofs, not on the people who run the servers. Set out as an account: what you lean on, and what you never have to.</p>
+    </header>
+
+    <div class="box vf4-acct">
+      <div class="vf4-side">
+        <h3 class="vf4-h">You trust</h3>
+        <dl class="vf4-rows">
+          <div><dt>Bitcoin and Ethereum consensus</dt></div>
+          <div><dt>SP1 and Groth16 soundness</dt></div>
+          <div><dt>The sp1-helios sync committee</dt></div>
+          <div><dt>The ceremonies</dt><dd>Only for the circuits that use them</dd></div>
+          <div><dt>Price feeds</dt><dd>For cUSD and the cBTC escrow</dd></div>
+        </dl>
+      </div>
+      <div class="vf4-side">
+        <h3 class="vf4-h">You don't trust</h3>
+        <dl class="vf4-rows">
+          <div><dt>Relayers</dt><dd>They post your operation, and their fee is bound inside your proof</dd></div>
+          <div><dt>The hosted API</dt><dd>Every balance recovers from your key plus chain data</dd></div>
+          <div><dt>IPFS gateways</dt><dd>The app is static files you can pin and serve yourself</dd></div>
+          <div><dt>Whoever proves</dt><dd>Liveness only needs someone to prove, and anyone can</dd></div>
+        </dl>
+      </div>
+      <p class="box-sub vf4-sub">The periphery (CollateralEngine, FarmManager) is governed by a 2-of-5 ops multisig with a one-hour delay, within on-chain bounds. Nothing in the pool, router or guests can be upgraded or paused.</p>
+    </div>
+
+    <p class="vf4-say">No multisig, federation or attestor set signs a bridge message.</p>
+
+    <div class="box vf4-src">
+      <div class="box-head vf4-head"><span class="box-t">Check it yourself</span><span class="vf4-note">Each line points to something you can read or run without asking anyone.</span></div>
+      <div class="bx4">
+        <table class="t4 vf4-t">
+          <thead><tr><th scope="col">What</th><th scope="col">Where to read it</th><th scope="col"><span class="vh">Check</span></th></tr></thead>
+          <tbody>
+            <tr><td><b>The pool, router and guests are immutable</b><span>No proxy, no upgrade path, no pause switch, no admin key over escrow, exits or payouts.</span></td><td><button type="button" class="addr vf4-addr" data-copy="0x000000000Ed1eabD231Be41d93b719056F7febFC" title="Copy"><span>0x000000000Ed1eabD231Be41d93b719</span><span>056F7febFC</span></button></td><td><a class="btn btn-line btn-sm" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Check</a></td></tr>
+            <tr><td><b>Every mainnet address and verifying key</b><span>Deployed at deterministic CREATE3 addresses.</span></td><td class="m4">docs/DEPLOYMENTS.md</td><td><a class="btn btn-line btn-sm" href="https://github.com/src-company/tacit/blob/main/docs/DEPLOYMENTS.md" rel="noopener">Check</a></td></tr>
+            <tr><td><b>Byte-for-byte builds</b><span>Each SP1 program is pinned by ELF hash and rebuilds byte for byte from the repository.</span></td><td class="m4">docs/REPRODUCIBLE-BUILDS.md</td><td><a class="btn btn-line btn-sm" href="https://github.com/src-company/tacit/blob/main/docs/REPRODUCIBLE-BUILDS.md" rel="noopener">Check</a></td></tr>
+            <tr><td><b>The ceremony</b><span>176 contributions from 120 keys on 26 and 27 September 2026, sealed with Bitcoin block 968,840.</span></td><td class="m4">docs/CEREMONY.md</td><td><a class="btn btn-line btn-sm" href="https://github.com/src-company/tacit/blob/main/docs/CEREMONY.md" rel="noopener">Check</a></td></tr>
+            <tr><td><b>The TAC supply</b><span>The page reads Bitcoin, IPFS and Ethereum in your browser and recomputes the supply, with no server asked.</span></td><td class="m4">tacit.finance/verify.html</td><td><a class="btn btn-line btn-sm" href="https://tacit.finance/verify.html" rel="noopener">Check</a></td></tr>
+            <tr><td><b>The live deployment</b><span>Compares what runs on mainnet with the code in the repository.</span></td><td><button type="button" class="vf4-cmd m4" data-copy="node tools/verify-live.mjs" title="Copy">node tools/verify-live.mjs</button></td><td><a class="btn btn-line btn-sm" href="https://github.com/src-company/tacit/blob/main/docs/VERIFY-LIVE.md" rel="noopener">Check</a></td></tr>
+            <tr><td><b>Audits</b><span>The full history of security reviews, in one index.</span></td><td class="m4">audit/AUDITS.md</td><td><a class="btn btn-line btn-sm" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Check</a></td></tr>
+            <tr><td><b>Bug bounty</b><span>How to report an issue, and the production contracts it covers.</span></td><td class="m4">SECURITY.md</td><td><a class="btn btn-line btn-sm" href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Check</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

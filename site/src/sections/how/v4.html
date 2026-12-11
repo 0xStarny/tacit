@@ -1,0 +1,67 @@
+<div class="v" data-v="4" data-tone="paper">
+  <div class="w4 p4">
+    <header class="g4 s4">
+      <h2>How it is built</h2>
+      <p>Two full ledgers, one on each chain, kept in step by zero-knowledge proofs in both directions. A note is the same commitment on both sides, so its value moves by proof, never by custody.</p>
+    </header>
+
+    <div class="g4 hw4">
+      <div class="box hw4-side hw4-btc">
+        <div class="box-head"><span class="box-t">Bitcoin L1</span><span class="src static">The metaprotocol</span></div>
+        <p class="hw4-f" aria-label="A note: the commitment C equals v G plus r H">C = v·G + r·H</p>
+        <dl class="hw4-rows">
+          <div><dt>Taproot envelopes</dt><dd>Issue, transfer and trade</dd></div>
+          <div><dt>AMM, farms, cBTC locks</dt><dd>Native, on Bitcoin</dd></div>
+          <div><dt>Bridge burns and calls</dt><dd>Paid in BTC only</dd></div>
+          <div><dt>State</dt><dd>Any indexer derives it from the chain alone</dd></div>
+        </dl>
+      </div>
+
+      <div class="hw4-mid">
+        <div class="hw4-x">
+          <p class="hw4-xk">Bitcoin to Ethereum</p>
+          <p class="hw4-xt">Headers and an SP1 proof</p>
+          <p class="hw4-xs">A full proof-of-work relay feeds the Bitcoin reflection guest. Roots are accepted after 24 confirmations.</p>
+        </div>
+        <div class="hw4-x">
+          <p class="hw4-xk">Ethereum to Bitcoin</p>
+          <p class="hw4-xt">An SP1 light-client proof</p>
+          <p class="hw4-xs">Of the pool's storage, verified recursively. A note can never be spent on both chains.</p>
+        </div>
+        <dl class="rows hw4-live">
+          <div><dt>Bitcoin tip</dt><dd class="n" data-d4="tip">Reading</dd></div>
+          <div><dt>Found</dt><dd class="n" data-d4="ago"></dd></div>
+        </dl>
+      </div>
+
+      <div class="box hw4-side hw4-eth">
+        <div class="box-head"><span class="box-t">Ethereum L1</span><span class="src static">The confidential pool</span></div>
+        <p class="hw4-f" aria-label="The same note: the commitment C equals v G plus r H">C = v·G + r·H</p>
+        <dl class="hw4-rows">
+          <div><dt>ConfidentialPool</dt><dd>Immutable: note tree and nullifiers</dd></div>
+          <div><dt>BitcoinLightRelay</dt><dd>Full proof of work</dd></div>
+          <div><dt>Settlement</dt><dd>Every operation, with an SP1 proof</dd></div>
+          <div><dt>AMM, CDP, farms, stealth</dt><dd>On the same notes</dd></div>
+        </dl>
+      </div>
+
+      <p class="hw4-prim">Both sides use the same parts: secp256k1 Pedersen commitments, Bulletproofs+ range proofs, Schnorr kernels and keccak trees.</p>
+    </div>
+
+    <div class="box hw4-prog">
+      <div class="box-head"><span class="box-t">Four programs, each pinned by ELF hash to an immutable verifying key</span></div>
+      <div class="bx4">
+        <table class="t4 hw4-t">
+          <thead><tr><th scope="col">Program</th><th scope="col">What it proves</th><th scope="col">Checked on</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><b>Settle guest</b></th><td>Every operation in the pool</td><td>Ethereum</td></tr>
+            <tr><th scope="row"><b>Bitcoin reflection guest</b></th><td>Bitcoin blocks, folding Tacit envelopes into roots the pool accepts</td><td>Ethereum</td></tr>
+            <tr><th scope="row"><b>Ethereum reflection guest</b></th><td>The pool's storage via sp1-helios, so crossed-out notes can be minted again on Bitcoin</td><td>The Bitcoin side, recursively</td></tr>
+            <tr><th scope="row"><b>Block program</b></th><td>A whole Tacit chain block of payers' spend proofs, in one run</td><td>Ethereum</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box-sub hw4-sub"><span>Each program rebuilds byte for byte from the repository.</span><a class="u4" href="https://github.com/src-company/tacit/blob/main/docs/REPRODUCIBLE-BUILDS.md" rel="noopener">Reproducible builds</a></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+/* How it works, as a header and one wide 16:9 scene with soft side edges; the four steps run under it in time with it. */
+#how > .v[data-v="7"] {
+  --ascii-clear: calc(var(--z-wm) / 2 + var(--z-gap));
+  .z7w-fig { max-width: 69.5rem; margin: 0 auto; }
+  .z7w-scene { position: relative; aspect-ratio: 16 / 9; border-radius: var(--z-r); overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+  .z7w-legend { display: flex; justify-content: space-between; padding: 12px 12% 0; font-size: var(--t-13); color: var(--ink-3); }
+  .z7w-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 69.5rem; margin: clamp(28px, 4vw, 48px) auto 0; }
+  .z7w-steps li { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line); position: relative; }
+  .z7w-steps li::before { content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--signal); }
+  .z7w-steps li.on::before { width: 100%; transition: width var(--z7w-dur, 4s) linear; }
+  .z7w-steps b { font-weight: 600; font-size: var(--t-17); letter-spacing: -0.015em; color: var(--ink-2); transition: color .3s var(--ease); }
+  .z7w-steps li.on b { color: var(--ink); }
+  .z7w-steps span { font-size: var(--t-15); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  @media (max-width: 900px) { .z7w-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .z7w-steps { grid-template-columns: minmax(0, 1fr); }
+    .z7w-scene { aspect-ratio: 4 / 3; -webkit-mask-image: none; mask-image: none; background: var(--white); }
+    .z7w-legend { padding-inline: 4px; }
+  }
+}

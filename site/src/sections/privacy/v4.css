@@ -1,0 +1,63 @@
+/* Privacy, Swiss ledger: the two pages of one book, Public and Sealed, their names set as large as half the grid
+   allows. The sealed page reads as anyone by default; the app's switch reads it as your key. */
+#privacy > .v[data-v="4"] {
+  .pv4 { row-gap: clamp(40px, 5cqi, 96px); align-items: start; }
+  .pv4-col { grid-column: span 6; display: grid; gap: clamp(14px, 1.4cqi, 24px); align-content: start; min-height: 100%; }
+  .pv4-w {
+    font-size: clamp(64px, 13.6cqi, 260px); line-height: .82; font-weight: 600; letter-spacing: -0.055em;
+    margin-left: -0.05em;
+  }
+  .pv4-d { font-size: var(--t-17); color: var(--ink-2); max-width: 30em; min-height: 3em; text-wrap: pretty; }
+  .pv4-box { height: 100%; display: flex; flex-direction: column; margin-top: clamp(8px, 1cqi, 16px); }
+  .pv4-box .box-head { padding: clamp(14px, 1.4cqi, 22px) clamp(16px, 1.6cqi, 28px) 6px; justify-content: space-between; }
+  .pv4-rows {
+    padding: 0 clamp(16px, 1.6cqi, 28px) clamp(10px, 1cqi, 18px);
+    & > div {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      min-height: 72px; padding: 14px 0; border-top: 1px solid var(--line);
+    }
+    & > div:first-child { border-top: 0; }
+    & dt { font-size: var(--t-15); font-weight: 500; color: var(--ink); line-height: 1.35; }
+    & dt small { display: block; font-weight: 400; font-size: var(--t-13); color: var(--ink-2); margin-top: 2px; }
+    & dd { flex: none; text-align: right; font-size: var(--t-15); color: var(--ink-2); }
+  }
+  .pv4-say { margin-top: auto; padding: 0 clamp(16px, 1.6cqi, 28px) clamp(16px, 1.6cqi, 24px); }
+
+  /* a sealed value: the app's private-field look (field, dashed outline, glyph texture), the owner's reading under it */
+  .pv4-c { display: inline-grid; justify-items: end; min-width: 13.5em; }
+  .pv4-z, .pv4-o { grid-area: 1 / 1; transition: clip-path .5s var(--ease) calc(var(--i, 0) * 70ms); }
+  .pv4-z {
+    padding: 7px 12px; border-radius: 10px;
+    background: var(--cipher, none) 4px 3px / 220px 126px, var(--field);
+    outline: 1px dashed var(--line-3); outline-offset: -1px;
+    font: 400 var(--t-15)/1.2 var(--mono); letter-spacing: -0.02em; color: var(--ink-3); white-space: nowrap;
+    clip-path: inset(0 0 0 0);
+  }
+  .pv4-o {
+    align-self: center; padding: 7px 0; font-size: var(--t-15); font-weight: 500; color: var(--ink); white-space: nowrap;
+    clip-path: inset(0 0 0 100%);
+  }
+  .pv4-sealed[data-read="key"] {
+    .pv4-z { clip-path: inset(0 100% 0 0); }
+    .pv4-o { clip-path: inset(0 0 0 0); }
+  }
+
+  .pv4-end {
+    grid-column: 1 / span 9;
+    font-size: clamp(28px, 3.6cqi, 68px); line-height: 1.04; font-weight: 600; letter-spacing: -0.04em; text-wrap: balance;
+    padding-top: clamp(16px, 1.6cqi, 28px); border-top: 1px solid var(--line-3);
+  }
+
+  @container (max-width: 1000px) {
+    .pv4-c { min-width: 11em; }
+    .pv4-rows > div { flex-wrap: wrap; }
+  }
+  @container (max-width: 760px) {
+    .pv4-col { grid-column: 1 / -1; }
+    .pv4-w { font-size: 24cqi; }
+    .pv4-d { min-height: 0; }
+    .pv4-end { grid-column: 1 / -1; }
+    .pv4-rows > div { align-items: flex-start; }
+    .pv4-c { min-width: 0; }
+  }
+}

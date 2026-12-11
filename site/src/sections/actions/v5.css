@@ -1,0 +1,10 @@
+#actions > .v[data-v="5"] {
+  .ac5-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; padding-top: 16px; }
+  .ac5-col { display: grid; gap: 22px; align-content: start; min-width: 0; }
+  .ac5 .box-sub a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: .2em; }
+  .ac5 .box-sub a:hover { text-decoration-color: currentColor; }
+  .d5-v .d5-seal { font-size: 13px; }
+  @media (max-width: 900px) {
+    .ac5-body { grid-template-columns: minmax(0, 1fr); }
+  }
+}

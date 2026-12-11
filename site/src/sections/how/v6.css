@@ -1,0 +1,27 @@
+#how > .v[data-v="6"] {
+  padding: var(--d6-open) 0 clamp(20px, 3vw, 40px);
+
+  .w6-head { margin-bottom: clamp(56px, 7vw, 96px); }
+  .w6-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: 560px; }
+  .w6-copy { display: grid; align-content: center; justify-items: start; gap: 20px; padding: clamp(40px, 6vw, 80px) clamp(24px, 4.5vw, 56px); }
+  .w6-t { font-size: var(--t-48); }
+  .w6-copy > .body { max-width: 32rem; }
+  .w6-steps { width: 100%; max-width: 32rem; border-top: 1px solid var(--line); margin-top: 6px; }
+  .w6-steps [role="tab"] {
+    position: relative; display: flex; width: 100%; align-items: center; min-height: 50px; text-align: left;
+    font: 500 var(--t-17)/1.2 var(--sans); letter-spacing: -0.01em; color: var(--ink-3); border-bottom: 1px solid var(--line); transition: color .2s;
+  }
+  .w6-steps [role="tab"]:hover, .w6-steps [role="tab"][aria-selected="true"] { color: var(--ink); }
+  .w6-steps [role="tab"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+  .w6-steps [role="tab"].run::after { animation: w6-run var(--d6-every, 6000ms) linear both; }
+  .w6-steps [role="tab"][aria-selected="true"] { border-bottom-color: transparent; }
+  .w6-p { padding: 2px 0 16px; border-bottom: 1px solid var(--line); }
+  .w6-p .small { max-width: 30rem; }
+  .w6-art { min-height: 320px; }
+
+  @media (max-width: 900px) {
+    .w6-panel { grid-template-columns: minmax(0, 1fr); }
+    .w6-art { min-height: 280px; order: -1; border-bottom: 1px solid var(--line); }
+  }
+}
+@keyframes w6-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }

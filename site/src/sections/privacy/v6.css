@@ -1,0 +1,26 @@
+#privacy > .v[data-v="6"] {
+  padding: var(--d6-open) 0 clamp(20px, 3vw, 40px);
+
+  .p6-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--d6-gap); }
+  .p6-card { display: grid; grid-template-rows: auto auto 1fr; gap: 24px; padding: clamp(24px, 3vw, 36px); border-radius: 16px; }
+  .p6-top { display: grid; gap: 10px; }
+  .p6-top .body { max-width: 30rem; }
+  .p6-rows { padding: 0; border-top: 1px solid var(--line); }
+  .p6-rows > div { min-height: 46px; border-bottom: 1px solid var(--line); font-size: var(--t-15); }
+  .p6-rows dt { color: var(--ink); }
+  .p6-rows dd { color: var(--ink-2); flex: none; }
+  .p6-rows .seal { --seal-fs: 15px; height: 17px; }
+  .p6-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-self: end; padding-top: 8px; }
+  .p6-big { display: block; width: min(100%, 300px); height: 64px; }
+  .p6-big .seal { display: block; width: 100%; height: 100%; --seal-fs: 18px; border-radius: 8px; }
+  .p6-foot .small { max-width: 17rem; }
+  .p6-art { min-height: 150px; margin: 0 calc(-1 * clamp(24px, 3vw, 36px)) calc(-1 * clamp(24px, 3vw, 36px)); align-self: end; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .p6-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .p6-rows > div { align-items: flex-start; padding: 10px 0; }
+    .p6-rows dd { padding-top: 2px; }
+  }
+}

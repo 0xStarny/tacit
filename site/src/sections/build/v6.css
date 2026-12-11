@@ -1,0 +1,23 @@
+#build > .v[data-v="6"] {
+  padding: var(--d6-open) 0 clamp(48px, 6vw, 80px);
+
+  .b6-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--d6-gap); max-width: 1120px; margin-inline: auto; }
+  .b6-sheet {
+    display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 14px; color: var(--ink);
+    background: linear-gradient(var(--card-top) 0, var(--white) 140px);
+    box-shadow: 0 0 0 1px var(--line), var(--float);
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .b6-sheet:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line-3), var(--float); }
+  .b6-cover { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 3.4; background: var(--field); border-bottom: 1px solid var(--line); }
+  .b6-seal { position: relative; width: 62%; height: 26%; }
+  .b6-seal .seal { display: block; width: 100%; height: 100%; --seal-fs: 14px; border-radius: 6px; background: var(--field); }
+  .b6-body { display: grid; gap: 6px; align-content: start; padding: 16px 18px 18px; }
+  .b6-body b { font-size: var(--t-17); font-weight: 600; letter-spacing: -0.015em; }
+  .b6-body > span { font-size: var(--t-13); line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+  .b6-body small { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+  .b6-ctas { margin-top: clamp(36px, 4vw, 52px); }
+
+  @media (max-width: 960px) { .b6-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; } }
+  @media (max-width: 420px) { .b6-row { gap: 12px; } .b6-body { padding: 12px 12px 14px; } }
+}

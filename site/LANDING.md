@@ -4,6 +4,18 @@ The landing has 8 sections: hero, actions (label "Product"), privacy, assets, ho
 footer. Each section has **five proposals**. Proposal N of every section belongs to **direction N**, so "Whole page 3"
 in the switcher shows a coherent landing in direction 3, and the client can also mix.
 
+**The landing speaks the app's visual language, in all five directions.** The directions differ in layout, story and
+motion, never in look. Concretely, reuse what the app pages already use (read `assets/app.css` and `src/pages/*.html`):
+- surfaces: the app's `.box` (20px radius, the soft `--card-top` to `--white` shade, the 1px line), fields like `.fld`
+  (12px radius, `--field`, the glyph texture of the live app, the dashed outline for a private value), `.rows` for
+  label and value lines, `.seg` and `.box-tabs` for switches, `.btn-signal` / `.btn-ink` / `.btn-line` buttons;
+- drawings: art is rendered in characters like the app's menu art and empty states (`window.TacitAscii`: `post()` to
+  turn any canvas or WebGL frame into glyphs, `data-ascii="flow|mark|hatch|micro"`), never as smooth airbrushed
+  graphics, photos or 3D renders shown as is;
+- type: the app's scale and weights (Schibsted Grotesk 500 to 600 for titles, tight; IBM Plex Mono for amounts);
+- colour: Graphite surfaces in clear steps, orange only for what is yours or the main action.
+Someone moving from the landing into `#/portfolio` or `#/swap` must feel it is the same product.
+
 The theme is fixed: the live app's **Graphite** palette and faces (see `assets/tokens.css`, BRIEF.md "Tokens"). Dark
 is the default; the light theme must keep working, so use the CSS variables (`--paper`, `--white`, `--field`,
 `--raise`, `--ink`, `--ink-2`, `--ink-3`, `--line`, `--signal` and the night set), never hard-coded greys. The orange
@@ -30,7 +42,13 @@ is the default; the light theme must keep working, so use the CSS variables (`--
    the blocks with their amounts sealed. Dense, precise, mono-forward, calm motion. References: Bloomberg terminal
    done with taste, mempool.space, Vercel's dashboard.
 
-Each direction must look clearly different from the other four at first glance.
+6. **Arcium** (shown by that name in the switcher). The layout of https://www.arcium.com/ : how its hero and
+   sections place their boxes, panels, columns and media, their proportions, rhythm and spacing. Only the layout:
+   everything else is ours (Graphite, ASCII art, our type, our content). Never copy its text, images, logo or colours.
+7. **Zama** (shown by that name in the switcher). The same idea with the layout of https://www.zama.org/ .
+
+Each direction must look clearly different from the others at first glance. The names Arcium and Zama appear only in
+the switcher, never in the page itself.
 
 ## Files
 

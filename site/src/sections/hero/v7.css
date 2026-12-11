@@ -1,0 +1,31 @@
+/* Hero, framed: one panel that fills the window below the nav. A field of characters fills its top and right;
+   the headline sits bottom left on clear ground, the two figures and the way down run along the bottom edge. */
+#hero > .v[data-v="7"] {
+  .z7h { padding-top: calc(var(--nav-h) + 2px); }
+  .z7h-panel {
+    overflow: hidden; isolation: isolate;
+    min-height: max(620px, calc(100svh - var(--nav-h) - 2px - var(--z-gap)));
+    display: grid; grid-template-rows: minmax(clamp(120px, 20vh, 520px), 1fr) auto auto;
+    padding: var(--z-pad);
+    background: linear-gradient(var(--card-top) 0, var(--white) 220px);
+  }
+  .z7h-art { position: absolute; inset: 0; z-index: -1; }
+  .z7h-copy { grid-row: 2; display: grid; justify-items: start; gap: 22px; max-width: 44rem; }
+  .z7h-title { font-size: clamp(42px, 5.6vw, 100px); line-height: .96; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; }
+  .z7h-lead { max-width: 34rem; }
+  .z7h-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+  .z7h-bottom { grid-row: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-top: clamp(28px, 4vh, 56px); }
+  .z7h-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .z7h-stat { width: 20rem; max-width: 100%; display: grid; gap: 8px; padding: 18px 20px 18px; border-radius: 14px; background: var(--field); }
+  .z7h-num { font: 400 clamp(28px, 2.6vw, 36px)/1.05 var(--mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .z7h-note { font-size: var(--t-13); color: var(--ink-2); }
+  .z7h-scroll { flex: none; }
+
+  @media (max-width: 760px) {
+    .z7h-panel { grid-template-rows: 240px auto auto; min-height: 0; }
+    .z7h-bottom { flex-direction: column; align-items: stretch; }
+    .z7h-stat { width: 100%; }
+    .z7h-scroll { display: none; }
+  }
+}

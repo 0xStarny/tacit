@@ -1,0 +1,41 @@
+<div class="v" data-v="7" data-tone="paper">
+  <div class="z7-plain is-wide z7p">
+    <div class="z7-sh">
+      <h2 class="h2">What stays private</h2>
+      <p class="lead">Tacit hides what you hold and what you move. It does not hide that you use it.</p>
+    </div>
+
+    <div class="z7p-list">
+      <article class="z7-panel z7p-split">
+        <div class="z7p-text">
+          <h3 class="h3">Hidden</h3>
+          <p class="body">Sealed by commitments and proofs. Your key opens them, nothing else does.</p>
+          <dl class="rows z7p-rows">
+            <div><dt>Amounts</dt><dd><span class="seal live" style="--w:8ch"></span></dd></div>
+            <div><dt>Which of your notes a spend consumes</dt><dd><span class="seal live" style="--w:6ch"></span></dd></div>
+            <div><dt>Stealth recipients</dt><dd><span class="seal live" style="--w:7ch"></span></dd></div>
+            <div><dt>Trade sizes in prover-blind batches</dt><dd><span class="seal live" style="--w:5ch"></span></dd></div>
+          </dl>
+          <p class="small z7p-foot">Pedersen commitments and Bulletproofs+ range proofs; conservation proven by a kernel signature.</p>
+        </div>
+        <div class="z7p-media" data-art="tint" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+      </article>
+
+      <article class="z7-panel z7p-split is-flip">
+        <div class="z7p-text">
+          <h3 class="h3">Public</h3>
+          <p class="body">Anyone can read these, the same way anyone reads Bitcoin.</p>
+          <dl class="rows z7p-rows">
+            <div><dt>Bitcoin addresses and the transaction graph</dt><dd>Anyone</dd></div>
+            <div><dt>Asset ids on Bitcoin</dt><dd>Anyone</dd></div>
+            <div><dt>Deposits into and withdrawals out of the pool</dt><dd>Anyone</dd></div>
+            <div><dt>AMM reserves and their changes</dt><dd>Anyone</dd></div>
+            <div><dt>CDP position amounts</dt><dd>Anyone, owner unlinkable</dd></div>
+          </dl>
+          <p class="small z7p-foot">Every balance recovers from your key and the chain data alone.</p>
+        </div>
+        <div class="z7p-media" data-art="graph" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+      </article>
+    </div>
+  </div>
+</div>

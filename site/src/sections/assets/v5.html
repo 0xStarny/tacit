@@ -1,0 +1,75 @@
+<div class="v" data-v="5" data-tone="paper">
+  <div class="d5w d5-pad">
+    <header class="d5-hd">
+      <h2 class="h2">Four assets, one ID</h2>
+      <p class="lead">Each is held as a sealed note. The prices are public and read live; what you hold is yours to read, on Bitcoin and on Ethereum.</p>
+    </header>
+
+    <div class="as5">
+      <div class="as5-main">
+        <div class="box as5-list">
+          <div class="box-head"><span class="box-t">Assets</span><span class="box-end d5-src" data-d5="read:px" data-wait="Reading" data-off="Prices offline"></span></div>
+          <div class="box-body">
+            <div class="as5-row as5-h" aria-hidden="true"><span>Asset</span><span>Price</span><span>Yours</span></div>
+            <a class="as5-row" href="#/tac">
+              <span class="who"><img src="assets/tokens/tac.svg" alt=""><span><b>TAC</b><small>Private money, born on Bitcoin</small></span></span>
+              <span class="li-v as5-px" data-d5="tac"></span>
+              <span class="li-v d5-seal" role="img" aria-label="Sealed">#%x#.##</span>
+            </a>
+            <a class="as5-row" href="#/shield">
+              <span class="who"><img src="assets/tokens/teth.svg" alt=""><span><b>tETH</b><small>ETH one for one, earning privately on either chain</small></span></span>
+              <span class="li-v as5-px" data-d5="eth"></span>
+              <span class="li-v d5-seal" role="img" aria-label="Sealed">#%x#.##</span>
+            </a>
+            <a class="as5-row" href="#/borrow/btc">
+              <span class="who"><img src="assets/tokens/cbtc.svg" alt=""><span><b>cBTC</b><small>Your bitcoin, private on Ethereum, locked at your own address</small></span></span>
+              <span class="li-v as5-px" data-d5="btc"></span>
+              <span class="li-v d5-seal" role="img" aria-label="Sealed">#%x#.##</span>
+            </a>
+            <a class="as5-row" href="#/borrow/btc">
+              <span class="who"><img src="assets/tokens/cusd.svg" alt=""><span><b>cUSD</b><small>A dollar backed by bitcoin, nobody can tie the loan to you</small></span></span>
+              <span class="li-v as5-px as5-word">a dollar</span>
+              <span class="li-v d5-seal" role="img" aria-label="Sealed">#%x#.##</span>
+            </a>
+          </div>
+          <div class="box-sub"><span>tETH is priced as ETH and cBTC as BTC, one for one.</span><a href="#/portfolio">Your portfolio</a></div>
+        </div>
+
+        <div class="box as5-farms">
+          <div class="box-head"><span class="box-t">Farms <button type="button" class="qi" aria-label="About farms" data-tip="Read live from tacit.finance's public farm data. The APR is worked out the way the app works it out, from the pool's reserves and the TAC price."></button></span><span class="box-end d5-src" data-d5="read:farm" data-wait="Reading" data-off="Offline"></span></div>
+          <div class="box-body">
+            <div class="as5-fh" aria-hidden="true"><span></span><span></span><span>A day</span><span>APR</span></div>
+            <div class="as5-fl" data-as5="farms"><p class="as5-empty">Reading the farms</p></div>
+          </div>
+          <div class="box-sub"><span data-as5="epoch">TAC every second, no lock</span><a href="#/defi">Open the farms</a></div>
+        </div>
+      </div>
+
+      <div class="box as5-tac">
+        <div class="box-head"><span class="box-t"><img class="tk" src="assets/tokens/tac.svg" alt="" width="20" height="20">TAC</span><span class="box-end d5-src">Fixed at issue</span></div>
+        <div class="box-body">
+          <span class="big-l">Supply</span>
+          <div class="big as5-big">21,000,000</div>
+          <dl class="rows">
+            <div><dt>Issued on Bitcoin</dt><dd>Block 948,242, 7 May 2026</dd></div>
+            <div><dt>Blocks since</dt><dd class="n"><span data-d5="since:948242"></span></dd></div>
+            <div><dt>Mint authority</dt><dd>None</dd></div>
+            <div><dt>Airdropped</dt><dd>14,000+ wallets, both chains</dd></div>
+            <div><dt>Sale or VC</dt><dd>None</dd></div>
+            <div><dt>Price now</dt><dd class="n"><span data-d5="tac"></span></dd></div>
+          </dl>
+          <table class="cmp as5-cmp">
+            <thead><tr><th>You hold</th><th>Private exit fee</th><th>Worth now</th></tr></thead>
+            <tbody>
+              <tr><td>Under 100 TAC</td><td>0.30%</td><td class="after"></td></tr>
+              <tr><td>100 TAC</td><td>0.25%</td><td class="after"><span data-d5="tacusd:100" data-wait="" data-off=""></span></td></tr>
+              <tr><td>1,000 TAC</td><td>0.20%</td><td class="after"><span data-d5="tacusd:1000" data-wait="" data-off=""></span></td></tr>
+              <tr><td>10,000 TAC</td><td>0.15%</td><td class="after"><span data-d5="tacusd:10000" data-wait="" data-off=""></span></td></tr>
+            </tbody>
+          </table>
+          <div class="as5-acts"><a class="btn btn-ink" href="#/swap">Buy TAC</a><a class="btn btn-line" href="https://tacit.finance/verify.html" rel="noopener">Verify the supply</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

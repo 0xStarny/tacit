@@ -32,6 +32,10 @@
   .pk-foot { display: flex; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); }
   .pk-foot button { flex: 1; height: 32px; border-radius: 6px; background: rgba(255,255,255,.07); }
   .pk-foot button:hover { background: rgba(255,255,255,.13); }
+  .pk button.nm, .pk-row button.nm { width: auto; padding: 0 8px; }
+  .pk-p { width: 340px; }
+  .pk-row { flex-wrap: wrap; }
+  .pk-row b { flex: 1 0 100%; padding: 2px 2px 4px; }
   .pk-all { padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
   .pk-tip { margin: 8px 2px 0; opacity: .5; font-size: 12px; font-weight: 400; }
   body.pk-off .pk, body.pk-off .pk-g { display: none; }
@@ -41,7 +45,10 @@
   const variantsOf = (s) => [...s.querySelectorAll(':scope > .v')];
   const def = (s) => +s.dataset.default || 1;
   const nums = (s) => variantsOf(s).map((v) => +v.dataset.v);
-  const btns = (s) => nums(s).map((k) => `<button type="button" data-n="${k}" aria-pressed="false" title="Proposal ${k}">${k}</button>`).join('');
+  const NAME = {};
+  sections.forEach((s) => variantsOf(s).forEach((v) => { if (v.dataset.name) NAME[+v.dataset.v] = v.dataset.name; }));
+  const label = (k) => NAME[k] || k;
+  const btns = (s) => nums(s).map((k) => `<button type="button" data-n="${k}" aria-pressed="false" title="Proposal ${label(k)}"${NAME[k] ? ' class="nm"' : ''}>${label(k)}</button>`).join('');
 
   function show(s, n, quiet) {
     const vs = variantsOf(s);
@@ -105,7 +112,7 @@
   if (total > 1) {
     const all = document.createElement('div');
     all.className = 'pk-row pk-all';
-    all.innerHTML = `<b>Whole page</b>` + Array.from({ length: total }, (_, i) => `<button type="button" data-n="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('');
+    all.innerHTML = `<b>Whole page</b>` + Array.from({ length: total }, (_, i) => `<button type="button" data-n="${i + 1}" aria-pressed="false"${NAME[i + 1] ? ' class="nm"' : ''}>${label(i + 1)}</button>`).join('');
     all.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) sections.forEach((s) => show(s, +b.dataset.n)); });
     panel.prepend(all);
   }
@@ -121,7 +128,7 @@
   panel.appendChild(foot);
   const tip = document.createElement('p');
   tip.className = 'pk-tip';
-  tip.textContent = 'Keys 1 to 5 switch the section in view. H hides these controls.';
+  tip.textContent = 'Keys 1 to 7 switch the section in view. H hides these controls.';
   panel.appendChild(tip);
   const gb = g.querySelector(':scope > button');
   gb.addEventListener('click', () => { panel.hidden = !panel.hidden; gb.setAttribute('aria-expanded', String(!panel.hidden)); });

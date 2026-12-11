@@ -1,0 +1,98 @@
+<div class="v" data-v="1" data-tone="white">
+  <div class="wrap d1-pad">
+    <header class="d1-head">
+      <h2 class="h2">Four assets, one ID</h2>
+      <p class="lead">Each is held as a sealed note. Prices are public and read now; your balance is yours alone to read, on Bitcoin and on Ethereum.</p>
+    </header>
+
+    <div class="box s1-pf">
+      <div class="box-head s1-head"><span class="box-t">Portfolio</span><span class="s1-asof" data-k="asof">Prices from CoinGecko and DexScreener</span></div>
+      <div class="s1-top">
+        <div class="s1-total">
+          <span class="big-l">Total</span>
+          <span class="big s1-big"><span class="seal live" style="--w:6.5ch" aria-label="Hidden until you sign in"></span></span>
+          <a class="btn btn-ink btn-sm" href="#/portfolio">Sign in to see it</a>
+        </div>
+        <nav class="s1-acts" aria-label="Move money">
+          <a href="#/portfolio/send"><span class="s1-ic" data-svg="pay"></span>Send</a>
+          <a href="#/portfolio/receive"><span class="s1-ic" data-svg="receive"></span>Receive</a>
+          <a href="#/swap"><span class="s1-ic" data-svg="defi"></span>Swap</a>
+          <a href="#/bridge"><span class="s1-ic" data-svg="bridge"></span>Bridge</a>
+          <a href="#/borrow/btc"><span class="s1-ic" data-svg="borrow"></span>Borrow</a>
+        </nav>
+      </div>
+
+      <div class="s1-table" role="table" aria-label="Tacit assets">
+        <div class="s1-r s1-h" role="row"><span role="columnheader">Asset</span><span role="columnheader">Backed by</span><span role="columnheader">Price now</span><span role="columnheader">Your balance</span></div>
+
+        <div class="s1-item is-open" role="rowgroup">
+          <button type="button" class="s1-r" role="row" aria-expanded="true">
+            <span class="who" role="cell"><img src="assets/tokens/tac.svg" alt=""><span><b>TAC</b><small>Private money, born on Bitcoin</small></span></span>
+            <span class="s1-back" role="cell">A fixed 21,000,000, issued once</span>
+            <span class="li-v s1-px" role="cell" data-px="tac">Read in the app</span>
+            <span class="s1-bal" role="cell"><span class="seal" style="--w:5ch" aria-label="Hidden"></span></span>
+          </button>
+          <div class="s1-more"><div class="s1-in">
+            <dl class="s1-facts">
+              <div><dt>Issued</dt><dd>On Bitcoin, block 948,242, 7 May 2026, with zero mint authority</dd></div>
+              <div><dt>Airdropped</dt><dd>To 14,000+ wallets across both chains</dd></div>
+              <div><dt>Sale or VC</dt><dd>None</dd></div>
+            </dl>
+            <a class="btn btn-signal btn-sm" href="#/tac">Buy TAC</a>
+          </div></div>
+        </div>
+
+        <div class="s1-item" role="rowgroup">
+          <button type="button" class="s1-r" role="row" aria-expanded="false">
+            <span class="who" role="cell"><img src="assets/tokens/teth.svg" alt=""><span><b>tETH</b><small>ETH that earns privately, on either chain</small></span></span>
+            <span class="s1-back" role="cell">ETH, one for one</span>
+            <span class="li-v s1-px" role="cell" data-px="eth">Read in the app</span>
+            <span class="s1-bal" role="cell"><span class="seal" style="--w:5ch" aria-label="Hidden"></span></span>
+          </button>
+          <div class="s1-more"><div class="s1-in">
+            <dl class="s1-facts">
+              <div><dt>In and out</dt><dd>Shield ETH one for one, unwrap to any address</dd></div>
+              <div><dt>Earns</dt><dd>Privately, on Bitcoin or on Ethereum</dd></div>
+              <div><dt>Custodian</dt><dd>None</dd></div>
+            </dl>
+            <a class="btn btn-ink btn-sm" href="#/shield">Shield ETH</a>
+          </div></div>
+        </div>
+
+        <div class="s1-item" role="rowgroup">
+          <button type="button" class="s1-r" role="row" aria-expanded="false">
+            <span class="who" role="cell"><img src="assets/tokens/cbtc.svg" alt=""><span><b>cBTC</b><small>Your bitcoin, private on Ethereum</small></span></span>
+            <span class="s1-back" role="cell">BTC you lock, one for one</span>
+            <span class="li-v s1-px" role="cell" data-px="btc">Read in the app</span>
+            <span class="s1-bal" role="cell"><span class="seal" style="--w:5ch" aria-label="Hidden"></span></span>
+          </button>
+          <div class="s1-more"><div class="s1-in">
+            <dl class="s1-facts">
+              <div><dt>Locked</dt><dd>At your own Bitcoin address</dd></div>
+              <div><dt>Key</dt><dd>Yours, the only one to that bitcoin</dd></div>
+              <div><dt>Custodian</dt><dd>None</dd></div>
+            </dl>
+            <a class="btn btn-ink btn-sm" href="#/borrow/btc">Lock BTC</a>
+          </div></div>
+        </div>
+
+        <div class="s1-item" role="rowgroup">
+          <button type="button" class="s1-r" role="row" aria-expanded="false">
+            <span class="who" role="cell"><img src="assets/tokens/cusd.svg" alt=""><span><b>cUSD</b><small>A dollar, backed by bitcoin</small></span></span>
+            <span class="s1-back" role="cell">cBTC, at 150% or more</span>
+            <span class="li-v s1-px" role="cell" data-px="usd">$1.00</span>
+            <span class="s1-bal" role="cell"><span class="seal" style="--w:5ch" aria-label="Hidden"></span></span>
+          </button>
+          <div class="s1-more"><div class="s1-in">
+            <dl class="s1-facts">
+              <div><dt>Bitcoin sold to borrow</dt><dd>None</dd></div>
+              <div><dt>Who can tie the loan to you</dt><dd>Nobody</dd></div>
+              <div><dt>Thresholds</dt><dd>150% to mint, 130% to liquidation, repay any time</dd></div>
+            </dl>
+            <a class="btn btn-ink btn-sm" href="#/borrow/btc">Borrow cUSD</a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

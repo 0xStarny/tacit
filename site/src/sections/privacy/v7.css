@@ -1,0 +1,21 @@
+/* Privacy, as stacked splits: each panel is half text, half drawing (5:4), the drawing switching sides. */
+#privacy > .v[data-v="7"] {
+  .z7p-list { display: grid; gap: 16px; }
+  .z7p-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; padding: 8px; }
+  .z7p-split.is-flip .z7p-media { order: -1; }
+  .z7p-text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(24px, 3.4vw, 48px); }
+  .z7p-text .body { max-width: 30rem; }
+  .z7p-rows { width: 100%; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 4px; }
+  .z7p-rows > div { min-height: 42px; border-bottom: 1px solid var(--line-2); }
+  .z7p-rows dt { font-size: var(--t-15); color: var(--ink); }
+  .z7p-rows dd { color: var(--ink-2); font-size: var(--t-13); }
+  .z7p-rows .seal { --seal-fs: 13px; height: 16px; }
+  .z7p-foot { margin-top: auto; padding-top: 16px; color: var(--ink-3); max-width: 32rem; }
+  .z7p-media { position: relative; aspect-ratio: 5 / 4; border-radius: 14px; background: var(--field); overflow: hidden; }
+
+  @media (max-width: 900px) {
+    .z7p-split { grid-template-columns: minmax(0, 1fr); }
+    .z7p-split .z7p-media, .z7p-split.is-flip .z7p-media { order: -1; aspect-ratio: 16 / 10; }
+    .z7p-rows > div { align-items: flex-start; padding: 9px 0; }
+  }
+}

@@ -1,0 +1,4 @@
+#actions > .v[data-v="3"] {
+  .d3-box > .box-sub { padding: 14px 18px; }
+  .box-tabs a { cursor: pointer; }
+}

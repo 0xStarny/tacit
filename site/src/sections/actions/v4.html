@@ -1,0 +1,79 @@
+<div class="v" data-v="4" data-tone="paper">
+  <div class="w4 p4">
+    <header class="g4 s4">
+      <h2>What you can do</h2>
+      <p>One tacit1 ID works on Bitcoin, in the private pool on Ethereum and on the Tacit chain. Each line opens the app, where the card shows what it will do before you sign.</p>
+    </header>
+
+    <div class="box ac4">
+      <div class="box-head ac4-head">
+        <span class="box-t">Every action, by where it runs</span>
+        <span class="seg" role="group" aria-label="Show actions on"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="btc" aria-pressed="false">Bitcoin</button><button type="button" data-v="pool" aria-pressed="false">Private pool</button><button type="button" data-v="chain" aria-pressed="false">Tacit chain</button></span>
+      </div>
+      <div class="bx4">
+        <table class="t4 ac4-t">
+          <thead><tr><th scope="col">Action</th><th scope="col" data-c="btc">Bitcoin</th><th scope="col" data-c="pool">Private pool on Ethereum</th><th scope="col" data-c="chain">Tacit chain</th><th scope="col"><span class="vh">Open</span></th></tr></thead>
+          <tbody>
+            <tr data-href="#/portfolio/send" data-on="btc pool chain">
+              <td><b class="ac4-v">Send</b><span class="ac4-l">Pay a tacit1 ID or a one-time stealth key. A payment nobody claims can go back to the sender.</span></td>
+              <td data-c="btc" data-k="Bitcoin">Confidential transfer, balanced by a kernel signature</td>
+              <td data-c="pool" data-k="Private pool">Private transfer, or pay by stealth</td>
+              <td data-c="chain" data-k="Tacit chain">About a cent of TAC, lands in about a minute</td>
+              <td><a class="btn btn-line btn-sm" href="#/portfolio/send" aria-label="Open Send">Open</a></td>
+            </tr>
+            <tr data-href="#/swap" data-on="btc pool">
+              <td><b class="ac4-v">Swap</b><span class="ac4-l">Trade with your size hidden. The reserves are public, your trade is not.</span></td>
+              <td data-c="btc" data-k="Bitcoin">Native AMM, routes over up to four pools</td>
+              <td data-c="pool" data-k="Private pool">Confidential AMM, batches cleared at one price</td>
+              <td data-c="chain" data-k="Tacit chain"></td>
+              <td><a class="btn btn-line btn-sm" href="#/swap" aria-label="Open Swap">Open</a></td>
+            </tr>
+            <tr data-href="#/defi/market" data-on="btc">
+              <td><b class="ac4-v">Sell for BTC</b><span class="ac4-l">List an asset and get paid in BTC in one transaction.</span></td>
+              <td data-c="btc" data-k="Bitcoin">Atomic offers, and bids a watchtower fills while you are offline</td>
+              <td data-c="pool" data-k="Private pool"></td>
+              <td data-c="chain" data-k="Tacit chain"></td>
+              <td><a class="btn btn-line btn-sm" href="#/defi/market" aria-label="Open the market">Open</a></td>
+            </tr>
+            <tr data-href="#/etch" data-on="btc">
+              <td><b class="ac4-v">Issue</b><span class="ac4-l">Create an asset with a hidden or a fair-launch supply.</span></td>
+              <td data-c="btc" data-k="Bitcoin">In a Taproot envelope; the issuer can publish its supply opening</td>
+              <td data-c="pool" data-k="Private pool"></td>
+              <td data-c="chain" data-k="Tacit chain"></td>
+              <td><a class="btn btn-line btn-sm" href="#/etch" aria-label="Open Etch">Open</a></td>
+            </tr>
+            <tr data-href="#/shield" data-on="pool chain">
+              <td><b class="ac4-v">Shield</b><span class="ac4-l">Turn public coins into private notes, one for one.</span></td>
+              <td data-c="btc" data-k="Bitcoin"></td>
+              <td data-c="pool" data-k="Private pool">Wrap ETH or ERC-20s, unwrap to any address</td>
+              <td data-c="chain" data-k="Tacit chain">TAC from an Ethereum wallet, no ETH needed</td>
+              <td><a class="btn btn-line btn-sm" href="#/shield" aria-label="Open Shield">Open</a></td>
+            </tr>
+            <tr data-href="#/defi/farm" data-on="btc pool">
+              <td><b class="ac4-v">Earn</b><span class="ac4-l">Provide liquidity and farm the position.</span></td>
+              <td data-c="btc" data-k="Bitcoin">LP farms on the native AMM</td>
+              <td data-c="pool" data-k="Private pool">Farm rewards in wTAC, every second</td>
+              <td data-c="chain" data-k="Tacit chain"></td>
+              <td><a class="btn btn-line btn-sm" href="#/defi/farm" aria-label="Open Farms">Open</a></td>
+            </tr>
+            <tr data-href="#/borrow/btc" data-on="btc pool">
+              <td><b class="ac4-v">Borrow</b><span class="ac4-l">Borrow dollars against your bitcoin without selling it.</span></td>
+              <td data-c="btc" data-k="Bitcoin">Lock BTC at your own address for cBTC</td>
+              <td data-c="pool" data-k="Private pool">cUSD against cBTC: 150% to mint, 130% to liquidate</td>
+              <td data-c="chain" data-k="Tacit chain"></td>
+              <td><a class="btn btn-line btn-sm" href="#/borrow/btc" aria-label="Open Borrow">Open</a></td>
+            </tr>
+            <tr data-href="#/bridge" data-on="btc pool">
+              <td><b class="ac4-v">Bridge</b><span class="ac4-l">Move a note between the chains by proof, with nobody holding it in between.</span></td>
+              <td data-c="btc" data-k="Bitcoin">Burn a note, paying only BTC</td>
+              <td data-c="pool" data-k="Private pool">The fast lane spends a bound Bitcoin note directly</td>
+              <td data-c="chain" data-k="Tacit chain"></td>
+              <td><a class="btn btn-line btn-sm" href="#/bridge" aria-label="Open Bridge">Open</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box-sub ac4-sub"><span>In the pool, any operation can be relayed without gas, the relayer's fee bound inside the proof. Anyone can also prove and settle their own.</span><a class="u4" href="docs/">How relays work</a></div>
+    </div>
+  </div>
+</div>
