@@ -11,21 +11,18 @@
     position: relative; flex: none; display: inline-flex; align-items: center; gap: 9px;
     height: 64px; padding: 0 18px; font: 500 var(--t-15)/1 var(--sans); color: var(--ink-3); transition: color .2s;
   }
-  .a6-tabs [role="tab"] img { width: 20px; height: 20px; opacity: .55; transition: opacity .2s; }
   .a6-tabs [role="tab"]:hover { color: var(--ink); }
   .a6-tabs [role="tab"][aria-selected="true"] { color: var(--ink); }
-  .a6-tabs [role="tab"][aria-selected="true"] img { opacity: 1; }
   .a6-tabs [role="tab"]::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; }
-  .a6-tabs [role="tab"][aria-selected="true"]::after { transform: scaleX(1); background: var(--line-3); }
-  .a6-tabs [role="tab"].run::after { background: var(--ink); animation: a6-run var(--d6-every, 7000ms) linear both; }
+  .a6-tabs [role="tab"][aria-selected="true"]::after { transform: scaleX(1); }
 
-  .a6-p { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(28px, 4vw, 48px) clamp(22px, 3.6vw, 40px) clamp(32px, 4vw, 48px); min-height: 380px; }
-  .a6-copy { display: grid; gap: 24px; justify-items: start; align-content: center; }
-  .a6-q { font-size: clamp(22px, 2.3vw, 28px); line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; text-wrap: pretty; max-width: 30ch; }
+  .a6-p { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px); min-height: 360px; }
+  .a6-copy { display: grid; gap: 20px; justify-items: start; align-content: center; }
+  .a6-q { font-size: clamp(24px, 2.5vw, 32px); line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; text-wrap: pretty; max-width: 30ch; }
   .a6-rows { width: 100%; max-width: 30rem; padding: 0; border-top: 1px solid var(--line); }
   .a6-rows > div { border-bottom: 1px solid var(--line); min-height: 42px; font-size: var(--t-15); }
   .a6-rows dd { display: block; }
-  .a6-media { display: grid; gap: 8px; align-content: center; }
+  .a6-media { display: grid; gap: 8px; align-content: center; width: 100%; max-width: 26rem; justify-self: end; }
   .a6-amt { flex: 1; min-width: 0; font: 400 38px/1.15 var(--mono); letter-spacing: -0.04em; color: var(--ink); }
   .a6-amt .seal { --seal-fs: 30px; height: 34px; vertical-align: -6px; }
   .a6-to { flex: 1; font: 400 var(--t-21)/1.2 var(--mono); color: var(--ink-2); }
@@ -37,6 +34,6 @@
   @media (max-width: 860px) {
     .a6-p { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .a6-tabs [role="tab"] { height: 56px; padding: 0 12px; }
+    .a6-media { justify-self: stretch; }
   }
 }
-@keyframes a6-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }

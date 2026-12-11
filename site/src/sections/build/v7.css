@@ -1,42 +1,14 @@
-/* Build, as a framed panel with a centred header and the four papers side by side, then the guides as a table;
-   under the panel, a slow band of names that already build with Tacit. */
+/* Build, as a framed panel: a centred header, then the four papers side by side, each named by one title. */
 #build > .v[data-v="7"] {
+  padding-bottom: clamp(48px, 6vw, 96px);
   .z7b { padding: clamp(48px, 6vw, 88px) var(--z-pad) var(--z-pad); background: linear-gradient(var(--card-top) 0, var(--white) 220px); }
-  .z7b-papers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .z7b-papers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1120px; margin: clamp(24px, 3vw, 40px) auto 0; }
   .z7b-paper { display: grid; gap: 16px; align-content: start; }
-  .z7b-sheet { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 14px; background: var(--field); overflow: hidden; transition: background-color .25s var(--ease); }
+  .z7b-sheet { position: relative; display: block; aspect-ratio: 4 / 4.6; border-radius: 14px; background: var(--field); overflow: hidden; transition: background-color .25s var(--ease); }
   .z7b-paper:hover .z7b-sheet { background: var(--raise); }
-  .z7b-t { display: grid; gap: 4px; padding: 0 4px; }
-  .z7b-t b { font-weight: 600; font-size: var(--t-21); letter-spacing: -0.015em; }
-  .z7b-t span { font-size: var(--t-15); color: var(--ink-2); text-wrap: pretty; }
-  .z7b-paper:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .z7b-t { padding: 0 4px; font-weight: 600; font-size: var(--t-17); letter-spacing: -0.015em; }
+  .z7b-paper:hover .z7b-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
-  .z7b-guides { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px 32px; border-top: 1px solid var(--line); padding-top: 24px; }
-  .z7b-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  .z7b-list a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .z7b-list b { font-weight: 500; font-size: var(--t-17); }
-  .z7b-list span { font-size: var(--t-15); color: var(--ink-2); }
-  .z7b-list code { font: 400 12px/1.4 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
-  .z7b-list a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-
-  .z7b-band { max-width: calc(var(--z-wl) + 2 * var(--z-gap)); margin: 0 auto; padding: clamp(24px, 3vw, 40px) var(--z-gap) clamp(40px, 5vw, 72px); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 32px; }
-  .z7b-band-l { font-size: var(--t-15); color: var(--ink-2); white-space: nowrap; }
-  .z7b-marq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .z7b-row { display: flex; width: max-content; gap: 72px; animation: z7b-run 40s linear infinite; }
-  .z7b-marq:hover .z7b-row { animation-play-state: paused; }
-  .z7b-row a { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
-  .z7b-row b { font-weight: 600; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.035em; color: var(--ink); }
-  .z7b-row span { font-size: var(--t-15); color: var(--ink-3); }
-  .z7b-row a:hover span { color: var(--ink); }
-  @keyframes z7b-run { to { transform: translateX(calc(-50% - 36px)); } }
-  @media (prefers-reduced-motion: reduce) { .z7b-row { animation: none; flex-wrap: wrap; width: auto; } .z7b-marq { -webkit-mask-image: none; mask-image: none; } }
-
-  @media (max-width: 1100px) { .z7b-papers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .z7b-guides { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 640px) {
-    .z7b-papers { gap: 12px; }
-    .z7b-t b { font-size: var(--t-17); }
-    .z7b-t span { font-size: var(--t-13); }
-    .z7b-list { grid-template-columns: minmax(0, 1fr); }
-    .z7b-band { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  }
+  @media (max-width: 1100px) { .z7b-papers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .z7b-papers { gap: 20px 12px; } .z7b-t { font-size: var(--t-15); } }
 }

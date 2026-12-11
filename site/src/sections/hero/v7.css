@@ -1,36 +1,23 @@
 /* Hero, framed: one panel that fills the first screen under the nav, exactly. Two zones that never overlap:
-   the copy on the left, a field of characters bleeding off the panel's top right; the two figures and the way
-   down run along the bottom edge, inside the panel. */
+   the copy on the left, a quiet field of characters bleeding off the panel's top right. */
 #hero > .v[data-v="7"] {
   .z7h { padding-top: calc(var(--nav-h) + 2px); padding-bottom: var(--z-gap); }
   .z7h-panel {
     overflow: hidden; isolation: isolate;
-    height: calc(100svh - var(--nav-h) - 2px - var(--z-gap)); min-height: 540px;
-    display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+    height: calc(100svh - var(--nav-h) - 2px - var(--z-gap)); min-height: 480px;
+    display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
     column-gap: clamp(24px, 3vw, 56px);
     padding: var(--z-pad);
     background: linear-gradient(var(--card-top) 0, var(--white) 220px);
   }
-  /* the drawing owns the right column, out to the panel's top and right edges */
-  .z7h-art { grid-column: 2; grid-row: 1; position: relative; min-height: 0; margin: calc(-1 * var(--z-pad)) calc(-1 * var(--z-pad)) 0 0; }
+  /* the drawing owns the right column, out to the panel's edges */
+  .z7h-art { grid-column: 2; grid-row: 1; position: relative; min-height: 0; margin: calc(-1 * var(--z-pad)) calc(-1 * var(--z-pad)) calc(-1 * var(--z-pad)) 0; }
 
-  .z7h-copy { grid-column: 1; grid-row: 1; align-self: center; container-type: inline-size; display: grid; justify-items: start; gap: clamp(16px, 2.4vh, 26px); min-width: 0; }
-  /* sized on its own column so the line always breaks after "on": two lines at every desktop width */
+  .z7h-copy { grid-column: 1; grid-row: 1; align-self: center; container-type: inline-size; display: grid; justify-items: start; gap: clamp(20px, 3vh, 32px); min-width: 0; }
   .z7h-title { width: 100%; font-size: min(10.4cqi, 12.5vh, 136px); line-height: .98; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; }
-  .z7h-lead { max-width: 34rem; font-size: clamp(17px, min(1.45vw, 2.5vh), 23px); }
-  .z7h-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .z7h-lead { max-width: 34rem; font-size: clamp(17px, min(1.45vw, 2.5vh), 23px); color: var(--ink-2); }
+  .z7h-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
-  .z7h-bottom { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; padding-top: clamp(20px, 3vh, 40px); }
-  .z7h-stats { display: flex; gap: 12px; flex-wrap: wrap; }
-  .z7h-stat { width: clamp(16rem, 21vw, 24rem); max-width: 100%; display: grid; gap: 6px; padding: clamp(14px, 1.9vh, 20px) 20px; border-radius: 14px; background: var(--field); }
-  .z7h-num { font: 400 clamp(26px, min(2.4vw, 4vh), 40px)/1.05 var(--mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink); }
-  .z7h-note { font-size: var(--t-13); color: var(--ink-2); }
-  .z7h-scroll { flex: none; }
-
-  /* short desktop windows: the art keeps its column, the figures lose their notes before anything is cut */
-  @media (min-width: 761px) and (max-height: 760px) {
-    .z7h-note { display: none; }
-  }
   @media (min-width: 1800px) {
     .z7h-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .z7h-lead { max-width: 38rem; }
@@ -38,16 +25,12 @@
   @media (max-width: 1000px) and (min-width: 761px) {
     .z7h-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   }
-  /* phones: a strip of art on top, then the words, then the figures; the panel grows with its content */
+  /* phones: a strip of art on top, then the words; the panel still fills the first screen */
   @media (max-width: 760px) {
-    .z7h-panel { height: auto; min-height: calc(100svh - var(--nav-h) - 2px - var(--z-gap)); max-height: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(150px, 24svh, 220px) auto auto; }
+    .z7h-panel { height: auto; min-height: calc(100svh - var(--nav-h) - 2px - var(--z-gap)); grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(150px, 26svh, 230px) minmax(0, 1fr); }
     .z7h-art { grid-column: 1; grid-row: 1; margin: calc(-1 * var(--z-pad)) calc(-1 * var(--z-pad)) 0; }
-    .z7h-copy { grid-row: 2; align-self: start; padding-top: 24px; }
+    .z7h-copy { grid-row: 2; align-self: center; padding-top: 24px; }
     .z7h-title { font-size: min(12.4cqi, 48px); line-height: 1; }
     .z7h-lead { font-size: var(--t-17); }
-    .z7h-bottom { grid-row: 3; flex-direction: column; align-items: stretch; padding-top: 28px; }
-    .z7h-stats { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .z7h-stat { width: 100%; }
-    .z7h-scroll { align-self: flex-start; }
   }
 }

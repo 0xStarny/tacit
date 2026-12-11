@@ -2,19 +2,21 @@
   <div class="z7-plain z7w">
     <div class="z7-sh">
       <h2 class="h2">One note, two chains</h2>
-      <p class="lead">The note is the same secp256k1 Pedersen commitment on both sides, so its value moves by proof, never by custody.</p>
+      <p class="lead">The same note lives on both chains and moves by proof, never by custody.</p>
     </div>
 
     <figure class="z7w-fig">
       <div class="z7w-scene" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-      <figcaption class="z7w-legend"><span>Bitcoin</span><span>Ethereum</span></figcaption>
     </figure>
 
-    <ol class="z7w-steps">
-      <li data-k="0"><b>Sealed on Bitcoin</b><span>A note is issued or received in a Taproot envelope. Its amount is a commitment with a range proof: anyone can check it balances, nobody can read it.</span></li>
-      <li data-k="1"><b>Proven across</b><span>A full proof-of-work header relay feeds an SP1 guest, which folds Tacit envelopes into roots the pool accepts after 24 confirmations.</span></li>
-      <li data-k="2"><b>Private on Ethereum</b><span>The same commitment is spent in the immutable pool to swap, lend against, farm or pay, relayed without gas.</span></li>
-      <li data-k="3"><b>Back to Bitcoin</b><span>An SP1 light-client proof of the pool's storage is verified recursively on the Bitcoin side. A note can never be spent on both chains.</span></li>
-    </ol>
+    <div class="z7w-steps">
+      <div class="box-tabs" role="tablist" aria-label="The note's way">
+        <a href="#how" role="tab" aria-current="true" aria-selected="true">On Bitcoin</a>
+        <a href="#how" role="tab" aria-selected="false">Across</a>
+        <a href="#how" role="tab" aria-selected="false">On Ethereum</a>
+        <a href="#how" role="tab" aria-selected="false">Back</a>
+      </div>
+      <p class="body z7w-say" aria-live="polite">Your note sits on Bitcoin with its amount sealed.</p>
+    </div>
   </div>
 </div>

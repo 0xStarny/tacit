@@ -2,13 +2,13 @@
   padding: clamp(20px, 3vw, 40px) 0;
 
   .s6-art { height: clamp(220px, 26vw, 330px); border-bottom: 1px solid var(--line); }
-  .s6-copy { display: grid; justify-items: center; text-align: center; gap: 18px; padding: clamp(40px, 5vw, 64px) var(--gut) clamp(44px, 5vw, 64px); }
+  .s6-copy { display: grid; justify-items: center; text-align: center; gap: 20px; padding: clamp(48px, 6vw, 80px) var(--gut) clamp(52px, 6vw, 80px); }
   .s6-copy .lead { max-width: 40rem; }
-  .ctas { margin-top: 4px; }
+  .s6-cta { margin-top: 8px; }
   .s6-seg { margin-top: clamp(20px, 3vw, 32px); }
   .s6-seg > button { height: 34px; padding: 0 18px; font-size: var(--t-15); }
   .s6-seg > button[aria-selected="true"] { background: var(--raise); color: var(--ink); }
-  .s6-p { display: grid; justify-items: center; gap: 14px; width: min(100%, 30rem); min-height: 178px; align-content: start; }
+  .s6-p { display: grid; justify-items: center; gap: 14px; width: min(100%, 30rem); min-height: 140px; align-content: start; }
   .s6-line { font-size: var(--t-21); font-weight: 500; letter-spacing: -0.015em; }
   .s6-rows { width: 100%; padding: 0; border-top: 1px solid var(--line); text-align: left; }
   .s6-rows > div { min-height: 42px; border-bottom: 1px solid var(--line); font-size: var(--t-15); }

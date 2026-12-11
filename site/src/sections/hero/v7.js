@@ -1,6 +1,6 @@
-/* Hero v7: a slow mesh of light drawn in characters in the panel's right column, with one orange note crossing it
-   from the Bitcoin side to the Ethereum side. The drawing has its own zone: no words ever sit on it. Its edge
-   toward the copy and toward the figures thins out, so the field reads as bleeding off the panel's corner. */
+/* Hero v7: a slow, sparse mesh of light drawn in characters in the panel's right column, with one orange note
+   crossing it from the Bitcoin side to the Ethereum side (the only orange). No words ever sit on it. Its edge
+   toward the copy thins out, so the field reads as bleeding off the panel's corner. Half the earlier speed. */
 (() => {
   const root = document.querySelector('#hero > .v[data-v="7"]');
   if (!root || !window.Z7) return;
@@ -16,21 +16,22 @@
   const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 
   Z7.art(host, {
-    section: 'hero', res: 'cell', fps: 20, pointer: true,
+    section: 'hero', res: 'cell', fps: 12, pointer: true,
     size: (W) => (W > 900 ? 14 : W > 500 ? 12 : 11),
     resize: (S) => { img = S.sx.createImageData(S.cols, S.rows); },
-    draw(S, t) {
+    draw(S, t0) {
+      const t = t0 * 0.45;
       if (!img || img.width !== S.cols || img.height !== S.rows) img = S.sx.createImageData(S.cols, S.rows);
       const d = img.data, C = S.cols, R = S.rows, asp = S.H / S.W;
       const phone = S.W > S.H * 1.6;
       const px = S.ptr ? S.ptr.x - .5 : 0, py = S.ptr ? S.ptr.y - .5 : 0;
       const L = lights.map((l) => ({ x: l.x + l.ax * Math.sin(t * l.w + l.s) + px * .05, y: l.y + l.ay * Math.cos(t * l.w * 1.3 + l.s) + py * .05, r2: l.r * l.r, k: l.k }));
-      /* the note: crosses left to right every 14 seconds along a gentle wave */
+      /* the note: crosses left to right about every 30 seconds along a gentle wave */
       const ph = (t / 14) % 1, nx = -0.1 + ph * 1.2, ny = .42 + .14 * Math.sin(ph * Math.PI * 2 + 1);
       for (let r = 0; r < R; r++) {
         const y = r / R;
-        /* thin out toward the figures below (desktop) or the headline below (phone) */
-        const fy = 1 - smooth(phone ? .62 : .78, 1, y);
+        /* thin out toward the bottom edge (desktop) or the headline below (phone) */
+        const fy = 1 - smooth(phone ? .62 : .82, 1, y);
         for (let c = 0; c < C; c++) {
           const x = c / C, i = (r * C + c) * 4;
           const fx = phone ? 1 : smooth(0, .16, x);
@@ -42,8 +43,8 @@
           const trail = ndx < 0 && ndx > -0.32 ? Math.exp(-(ndy * ndy) / 0.00035) * (1 + ndx / 0.32) : 0;
           const head = Math.exp(-(ndx * ndx + ndy * ndy) / 0.0007);
           const o = Math.max(head, trail * .8) * Math.min(fx * 1.4, 1) * fy;
-          if (o > 0.18) { d[i] = 247; d[i + 1] = 147; d[i + 2] = 26; d[i + 3] = Math.min(255, 120 + o * 160); }
-          else { const vv = Math.pow(v, 1.35), g = 150 + vv * 90; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = v < 0.08 ? 0 : vv * 190; }
+          if (o > 0.18) { d[i] = 247; d[i + 1] = 147; d[i + 2] = 26; d[i + 3] = Math.min(255, 90 + o * 120); }
+          else { const vv = Math.pow(v, 1.5), g = 140 + vv * 80; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = v < 0.14 ? 0 : vv * 120; }
         }
       }
       S.sx.putImageData(img, 0, 0);

@@ -1,11 +1,8 @@
 /* Build v7: each paper drawn as a sheet of characters (a title block, then lines of text as glyph runs, no words),
-   brighter under the pointer; the band of names repeats itself so it can run without a seam. */
+   a still frame, dim until the pointer brightens it. No orange here: the section stays quiet. */
 (() => {
   const root = document.querySelector('#build > .v[data-v="7"]');
   if (!root || !window.Z7) return;
-
-  const row = root.querySelector('.z7b-row');
-  if (row && !Z7.reduce) [...row.children].forEach((a) => { const b = a.cloneNode(true); b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; row.append(b); });
 
   root.querySelectorAll('.z7b-paper').forEach((paper) => {
     const seed = +paper.dataset.seed || 1;
@@ -46,7 +43,7 @@
           }
           r += 1;
         }
-        Z7.paint(ctx, m, [[col.base, hot ? 0.7 : 0.45, edge], [col.ink, hot ? 1 : 0.8, head], [col.base, hot ? 0.85 : 0.5, text], [col.sig, 1, mark]]);
+        Z7.paint(ctx, m, [[col.base, hot ? 0.6 : 0.3, edge], [col.ink, hot ? 0.9 : 0.5, head], [col.base, hot ? 0.7 : 0.3, text], [col.ink, hot ? 0.9 : 0.5, mark]]);
       },
     });
     paper.addEventListener('pointerenter', () => { hot = true; a.draw(); });

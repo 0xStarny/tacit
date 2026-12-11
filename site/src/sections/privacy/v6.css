@@ -1,53 +1,26 @@
-/* Two cards side by side, built the same way so they read as a pair: title and line, the list, then a field at the
-   foot. Hidden: the values are seals and the field is the app's private field (dashed, glyph tint). Public: the values
-   are in clear and the field is open, with the transaction graph anyone can read drawn in characters. */
+/* Two cards side by side, built the same way so they read as a pair: a title, then three rows. Hidden: the values are
+   seals. Public: the values are in clear, on the app's dark set. Nothing else. */
 #privacy > .v[data-v="6"] {
-  --p6-pad: clamp(24px, 3vw, 40px);
-  --p6-foot: 176px;
-  padding: var(--d6-open) 0 clamp(20px, 3vw, 40px);
+  --p6-pad: clamp(28px, 3.4vw, 48px);
+  padding: var(--d6-open) 0 clamp(40px, 5vw, 72px);
 
-  .p6-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--d6-gap); align-items: stretch; }
-  .p6-card { display: grid; grid-template-rows: auto 1fr auto; gap: 28px; padding: var(--p6-pad); }
-  .p6-top { display: grid; gap: 10px; align-content: start; }
-  @media (min-width: 861px) {
-    .p6-cards { grid-template-rows: auto 1fr auto; }
-    .p6-card { grid-row: span 3; grid-template-rows: subgrid; }
-  }
-  .p6-top .body { max-width: 30rem; text-wrap: pretty; }
+  .d6-head { margin-bottom: clamp(56px, 6vw, 88px); }
+  .p6-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--d6-gap); max-width: 64rem; margin: 0 auto; }
+  .p6-card { display: grid; align-content: start; gap: clamp(28px, 3vw, 40px); padding: var(--p6-pad); }
 
-  /* the list: four rows on the left spread to the height of five on the right, so both feet line up */
-  .p6-rows { display: grid; grid-auto-rows: minmax(48px, 1fr); padding: 0; border-top: 1px solid var(--line); }
-  .p6-rows > div { min-height: 0; border-bottom: 1px solid var(--line); font-size: var(--t-15); gap: 20px; }
+  .p6-rows { padding: 0; border-top: 1px solid var(--line); }
+  .p6-rows > div { min-height: 56px; border-bottom: 1px solid var(--line); font-size: var(--t-15); gap: 20px; }
+  .p6-rows > div:last-child { border-bottom: 0; }
   .p6-rows dt { color: var(--ink); }
   .p6-rows dd { color: var(--ink-2); flex: none; }
-  .p6-rows dd.n { font-size: 13.5px; color: var(--ink); cursor: help; }
-  .p6-rows .seal { --seal-fs: 15px; height: 20px; border-radius: 4px; --s-tint: color-mix(in srgb, var(--tint) 80%, var(--ink)); }
+  .p6-rows .seal { --seal-fs: 15px; height: 20px; border-radius: 4px; --s-tint: color-mix(in srgb, var(--tint) 70%, var(--ink)); }
 
-  /* the foot: one field, then a short line under it */
-  .p6-foot { display: grid; grid-template-rows: var(--p6-foot) auto; gap: 14px; }
-  .p6-note { color: var(--ink-3); max-width: 34rem; }
-  .p6-bal { align-content: space-between; padding: 16px 18px 18px; }
-  .p6-bal .fld-row { min-height: 0; }
-  .p6-big { display: block; width: 100%; height: 96px; }
-  .p6-big .seal { display: block; width: 100%; height: 100%; --seal-fs: 22px; border-radius: 8px; }
-
-  /* the public card: the app's dark set, one step below the paper, held by a clear line */
   .p6-pub { box-shadow: 0 0 0 1px var(--line-3), 0 40px 90px -60px rgb(0 0 0 / .8); }
-  .p6-art { border-radius: 14px; background: var(--field); box-shadow: inset 0 0 0 1px var(--line); }
 
-  @media (max-width: 980px) {
-    .p6-rows > div { align-items: flex-start; padding: 12px 0; }
-    .p6-rows dd { padding-top: 2px; }
-  }
-  @media (max-width: 860px) {
+  @media (max-width: 760px) {
     .p6-cards { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
-    --p6-foot: 150px;
-    .p6-card { gap: 22px; }
     .p6-rows > div { font-size: var(--t-13); gap: 14px; }
-    .p6-rows dd.n { font-size: 12px; }
-    .p6-bal .fld-top > span:last-child { display: none; }
-    .p6-big { height: 78px; }
   }
 }

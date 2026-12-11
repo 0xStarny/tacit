@@ -12,8 +12,10 @@ SECTIONS = ["hero", "actions", "privacy", "assets", "how", "verify", "build", "f
 LABELS = {"hero": "Hero", "actions": "Product", "privacy": "Privacy", "assets": "Assets", "how": "How it works", "verify": "Verify", "build": "Build", "footer": "Footer"}
 # five art directions: variant N of every section belongs to direction N (src/sections/<key>/v<N>.*, src/directions/d<N>.*)
 DIRECTIONS = 9
+# the client keeps only these two (2026-12-11); the other proposals stay in the repo, out of the page
+KEEP = (6, 7)
 # the proposal each section opens on (the client's picks)
-DEFAULTS = {"hero": 7, "actions": 7, "privacy": 6, "assets": 7, "how": 8, "verify": 8, "build": 5, "footer": 5}
+DEFAULTS = {"hero": 7, "actions": 7, "privacy": 6, "assets": 7, "how": 7, "verify": 7, "build": 6, "footer": 6}
 # directions shown by name in the switcher (layouts after these sites, in the app's own look)
 NAMES = {6: "Arcium", 7: "Zama"}
 # app pages, each one <section class="page" data-page="<key>"> in src/pages/<key>.html (+ optional .css and .js)
@@ -23,7 +25,7 @@ PAGES = ["portfolio", "swap", "shield", "bridge", "defi", "borrow", "tac", "etch
 def main() -> None:
     page = (SRC / "page.html").read_text(encoding="utf-8")
     html, css, js = [], [], []
-    for n in range(1, DIRECTIONS + 1):
+    for n in KEEP:
         for ext, out in ((".css", css), (".js", js)):
             f = SRC / "directions" / f"d{n}{ext}"
             if f.exists():
@@ -31,7 +33,7 @@ def main() -> None:
     for key in SECTIONS:
         folder = SRC / "sections" / key
         parts = []
-        for n in range(1, DIRECTIONS + 1):
+        for n in KEEP:
             h, c, j = folder / f"v{n}.html", folder / f"v{n}.css", folder / f"v{n}.js"
             if h.exists():
                 t = h.read_text(encoding="utf-8").strip()

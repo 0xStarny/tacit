@@ -1,5 +1,5 @@
-/* Assets, as one row of four tall tiles: the coin struck in characters at the top, then its name, its facts and the
-   way in. The tiles share their rows (subgrid), so names, facts and links line up across the row. */
+/* Assets, as one row of four tiles: the coin struck in characters at the top, then its name and line, two facts and
+   the way in. The tiles share their rows (subgrid), so names, facts and links line up across the row. */
 #assets > .v[data-v="7"] {
   .z7s-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .z7s-tile {
@@ -7,10 +7,10 @@
     padding: 8px 8px 22px; border-radius: var(--z-r);
     background: linear-gradient(var(--card-top) 0, var(--white) 160px); box-shadow: 0 0 0 1px var(--line);
   }
-  .z7s-art { position: relative; aspect-ratio: 5 / 4; border-radius: 14px; background: var(--field); overflow: hidden; }
+  .z7s-art { position: relative; aspect-ratio: 16 / 11; border-radius: 14px; background: var(--field); overflow: hidden; }
   .z7s-text { display: contents; }
-  .z7s-tile .h4 { padding: 22px 14px 18px; text-wrap: balance; }
-  .z7s-sym { display: block; font: 400 var(--t-13)/1.4 var(--mono); color: var(--ink-3); letter-spacing: 0; margin-bottom: 8px; }
+  .z7s-tile .h4 { padding: 22px 14px 18px; font-weight: 500; color: var(--ink-2); text-wrap: balance; }
+  .z7s-sym { display: block; font: 500 var(--t-15)/1.4 var(--mono); color: var(--ink); letter-spacing: 0; margin-bottom: 8px; }
   .z7s-rows { margin: 0 14px; border-top: 1px solid var(--line); align-self: start; }
   .z7s-rows > div { min-height: 40px; border-bottom: 1px solid var(--line-2); }
   .z7s-rows dt { color: var(--ink-2); }
@@ -18,6 +18,6 @@
   @media (max-width: 1100px) { .z7s-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) {
     .z7s-grid { grid-template-columns: minmax(0, 1fr); }
-    .z7s-art { aspect-ratio: auto; height: 200px; }
+    .z7s-art { aspect-ratio: auto; height: 160px; }
   }
 }
