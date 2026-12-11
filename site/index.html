@@ -11,10 +11,10 @@
 <meta name="robots" content="noindex">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('tacit-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/tokens.css?v=1797004038">
-<link rel="stylesheet" href="assets/sections.css?v=1797004038">
-<link rel="stylesheet" href="assets/app.css?v=1797004038">
-<link rel="stylesheet" href="assets/pages.css?v=1797004038">
+<link rel="stylesheet" href="assets/tokens.css?v=1797004701">
+<link rel="stylesheet" href="assets/sections.css?v=1797004701">
+<link rel="stylesheet" href="assets/app.css?v=1797004701">
+<link rel="stylesheet" href="assets/pages.css?v=1797004701">
 </head>
 <body>
 <header class="nav" data-tone="paper">
@@ -33,7 +33,7 @@
 
 <main id="landing">
 <!-- section: hero -->
-<section class="sec" id="hero" data-section="hero" data-label="Hero" data-default="7">
+<section class="sec" id="hero" data-section="hero" data-label="Hero" data-default="6">
 <!-- hero v6 -->
 <div class="v" data-v="6" data-name="Arcium" data-tone="paper">
   <div class="wrap d6-z h6">
@@ -105,7 +105,7 @@
 </section>
 
 <!-- section: actions -->
-<section class="sec" id="actions" data-section="actions" data-label="Product" data-default="7">
+<section class="sec" id="actions" data-section="actions" data-label="Product" data-default="11">
 <!-- actions v6 -->
 <div class="v" data-v="6" data-name="Arcium" data-tone="paper">
   <div class="wrap d6-z a6">
@@ -483,7 +483,7 @@
 </section>
 
 <!-- section: how -->
-<section class="sec" id="how" data-section="how" data-label="How it works" data-default="10">
+<section class="sec" id="how" data-section="how" data-label="How it works" data-default="11">
 <!-- how v10 -->
 <div class="v" data-v="10" data-tone="paper">
   <div class="wrap h10">
@@ -593,7 +593,7 @@
             <div class="h11-proof"><span class="seal rows h11-bytes"></span></div>
             <dl class="rows h11-rows">
               <div><dt>Program</dt><dd>SP1</dd></div>
-              <div><dt>Signers</dt><dd>None</dd></div>
+              <div class="h11-sig"><dt>Signers</dt><dd>None</dd></div>
             </dl>
           </div>
           <span class="h11-link" aria-hidden="true"><i class="h11-mark"></i></span>
@@ -604,14 +604,14 @@
       <li class="h11-step">
         <h3 class="h11-n"><img src="assets/tokens/eth.svg" alt="" width="18" height="18">Ethereum</h3>
         <div class="h11-bw">
-          <div class="box h11-box" aria-hidden="true">
+          <div class="box h11-box h11-eth" aria-hidden="true">
             <div class="fld priv h11-fld">
               <span class="seal h11-seal"></span>
               <span class="ab static h11-ab"><img class="tk" src="assets/tokens/tac.svg" alt=""><b>TAC</b></span>
             </div>
             <dl class="rows h11-rows">
               <div><dt>Contract</dt><dd>ConfidentialPool</dd></div>
-              <div><dt>Proof</dt><dd>Checked</dd></div>
+              <div><dt>Proof</dt><dd><svg class="h11-ok" viewBox="0 0 12 12" aria-hidden="true"><path pathLength="1" d="M2.4 6.5l2.3 2.3 4.9-5.2"/></svg>Checked</dd></div>
             </dl>
           </div>
           <span class="h11-link" aria-hidden="true"><i class="h11-mark"></i></span>
@@ -625,7 +625,7 @@
           <div class="box h11-box" aria-hidden="true">
             <div class="h11-way">
               <span class="h11-chain"><img src="assets/tokens/eth.svg" alt="" width="16" height="16">Ethereum</span>
-              <span class="h11-line"></span>
+              <span class="h11-line"><i class="h11-mark"></i></span>
               <span class="h11-chain">Bitcoin<img src="assets/tokens/btc.svg" alt="" width="16" height="16"></span>
             </div>
             <dl class="rows h11-rows">
@@ -647,41 +647,67 @@
 <div class="v" data-v="10" data-tone="paper">
   <div class="c10">
     <header class="c10-head">
-      <h2 class="h2">Look the pool up yourself</h2>
+      <h2 class="h2">Look the contracts up yourself</h2>
       <p class="lead">The core contracts are immutable, and anyone can read them onchain.</p>
     </header>
 
-    <article class="box c10-card" aria-label="ConfidentialPool on Ethereum">
-      <div class="c10-top">
-        <div class="c10-name">
-          <h3 class="c10-t">ConfidentialPool</h3>
-          <p class="c10-net">Ethereum mainnet</p>
+    <div class="c10-pair">
+      <article class="box c10-card" aria-label="ConfidentialPool on Ethereum">
+        <div class="c10-top">
+          <div class="c10-name">
+            <h3 class="c10-t">ConfidentialPool</h3>
+            <p class="c10-net">Ethereum mainnet</p>
+          </div>
+          <svg class="c10-seal" viewBox="-32 -32 64 64" aria-hidden="true">
+            <circle class="c10-o" r="31"/>
+            <path class="c10-tk"/>
+            <circle class="c10-o c10-o2" r="26"/>
+            <g class="c10-rose"><path class="c10-r1"/><path class="c10-r2"/></g>
+            <circle class="c10-hole" r="8.6"/>
+            <g class="c10-tt" transform="translate(-7.6 -7.6) scale(.475)"><path d="M17.5 7L13 22.5Q13 25 18 24"/><path d="M10 11L21 11"/></g>
+          </svg>
         </div>
-        <svg class="c10-seal" viewBox="-32 -32 64 64" aria-hidden="true">
-          <circle class="c10-o" r="30"/>
-          <circle class="c10-o" r="27.6"/>
-          <g class="c10-rose">
-            <ellipse rx="22" ry="8.5"/><ellipse rx="22" ry="8.5" transform="rotate(15)"/><ellipse rx="22" ry="8.5" transform="rotate(30)"/>
-            <ellipse rx="22" ry="8.5" transform="rotate(45)"/><ellipse rx="22" ry="8.5" transform="rotate(60)"/><ellipse rx="22" ry="8.5" transform="rotate(75)"/>
-            <ellipse rx="22" ry="8.5" transform="rotate(90)"/><ellipse rx="22" ry="8.5" transform="rotate(105)"/><ellipse rx="22" ry="8.5" transform="rotate(120)"/>
-            <ellipse rx="22" ry="8.5" transform="rotate(135)"/><ellipse rx="22" ry="8.5" transform="rotate(150)"/><ellipse rx="22" ry="8.5" transform="rotate(165)"/>
-          </g>
-          <circle class="c10-hole" r="9.5"/>
-          <g class="c10-tt" transform="translate(-8 -8) scale(.5)"><path d="M17.5 7L13 22.5Q13 25 18 24"/><path d="M10 11L21 11"/></g>
-        </svg>
-      </div>
 
-      <div class="c10-addr">
-        <code class="c10-hex">0x000000000Ed1eabD231Be41d93b719056F7febFC</code>
-        <span class="c10-acts"><button type="button" class="c10-a" data-role="copy">Copy</button><a class="c10-a" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Etherscan</a></span>
-      </div>
+        <div class="c10-addr">
+          <code class="c10-hex">0x000000000Ed1eabD231Be41d93b719056F7febFC</code>
+          <span class="c10-acts"><button type="button" class="c10-a" data-role="copy">Copy</button><a class="c10-a" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" target="_blank" rel="noopener">Etherscan</a></span>
+        </div>
 
-      <dl class="rows c10-rows">
-        <div><dt>Admin key</dt><dd>None</dd></div>
-        <div><dt>Upgrades</dt><dd>None</dd></div>
-        <div><dt>Pause</dt><dd>None</dd></div>
-      </dl>
-    </article>
+        <dl class="rows c10-rows">
+          <div><dt>Admin key</dt><dd>None</dd></div>
+          <div><dt>Upgrades</dt><dd>None</dd></div>
+          <div><dt>Pause switch</dt><dd>None</dd></div>
+        </dl>
+      </article>
+
+      <article class="box c10-card" aria-label="TAC token on Ethereum">
+        <div class="c10-top">
+          <div class="c10-name">
+            <h3 class="c10-t">TAC</h3>
+            <p class="c10-net">ERC-20 on Ethereum mainnet</p>
+          </div>
+          <svg class="c10-seal c10-seal-b" viewBox="-32 -32 64 64" aria-hidden="true">
+            <circle class="c10-o" r="31"/>
+            <path class="c10-tk"/>
+            <circle class="c10-o c10-o2" r="26"/>
+            <g class="c10-rose"><path class="c10-r1"/><path class="c10-r2"/></g>
+            <circle class="c10-hole" r="8.6"/>
+            <g class="c10-tt" transform="translate(-7.6 -7.6) scale(.475)"><path d="M17.5 7L13 22.5Q13 25 18 24"/><path d="M10 11L21 11"/></g>
+          </svg>
+        </div>
+
+        <div class="c10-addr">
+          <code class="c10-hex">0xA1313eb9f3A445606D9583bcAc3ebeB56a858279</code>
+          <span class="c10-acts"><button type="button" class="c10-a" data-role="copy">Copy</button><a class="c10-a" href="https://etherscan.io/token/0xA1313eb9f3A445606D9583bcAc3ebeB56a858279" target="_blank" rel="noopener">Etherscan</a></span>
+        </div>
+
+        <dl class="rows c10-rows">
+          <div><dt>Supply</dt><dd class="n">21,000,000</dd></div>
+          <div><dt>Minted by</dt><dd>The pool only</dd></div>
+          <div><dt>Sale or VC</dt><dd>None</dd></div>
+        </dl>
+      </article>
+    </div>
   </div>
 </div>
 
@@ -2551,11 +2577,11 @@
   </div>
 </footer>
 
-<script src="assets/ascii.js?v=1797004038"></script>
-<script src="assets/app.js?v=1797004038"></script>
-<script src="assets/sections.js?v=1797004038"></script>
-<script src="assets/pages.js?v=1797004038"></script>
-<script src="assets/switcher.js?v=1797004038"></script>
-<script src="assets/site.js?v=1797004038"></script>
+<script src="assets/ascii.js?v=1797004701"></script>
+<script src="assets/app.js?v=1797004701"></script>
+<script src="assets/sections.js?v=1797004701"></script>
+<script src="assets/pages.js?v=1797004701"></script>
+<script src="assets/switcher.js?v=1797004701"></script>
+<script src="assets/site.js?v=1797004701"></script>
 </body>
 </html>

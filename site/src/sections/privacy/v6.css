@@ -17,10 +17,21 @@
 
   .p6-pub { box-shadow: 0 0 0 1px var(--line-3), 0 40px 90px -60px rgb(0 0 0 / .8); }
 
+  /* hover: the card lifts 2px and its line goes one step brighter; a row takes the next surface step */
+  .p6-card { transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+  .p6-card:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-3), var(--float); }
+  .p6-pub:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent), 0 40px 90px -60px rgb(0 0 0 / .8); }
+  .p6-rows > div { margin-inline: -12px; padding-inline: 12px; transition: background-color .15s var(--ease); }
+  .p6-rows > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+
   @media (max-width: 760px) {
     .p6-cards { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
     .p6-rows > div { font-size: var(--t-13); gap: 14px; }
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  #privacy > .v[data-v="6"] .p6-card { transition: box-shadow .2s; }
+  #privacy > .v[data-v="6"] .p6-card:hover { transform: none; }
 }

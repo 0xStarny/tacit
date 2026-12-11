@@ -14,7 +14,7 @@
     aspect-ratio: 1 / 1.414; padding: 10cqi 9cqi; overflow: hidden;
     background: #F1F1EF; color: var(--s-ink); border-radius: 3px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 24px 50px -30px rgba(0, 0, 0, .7);
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    transition: transform .22s var(--ease), box-shadow .22s var(--ease);
   }
   .b6-doc:hover .b6-sheet, .b6-doc:focus-visible .b6-sheet {
     transform: translateY(-6px);
@@ -51,3 +51,6 @@
   @media (max-width: 960px) { .b6-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; } }
 }
 html:not([data-theme="dark"]) #build > .v[data-v="6"] .b6-sheet { background: #FFFFFF; box-shadow: 0 0 0 1px rgba(23, 24, 27, .08), 0 24px 50px -34px rgba(23, 24, 27, .45); }
+@media (prefers-reduced-motion: reduce) {
+  #build > .v[data-v="6"] .b6-doc:hover .b6-sheet, #build > .v[data-v="6"] .b6-doc:focus-visible .b6-sheet { transform: none; }
+}

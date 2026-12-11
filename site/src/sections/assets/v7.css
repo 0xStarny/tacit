@@ -15,6 +15,15 @@
   .z7s-rows > div { min-height: 40px; border-bottom: 1px solid var(--line-2); }
   .z7s-rows dt { color: var(--ink-2); }
   .z7s-tile .z7-link { justify-self: start; align-self: end; margin: 20px 14px 0; color: var(--ink); }
+  /* hover: the tile lifts 2px, its line one step brighter, the struck coin a touch lighter, the link fully underlined */
+  .z7s-tile { transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+  .z7s-art .z7-cv { transition: filter .25s var(--ease); }
+  .z7s-tile:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-3); }
+  .z7s-tile:hover .z7-cv { filter: brightness(1.2); }
+  .z7s-tile:hover .z7-link { text-decoration-color: currentColor; }
+  .z7s-rows > div { margin-inline: -8px; padding-inline: 8px; transition: background-color .15s var(--ease); }
+  .z7s-rows > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .z7s-tile, .z7s-tile:hover { transform: none; } }
   @media (max-width: 1100px) { .z7s-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 620px) {
     .z7s-grid { grid-template-columns: minmax(0, 1fr); }

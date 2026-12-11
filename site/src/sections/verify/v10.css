@@ -1,44 +1,74 @@
-/* Verify v10: one small contract page, as the app would show it. The pool's name and network, a printed seal (a
-   guilloché rosette around the orange t) that turns very slowly, the address with Copy and Etherscan, and three rows
-   that read None. Centred and narrow, so it sits quietly between How it works and the papers. */
+/* Verify v10: two contract cards side by side, as the app would show them: the ConfidentialPool and the TAC token. Each
+   has its name and network, a printed seal (a guilloché rosette and a ticked rim around the orange t) that turns very
+   slowly, the address with Copy and Etherscan, and three plain facts. Rows, Copy and Etherscan answer the pointer
+   quietly. */
 #verify > .v[data-v="10"] {
-  .c10 { width: 100%; padding: var(--sec) var(--gut, 20px) clamp(48px, 6vw, 88px); }
-  .c10-head { display: grid; justify-items: center; gap: 16px; max-width: 46rem; margin: 0 auto clamp(40px, 4.6vw, 64px); text-align: center; }
+  .c10 { width: 100%; padding: var(--sec) var(--gut, 20px); }
+  .c10-head { display: grid; justify-items: center; gap: 18px; max-width: 46rem; margin: 0 auto clamp(48px, 5.4vw, 80px); text-align: center; }
   .c10-head .h2, .c10-head .lead { text-wrap: balance; }
 
-  .c10-card { width: 100%; max-width: 440px; margin-inline: auto; padding: 22px 24px 10px; }
-  .c10-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .c10-name { min-width: 0; display: grid; gap: 2px; }
-  .c10-t { font-size: var(--t-21); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
-  .c10-net { font-size: var(--t-13); color: var(--ink-3); }
+  .c10-pair {
+    width: 100%; max-width: 1000px; margin-inline: auto;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start;
+  }
+  .c10-card { min-width: 0; padding: 28px 28px 14px; }
+  .c10-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .c10-name { min-width: 0; display: grid; gap: 4px; }
+  .c10-t { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; }
+  .c10-net { font-size: var(--t-15); color: var(--ink-3); }
 
-  .c10-seal { flex: none; width: 56px; height: 56px; overflow: visible; }
+  /* the seal */
+  .c10-seal { flex: none; width: 84px; height: 84px; margin: -6px -4px -6px 0; overflow: visible; }
   .c10-seal * { fill: none; vector-effect: non-scaling-stroke; }
   .c10-o { stroke: var(--line-3); stroke-width: 1; }
-  .c10-o + .c10-o { stroke: var(--line); }
-  .c10-rose { stroke: color-mix(in srgb, var(--ink-3) 55%, transparent); stroke-width: .6; transform-origin: 0 0; transform-box: view-box; }
+  .c10-o2 { stroke: var(--line); }
+  .c10-tk { stroke: color-mix(in srgb, var(--ink-3) 70%, transparent); stroke-width: .8; }
+  .c10-rose { transform-origin: 0 0; transform-box: view-box; }
+  .c10-r1 { stroke: color-mix(in srgb, var(--ink-3) 60%, transparent); stroke-width: .5; }
+  .c10-r2 { stroke: color-mix(in srgb, var(--ink-2) 55%, transparent); stroke-width: .5; }
   .c10-hole { fill: var(--card-top); stroke: var(--line-3); stroke-width: 1; }
-  .c10-tt path { stroke: var(--signal); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .c10-tt path + path { stroke-width: 1.3; }
-  &.c10-on .c10-rose { animation: c10-turn 120s linear infinite; }
+  .c10-tt path { stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .c10-tt path + path { stroke-width: 1.4; }
+  .c10-seal-b .c10-rose { transform: rotate(7.5deg); }
+  &.c10-on .c10-rose { animation: c10-turn 160s linear infinite; }
+  &.c10-on .c10-seal-b .c10-rose { animation-direction: reverse; }
 
-  .c10-addr { display: grid; gap: 8px; margin-top: 20px; padding: 14px 0 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .c10-hex { font: 400 13px/1.5 var(--mono); letter-spacing: 0; color: var(--ink); overflow-wrap: anywhere; }
-  .c10-acts { display: flex; gap: 18px; font-size: var(--t-13); }
-  .c10-a { color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: color .15s, text-decoration-color .15s; }
-  .c10-a:hover { color: var(--ink); text-decoration-color: currentColor; }
+  /* address */
+  .c10-addr { display: grid; gap: 12px; margin-top: 24px; padding: 18px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .c10-hex { font: 400 13px/1.5 var(--mono); letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
+  .c10-acts { display: flex; gap: 8px; }
+  .c10-a {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px;
+    font: 500 var(--t-13)/1 var(--sans); color: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: color .15s, background-color .15s, box-shadow .15s;
+  }
+  .c10-a:hover, .c10-a:focus-visible { color: var(--ink); background: var(--field); box-shadow: inset 0 0 0 1px var(--line-3); }
+  .c10-a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .c10-a[data-done] { color: var(--signal); }
 
-  .c10-rows { padding: 4px 0 0; }
-  .c10-rows > div { min-height: 42px; font-size: var(--t-15); }
-  .c10-rows > div + div { border-top: 1px solid var(--line); }
-  .c10-rows dd { color: var(--ink); }
+  /* facts */
+  .c10-rows { padding: 6px 0 0; margin-inline: -10px; }
+  .c10-rows > div { position: relative; min-height: 46px; padding-inline: 10px; border-radius: 10px; font-size: var(--t-15); transition: background-color .15s; }
+  .c10-rows > div + div::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 1px; background: var(--line); transition: opacity .15s; }
+  .c10-rows > div:hover { background: var(--field); }
+  .c10-rows > div:hover::before, .c10-rows > div:hover + div::before { opacity: 0; }
+  .c10-rows dd { color: var(--ink); font-weight: 500; }
+  .c10-rows dd.n { font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: -0.01em; }
 
   @media (min-width: 2200px) {
-    .c10-card { max-width: 480px; }
+    .c10-pair { max-width: 1160px; gap: 24px; }
+    .c10-card { padding: 32px 32px 16px; }
+    .c10-hex { font-size: 14px; }
+  }
+  @media (max-width: 860px) {
+    .c10-pair { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 16px; }
   }
   @media (max-width: 420px) {
-    .c10-card { padding: 20px 18px 8px; }
-    .c10-hex { font-size: 11.5px; letter-spacing: -0.01em; }
+    .c10-card { padding: 22px 20px 10px; }
+    .c10-t { font-size: 22px; }
+    .c10-seal { width: 64px; height: 64px; }
+    .c10-hex { font-size: 11.5px; letter-spacing: -0.02em; }
   }
   @media (prefers-reduced-motion: reduce) { &.c10-on .c10-rose { animation: none; } }
 }

@@ -17,7 +17,7 @@ KEEP = (6, 7)
 # sections that show other proposals than KEEP (new rounds asked by the client; older files stay in the repo)
 SHOW = {"hero": (6, 7, 10, 11), "actions": (6, 7, 10, 11, 12), "how": (10, 11), "verify": (10, 11)}
 # the proposal each section opens on (the client's picks)
-DEFAULTS = {"hero": 7, "actions": 7, "privacy": 6, "assets": 7, "how": 10, "verify": 10, "build": 6, "footer": 6}
+DEFAULTS = {"hero": 6, "actions": 11, "privacy": 6, "assets": 7, "how": 11, "verify": 10, "build": 6, "footer": 6}
 # directions shown by name in the switcher (layouts after these sites, in the app's own look)
 NAMES = {6: "Arcium", 7: "Zama"}
 # app pages, each one <section class="page" data-page="<key>"> in src/pages/<key>.html (+ optional .css and .js)

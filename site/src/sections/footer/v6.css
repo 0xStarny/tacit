@@ -21,6 +21,14 @@
   .f6-bottom { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
   .f6-word { width: 100%; max-width: 1560px; height: clamp(110px, 19vw, 330px); margin: clamp(8px, 2vw, 32px) auto 0; opacity: .32; }
 
+  /* hover: the closing panel's line one step brighter and its dial a touch lighter; links take full ink */
+  .f6-panel { transition: box-shadow .2s var(--ease); }
+  .f6-panel:hover { box-shadow: 0 0 0 1px var(--line-3), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent); }
+  .f6-dial canvas { transition: filter .25s var(--ease); }
+  .f6-panel:hover .f6-dial canvas { filter: brightness(1.2); }
+  .f6-map .wordmark { transition: opacity .2s var(--ease); }
+  .f6-map .wordmark:hover { opacity: .78; }
+
   @media (max-width: 900px) {
     .f6-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .f6-dial { min-height: 0; height: clamp(220px, 62vw, 340px); margin: 28px 28px 0; }
