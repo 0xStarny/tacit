@@ -1,0 +1,55 @@
+<section class="page" data-page="tac" data-title="TAC" data-tone="paper" hidden>
+  <h1 class="vh">TAC</h1>
+  <div class="stage split">
+    <div class="box">
+      <div class="box-head">
+        <span class="box-t tac-t"><img src="assets/tokens/tac.svg" width="24" height="24" alt="">TAC</span>
+        <button type="button" class="qi" aria-label="About TAC" data-tip="21,000,000 TAC, fixed, with no mint authority. Born on Bitcoin at block 948,242 on 7 May 2026 and airdropped to more than 14,000 wallets. No sale, no VC."></button>
+        <div class="box-end">
+          <span class="seg" data-role="range"><button type="button" data-v="1d" aria-pressed="false">1D</button><button type="button" data-v="1w" aria-pressed="true">1W</button><button type="button" data-v="1m" aria-pressed="false">1M</button><button type="button" data-v="3m" aria-pressed="false">3M</button><button type="button" data-v="all" aria-pressed="false">All</button></span>
+        </div>
+      </div>
+      <div class="tac-price">
+        <span class="big-l">Price <button type="button" class="qi" aria-label="About the price" data-tip="Price, volume, liquidity and the chart are live on tacit.finance, from the Precision pool on Ethereum and the order book on Bitcoin. This preview has no data feed."></button></span>
+        <span class="tac-live">Live on tacit.finance</span>
+      </div>
+      <div class="tac-chart" data-ascii="flow" data-ascii-size="11" data-ascii-fade="y" aria-hidden="true"></div>
+      <dl class="rows tac-facts">
+        <div><dt>Supply</dt><dd>21,000,000</dd></div>
+        <div><dt>On Ethereum</dt><dd><button type="button" class="addr" data-copy="0xA1313eb9f3A445606D9583bcAc3ebeB56a858279" title="Copy"><span>0xA1313eb9f3A4456</span><span>06D9583bcAc3ebeB56a858279</span></button></dd></div>
+      </dl>
+    </div>
+
+    <div class="box" data-role="trade">
+      <div class="box-head">
+        <span class="box-t">Trade TAC</span>
+        <span class="seg" data-role="side"><button type="button" data-v="buy" aria-pressed="true">Buy</button><button type="button" data-v="sell" aria-pressed="false">Sell</button></span>
+      </div>
+      <div class="box-body">
+        <div class="fld">
+          <div class="fld-top"><span class="fld-l">You pay</span><span class="fld-chips" data-role="quick"></span></div>
+          <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You pay"><button type="button" class="ab" data-role="pay" data-pick="eth,btc" data-asset="eth" data-chain="Ethereum"></button></div>
+          <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+        </div>
+        <button type="button" class="flip" aria-label="Switch buy and sell"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        <div class="fld">
+          <div class="fld-top"><span class="fld-l">You get</span><span>about</span></div>
+          <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You get" readonly><button type="button" class="ab" data-role="get" data-pick="tac" data-asset="tac" data-chain="Ethereum"></button></div>
+        </div>
+        <dl class="rows">
+          <div><dt>Venue <button type="button" class="qi" aria-label="About venues" data-tip="Best route compares every venue and picks the most TAC for you. The Precision pool sets the reference price; the private AMM keeps your trade hidden; the order book trades TAC for sats on Bitcoin."></button></dt>
+            <dd><button type="button" class="rp" data-role="venue" data-title="Venue" data-value="best" data-choices='[["best","Best route","Compares every venue"],["precision","Precision pool","Ethereum, the reference price"],["amm","Tacit AMM","Ethereum"],["private","Private AMM","Inside the pool, hidden"],["book","Bitcoin order book","TAC for sats"]]'><span class="rp-v">Best route</span></button></dd></div>
+          <div><dt>Order</dt>
+            <dd><button type="button" class="rp" data-role="order" data-title="Order" data-value="market" data-choices='[["market","Market","Fills now at the best price"],["limit","Limit","Fills only at your price or better"]]'><span class="rp-v">Market</span></button></dd></div>
+          <div><dt>Rate</dt><dd class="mute">Live on tacit.finance</dd></div>
+        </dl>
+        <div class="fld sm" data-role="limit" hidden>
+          <div class="fld-top"><span class="fld-l">Limit price</span><span data-role="limit-unit">ETH per TAC</span></div>
+          <input class="fld-txt" inputmode="decimal" placeholder="0" aria-label="Limit price">
+        </div>
+        <button type="button" class="btn btn-signal go" data-out="Sign in to buy" data-in="Review buy" data-review-title="Review" data-action="Buy TAC">Sign in to buy</button>
+      </div>
+      <div class="box-sub"><a href="#/earn/stake">Stake TAC</a><a href="#/borrow/tac">Borrow against TAC</a><a href="#/vote">Vote</a></div>
+    </div>
+  </div>
+</section>

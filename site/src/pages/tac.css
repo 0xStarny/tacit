@@ -1,0 +1,9 @@
+.page[data-page="tac"] {
+  .tac-t { display: inline-flex; align-items: center; gap: 10px; }
+  .tac-t img { width: 24px; height: 24px; }
+  .box-head > .qi { margin-left: -8px; }
+  .tac-price { display: grid; gap: 6px; padding: 18px 20px 0; }
+  .tac-live { font-size: var(--t-28); font-weight: 600; letter-spacing: -0.02em; color: var(--ink-3); }
+  .tac-chart { height: clamp(240px, 38vh, 380px); margin: 12px 0 0; position: relative; }
+  .tac-facts { padding: 10px 20px 14px; border-top: 1px solid var(--line-2); }
+}

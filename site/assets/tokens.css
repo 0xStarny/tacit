@@ -189,8 +189,10 @@ ul, ol { list-style: none; }
 
 /* ---------- marks ---------- */
 .mark { width: 28px; height: 28px; flex: none; }
-.mark .m-a { fill: currentColor; }
-.mark .m-b { fill: var(--signal); }
+.m-r { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.m-t { fill: none; stroke: var(--signal); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.m-t.m-bar { stroke-width: 2.4; }
+.mk-mute .m-t { stroke: currentColor; }
 .tk { width: 22px; height: 22px; flex: none; border-radius: 50%; }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font: 600 22px/1 var(--sans); letter-spacing: -0.045em; }
 
@@ -202,12 +204,11 @@ ul, ol { list-style: none; }
 /* ---------- nav ---------- */
 .nav {
   position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h);
-  color: var(--ink); background: color-mix(in srgb, var(--paper) 92%, transparent);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+  color: var(--ink); background: var(--paper);
   border-bottom: 1px solid transparent; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
 }
-.nav[data-tone="white"] { background: color-mix(in srgb, var(--white) 92%, transparent); }
-.nav[data-tone="night"] { background: color-mix(in srgb, var(--night) 90%, transparent); color: var(--n-ink); }
+.nav[data-tone="white"] { background: var(--white); }
+.nav[data-tone="night"] { background: var(--night); color: var(--n-ink); }
 .nav.scrolled { border-bottom-color: color-mix(in srgb, currentColor 10%, transparent); }
 .nav-in { height: 100%; display: flex; align-items: center; gap: 28px; }
 .nav .wordmark { margin-right: auto; }
@@ -220,7 +221,6 @@ ul, ol { list-style: none; }
   .nav-menu { display: inline-flex; align-items: center; }
   .nav.open .nav-links { display: flex; flex-direction: column; gap: 0; position: absolute; top: var(--nav-h); left: 0; right: 0; background: inherit; padding: 8px var(--gut) 20px; border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
   .nav.open .nav-links a { padding: 14px 0; font-size: var(--t-21); opacity: 1; border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent); }
-  .nav .btn, .nav .nav-theme { display: none; }
 }
 main { display: block; }
 
@@ -228,8 +228,8 @@ main { display: block; }
 .ascii-host { isolation: isolate; }
 .ascii-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 /* the page margins carry a faint ASCII lattice on wide screens; the reading column stays clear */
-.v { isolation: isolate; --ascii-clear: 600px; }
-.v::before, body.ascii-bg::before {
+.v, .page { isolation: isolate; --ascii-clear: 600px; }
+.v::before, .page::before, body.ascii-bg::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: color-mix(in srgb, var(--tint) 36%, transparent);
   -webkit-mask-image: var(--ascii-tile), linear-gradient(90deg, #000 0, #000 calc(50% - var(--ascii-clear) - 44px), transparent calc(50% - var(--ascii-clear)), transparent calc(50% + var(--ascii-clear)), #000 calc(50% + var(--ascii-clear) + 44px), #000 100%);
@@ -242,7 +242,7 @@ main { display: block; }
 }
 body.ascii-bg { --ascii-clear: 680px; }
 body.ascii-bg::before { position: fixed; }
-html.ascii-ready .v::before, html.ascii-ready body.ascii-bg::before { opacity: 1; }
+html.ascii-ready .v::before, html.ascii-ready .page::before, html.ascii-ready body.ascii-bg::before { opacity: 1; }
 
 /* theme switch in the nav */
 .nav-theme { height: 36px; padding: 0 10px; border-radius: var(--r-btn); font-size: var(--t-13); opacity: .72; }

@@ -1,0 +1,34 @@
+/* ---- portfolio ---- */
+.page[data-page="portfolio"] {
+  .pf-top { gap: 12px; padding-top: 20px; }
+  .pf-out { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pf-seal { font-family: var(--mono); font-weight: 400; letter-spacing: -0.04em; color: var(--ink-3); }
+  .pf-split { display: flex; align-items: center; gap: 14px; font-size: var(--t-13); color: var(--ink-3); }
+  .pf-split .bar { flex: 1; }
+  .pf-list { padding-top: 4px; border-top: 1px solid var(--line-2); }
+  .box-sub > span { display: inline-flex; align-items: center; gap: 7px; }
+}
+
+/* ---- tac ---- */
+.page[data-page="tac"] {
+  .tac-t { display: inline-flex; align-items: center; gap: 10px; }
+  .tac-t img { width: 24px; height: 24px; }
+  .box-head > .qi { margin-left: -8px; }
+  .tac-price { display: grid; gap: 6px; padding: 18px 20px 0; }
+  .tac-live { font-size: var(--t-28); font-weight: 600; letter-spacing: -0.02em; color: var(--ink-3); }
+  .tac-chart { height: clamp(240px, 38vh, 380px); margin: 12px 0 0; position: relative; }
+  .tac-facts { padding: 10px 20px 14px; border-top: 1px solid var(--line-2); }
+}
+
+/* ---- build ---- */
+.page[data-page="build"] {
+  .pv-art { height: 150px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-2); }
+}
+
+/* ---- assets ---- */
+.page[data-page="assets"] {
+  @media (max-width: 640px) {
+    .li-v { display: none; }
+    .box-end .search { width: 140px !important; }
+  }
+}

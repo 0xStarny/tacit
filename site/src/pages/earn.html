@@ -1,0 +1,105 @@
+<section class="page" data-page="earn" data-title="Earn" data-default-view="stake" data-tone="paper" hidden>
+  <h1 class="vh">Earn</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Earn">
+          <a href="#/earn/stake" data-view="stake">Stake</a>
+          <a href="#/earn/farm" data-view="farm">Farm</a>
+          <a href="#/earn/provide" data-view="provide">Provide</a>
+          <a href="#/earn/rewards" data-view="rewards">Rewards</a>
+        </nav>
+      </div>
+
+      <!-- stake -->
+      <div data-view="stake" data-role="stake">
+        <div class="box-body">
+          <div class="seg full" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Stake</button><button type="button" data-v="out" aria-pressed="false">Unstake</button></div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l" data-role="amt-l">You stake</span><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="Amount"><button type="button" class="ab static" data-asset="tac" data-chain="Tacit chain" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+          </div>
+          <dl class="rows">
+            <div><dt>APY <button type="button" class="qi" aria-label="About the APY" data-tip="Staked TAC earns a share of every payment on the Tacit chain: each send pays 0.002 TAC to holders. The APY is the last 7 days of fees, live on tacit.finance."></button></dt><dd class="mute">Live on tacit.finance</dd></div>
+            <div><dt>Lock</dt><dd>None</dd></div>
+            <div><dt>Fee <button type="button" class="qi" aria-label="About the fee" data-tip="Joining costs a small margin. Leaving costs 0.1%."></button></dt><dd data-role="fee">Small margin to join</dd></div>
+          </dl>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to stake" data-in="Review stake" data-review-title="Review stake" data-action="Stake">Sign in to stake</button>
+        </div>
+      </div>
+
+      <!-- farm -->
+      <div data-view="farm" data-role="farm" hidden>
+        <div class="box-body">
+          <div class="seg full" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Add</button><button type="button" data-v="out" aria-pressed="false">Withdraw</button></div>
+          <dl class="rows">
+            <div><dt>Farm <button type="button" class="qi" aria-label="About farms" data-tip="Put ETH in and earn TAC every second. Private farms turn your ETH into tETH and TAC inside the pool and pay in wTAC, the private form of TAC. Withdraw any time."></button></dt>
+              <dd><button type="button" class="rp" data-role="farm-rp" data-title="Farm" data-value="teth-tac" data-choices='[["teth-tac","tETH and TAC","Private pool","teth"],["teth-cusd","tETH and cUSD","Private pool","cusd"],["teth-cbtc","tETH and cBTC","Private pool","cbtc"],["tac-eth","TAC and ETH","Public pool","tac"],["tace-eth","TACE and ETH","Borrow market","tace"],["tacd-usdc","TACD and USDC","Borrow market","tacd"]]'><span class="rp-v">tETH and TAC</span></button></dd></div>
+          </dl>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l" data-role="amt-l">You put in</span><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="Amount"><button type="button" class="ab" data-role="farm-ab" data-pick="eth,teth" data-asset="eth" data-chain="Ethereum"></button></div>
+            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+          </div>
+          <dl class="rows">
+            <div><dt>APR</dt><dd class="mute">Live on tacit.finance</dd></div>
+            <div><dt>Paid in</dt><dd data-role="paid">wTAC, every second</dd></div>
+          </dl>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to farm" data-in="Review" data-review-title="Review farm" data-action="Farm">Sign in to farm</button>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="farms">Your farms</button><span></span></div>
+      </div>
+
+      <!-- provide -->
+      <div data-view="provide" data-role="provide" hidden>
+        <div class="box-body">
+          <dl class="rows">
+            <div><dt>You provide <button type="button" class="qi" aria-label="About providing" data-tip="Providers pay people out right away and are paid back when the slow route lands, for a fee they set. Your browser tab must stay open; in the background it takes nothing new after 30 seconds."></button></dt>
+              <dd><button type="button" class="rp" data-role="svc" data-title="You provide" data-value="fast" data-choices='[["fast","Fast TAC bridge","Pay TAC on Ethereum, get it back from Bitcoin","tac"],["swap","BTC and ETH swaps","Swap BTC for ETH for people, both ways","btc"]]'><span class="rp-v">Fast TAC bridge</span></button></dd></div>
+          </dl>
+          <div data-svc="fast" class="box-body" style="padding:0">
+            <div class="fields-2">
+              <div class="fld sm"><div class="fld-top"><span class="fld-l">Fee <button type="button" class="qi" aria-label="About your fee" data-tip="0 to 5%. People see fees over 5% flagged as high."></button></span><span>%</span></div><input class="fld-txt" inputmode="decimal" placeholder="0 to 5" aria-label="Fee in percent"></div>
+              <div class="fld sm"><div class="fld-top"><span class="fld-l">Most per bridge</span><span>TAC</span></div><input class="fld-txt" inputmode="decimal" placeholder="At least 10" aria-label="Most per bridge in TAC"></div>
+            </div>
+          </div>
+          <div data-svc="swap" class="box-body" style="padding:0" hidden>
+            <dl class="rows">
+              <div><dt>Fee</dt><dd>0.30% and 1,000 sats</dd></div>
+              <div><dt>Most per swap <button type="button" class="qi" aria-label="About the swap size" data-tip="About 0.07 ETH covers swaps up to 0.001 BTC. Capacity can be tied up for about 16 hours. The smallest swap is 50,000 sats."></button></dt>
+                <dd><button type="button" class="rp" data-title="Most per swap" data-value="0.001" data-choices='[["0.001","0.001 BTC"],["0.005","0.005 BTC"],["0.025","0.025 BTC"]]'><span class="rp-v">0.001 BTC</span></button></dd></div>
+              <div><dt>Quotes <button type="button" class="qi" aria-label="About quotes" data-tip="A quote more than 3% under the market price is blocked."></button></dt><dd>At most 3% under market</dd></div>
+            </dl>
+          </div>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to provide" data-in="Start providing" data-review-title="Start providing" data-action="Start providing" data-note="You can stop any time. Bridges under way finish first.">Sign in to provide</button>
+        </div>
+      </div>
+
+      <!-- rewards -->
+      <div data-view="rewards" data-role="rewards" hidden>
+        <div class="box-body">
+          <div class="seg full" data-role="mode"><button type="button" data-v="airdrop" aria-pressed="true">Airdrop</button><button type="button" data-v="points" aria-pressed="false">Points</button></div>
+          <div data-mode="airdrop" class="box-body" style="padding:0">
+            <div class="fld sm">
+              <div class="fld-top"><span class="fld-l">Address</span></div>
+              <input class="fld-to" placeholder="0x..., name.eth, .wei or .gwei" spellcheck="false" aria-label="Address to check">
+            </div>
+            <dl class="rows">
+              <div><dt>Claim by <button type="button" class="qi" aria-label="About the airdrop" data-tip="Check any address to see if it is on the list. Claims close on 21 December 2026."></button></dt><dd>21 Dec 2026</dd></div>
+            </dl>
+            <button type="button" class="btn btn-signal go" data-out="Sign in to claim" data-in="Check and claim" data-review-title="Airdrop" data-action="Claim" data-note="The list is checked on tacit.finance.">Sign in to claim</button>
+          </div>
+          <div data-mode="points" class="box-body" style="padding:0" hidden>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">Your points <button type="button" class="qi" aria-label="About points" data-tip="Points come from holding ETH in the private pools, wrapping ETH, buying TAC with ETH, posting a bond toward cBTC and borrowing cUSD. A daily pot is shared by points, and holding TAC multiplies them."></button></span><span>today</span></div>
+              <div class="fld-row"><span class="fld-amt amt" data-when="in" hidden>0</span><span class="fld-amt" data-when="out" style="color:var(--ink-3)">Sign in</span></div>
+            </div>
+            <button type="button" class="btn btn-signal go" data-out="Sign in to see points" data-in="Claim points" data-review-title="Claim points" data-action="Claim">Sign in to see points</button>
+          </div>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="board">Leaderboard</button><a href="#/build/tasks">More ways to earn</a></div>
+      </div>
+    </div>
+  </div>
+</section>

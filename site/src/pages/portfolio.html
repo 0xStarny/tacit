@@ -1,0 +1,48 @@
+<section class="page" data-page="portfolio" data-title="Portfolio" data-tone="paper" hidden>
+  <h1 class="vh">Portfolio</h1>
+  <div class="stage wide">
+    <div class="box">
+      <div class="box-head">
+        <span class="box-t">Portfolio</span>
+        <div class="box-end">
+          <button type="button" class="mini" data-open="activity">Activity</button>
+          <button type="button" class="mini" data-open="positions">Positions</button>
+        </div>
+      </div>
+      <div class="box-body pf-top">
+        <span class="big-l">Total <button type="button" class="qi" aria-label="About the total" data-tip="Everything you hold, private and public, on both chains. tETH counts as ETH and cBTC as BTC, so each asset shows once, wherever it sits."></button></span>
+        <div class="big amt" data-when="in" hidden>$0.00</div>
+        <div class="pf-out" data-when="out"><span class="big pf-seal" aria-label="Hidden until you sign in">$ #%x#.##</span><button type="button" class="btn btn-ink btn-sm" data-sign>Sign in to see it</button></div>
+        <div class="pf-split" data-when="in" hidden>
+          <div class="bar" aria-hidden="true"><i style="width:100%;background:var(--line)"></i></div>
+          <span>Private 0%</span>
+        </div>
+      </div>
+      <div class="box-body pf-list">
+        <div class="list">
+          <div class="li cols">
+            <div class="who"><img src="assets/tokens/tac.svg" alt=""><div><b>TAC</b><small>On Bitcoin, Ethereum and the Tacit chain</small></div></div>
+            <span class="li-v amt"><span data-when="in" hidden>0</span></span>
+            <div class="li-acts"><a class="mini" href="#/pay/send">Send</a><a class="mini" href="#/trade/swap">Swap</a><a class="mini" href="#/trade/bridge">Bridge</a><a class="mini" href="#/earn/stake">Stake</a></div>
+          </div>
+          <div class="li cols">
+            <div class="who"><img src="assets/tokens/eth.svg" alt=""><div><b>ETH</b><small>Public and private, tETH included</small></div></div>
+            <span class="li-v amt"><span data-when="in" hidden>0</span></span>
+            <div class="li-acts"><a class="mini" href="#/pay/send">Send</a><a class="mini" href="#/trade/shield">Make private</a><a class="mini" href="#/trade/swap">Swap</a></div>
+          </div>
+          <div class="li cols">
+            <div class="who"><img src="assets/tokens/btc.svg" alt=""><div><b>BTC</b><small>On Bitcoin, cBTC included</small></div></div>
+            <span class="li-v amt"><span data-when="in" hidden>0</span></span>
+            <div class="li-acts"><a class="mini" href="#/pay/send">Send</a><a class="mini" href="#/borrow/btc">Lock for cBTC</a></div>
+          </div>
+          <div class="li cols">
+            <div class="who"><img src="assets/tokens/cusd.svg" alt=""><div><b>Dollars</b><small>cUSD, TACD, USDC and USDT</small></div></div>
+            <span class="li-v amt"><span data-when="in" hidden>0</span></span>
+            <div class="li-acts"><a class="mini" href="#/pay/send">Send</a><a class="mini" href="#/trade/shield">Move</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="box-sub"><span>Waiting on you: <span data-when="out">sign in to see</span><span data-when="in" hidden>nothing</span> <button type="button" class="qi" aria-label="About what waits on you" data-tip="Payments to claim, payments you can take back, and bridges or swaps still moving show here."></button></span><a href="#/earn/rewards">Rewards</a></div>
+    </div>
+  </div>
+</section>

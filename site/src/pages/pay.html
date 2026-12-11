@@ -1,0 +1,86 @@
+<section class="page" data-page="pay" data-title="Pay" data-default-view="send" data-tone="paper" hidden>
+  <h1 class="vh">Pay</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Pay">
+          <a href="#/pay/send" data-view="send">Send</a>
+          <a href="#/pay/request" data-view="request">Request</a>
+          <a href="#/pay/link" data-view="link">Claim link</a>
+        </nav>
+      </div>
+
+      <!-- send -->
+      <div data-view="send" data-role="send">
+        <div class="box-body">
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You send</span><span class="fld-chips" data-role="quick"></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You send"><button type="button" class="ab" data-pick="tac,eth,btc,cusd,usdc,usdt" data-asset="tac" data-chain="Private"></button></div>
+            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+          </div>
+          <div class="fld sm">
+            <div class="fld-top"><span class="fld-l">To <button type="button" class="qi" aria-label="About who you can pay" data-tip="Anyone, on either chain. A payment to a tacit1 ID goes to a one-time address only they can find. If it is never claimed, you can take it back."></button></span></div>
+            <input class="fld-to" data-role="to" placeholder="tacit1..., name.wei or 0x..." spellcheck="false" aria-label="Send to">
+          </div>
+          <dl class="rows">
+            <div data-role="from"><dt>From <button type="button" class="qi" aria-label="About where it is paid from" data-tip="The pay pool keeps your payments private and spends two of your notes at most for each one. The Tacit chain sends TAC for about a cent."></button></dt>
+              <dd><button type="button" class="rp" data-role="from-rp" data-title="From" data-value="pay" data-choices='[["pay","Pay pool","Private, on Ethereum, Base or Robinhood Chain"],["chain","Tacit chain","Private TAC, about a cent a send"],["pool","Private pool","Your private notes on Ethereum"],["wallet","Your wallet","Public"]]'><span class="rp-v">Pay pool</span></button></dd></div>
+            <div data-role="on"><dt>On</dt>
+              <dd><button type="button" class="rp" data-title="On" data-value="ethereum" data-choices='[["ethereum","Ethereum"],["base","Base"],["robinhood","Robinhood Chain"]]'><span class="rp-v">Ethereum</span></button></dd></div>
+            <div data-role="btc" hidden><dt>Private by <button type="button" class="qi" aria-label="About private bitcoin payments" data-tip="Silent payments (BIP-352): each payment lands at a fresh address that only the receiver can link to them."></button></dt><dd>Silent payment</dd></div>
+          </dl>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to send" data-in="Review payment" data-review-title="Review payment" data-action="Send" data-note="Made and proved on your device. Nothing moves until you sign.">Sign in to send</button>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="recent">Recent payments</button><span></span></div>
+      </div>
+
+      <!-- request -->
+      <div data-view="request" hidden>
+        <div class="box-body">
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You ask for</span><span>optional</span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="Any amount" aria-label="You ask for"><button type="button" class="ab" data-pick="tac,eth,btc,cusd,usdc,usdt" data-asset="tac" data-chain="Private"></button></div>
+          </div>
+          <div class="fld sm">
+            <div class="fld-top"><span class="fld-l">For</span></div>
+            <input class="fld-txt" placeholder="Dinner, rent, an invoice number..." aria-label="What it is for">
+          </div>
+          <dl class="rows">
+            <div><dt>Paid to <button type="button" class="qi" aria-label="About where requests are paid" data-tip="Your tacit1 ID. The link and its QR code open a payment ready to sign, on either chain."></button></dt><dd class="mute" data-when="out">Your tacit1 ID</dd><dd data-when="in" hidden>tacit1 preview</dd></div>
+          </dl>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to make the link" data-in="Make the link" data-review-title="Payment link" data-action="Make the link" data-note="Share it as a link or a QR code.">Sign in to make the link</button>
+        </div>
+      </div>
+
+      <!-- claim link -->
+      <div data-view="link" data-role="link" hidden>
+        <div class="box-body">
+          <div class="seg full" data-role="mode"><button type="button" data-v="make" aria-pressed="true">Leave TAC</button><button type="button" data-v="claim" aria-pressed="false">Claim</button></div>
+          <div data-mode="make" class="box-body" style="padding:0">
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">You leave <button type="button" class="qi" aria-label="About claim links" data-tip="Anyone with the link can take the TAC, even with no wallet yet. Until it is claimed, you can take it back."></button></span><span class="fld-chips"><button type="button" data-fill="100">100</button><button type="button" data-fill="500">500</button></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You leave"><button type="button" class="ab static" data-asset="tac" data-chain="Private" tabindex="-1"></button></div>
+            </div>
+            <div class="fld sm">
+              <div class="fld-top"><span class="fld-l">PIN <button type="button" class="qi" aria-label="About the PIN" data-tip="Add one if you share the link in the open. At least 6 characters. Send it separately."></button></span><span>optional</span></div>
+              <input class="fld-txt" type="text" autocomplete="off" minlength="6" placeholder="At least 6 characters" aria-label="PIN">
+            </div>
+            <button type="button" class="btn btn-signal go" data-out="Sign in to make the link" data-in="Make the link" data-review-title="Claim link" data-action="Make the link" data-note="Copy the link once it is made. It is shown only here.">Sign in to make the link</button>
+          </div>
+          <div data-mode="claim" class="box-body" style="padding:0" hidden>
+            <div class="fld sm">
+              <div class="fld-top"><span class="fld-l">Link <button type="button" class="qi" aria-label="About claiming" data-tip="Claiming moves the TAC into your shielded TAC on Bitcoin."></button></span></div>
+              <input class="fld-to" placeholder="Paste the link" spellcheck="false" aria-label="Claim link">
+            </div>
+            <div class="fld sm">
+              <div class="fld-top"><span class="fld-l">PIN</span><span>if it has one</span></div>
+              <input class="fld-txt" type="text" autocomplete="off" aria-label="PIN">
+            </div>
+            <button type="button" class="btn btn-signal go" data-out="Sign in to claim" data-in="Claim it" data-review-title="Claim" data-action="Claim it">Sign in to claim</button>
+          </div>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="links">Links you made</button><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>

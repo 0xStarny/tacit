@@ -70,8 +70,6 @@
     .bp-doc:hover .bp-sheet, .bp-doc:focus-visible .bp-sheet { transform: translateY(-8px); }
     .bp-head { display: inline-flex; align-items: center; gap: 5px; font: 600 10px/1 var(--sans); letter-spacing: -0.02em; color: var(--ink); }
     .bp-mk { width: 12px; height: 12px; }
-    .bp-mk .m-a { fill: var(--ink); }
-    .bp-mk .m-b { fill: var(--signal); }
     .bp-title { font-size: clamp(17px, 1.7vw, 22px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; margin: 6% 0 2%; }
     .bp-abs, .bp-sec, .bp-code, .bp-cols > span { display: grid; gap: 6px; }
     .bp-sheet i, .bp-sheet b { display: block; height: 3px; width: var(--w, 100%); border-radius: 2px; background: #E1E4EA; }

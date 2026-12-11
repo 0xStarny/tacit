@@ -1,0 +1,46 @@
+<section class="page" data-page="addresses" data-title="Addresses" data-default-view="shop" data-tone="paper" hidden>
+  <h1 class="vh">Addresses</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Addresses">
+          <a href="#/addresses/shop" data-view="shop">Zero addresses</a>
+          <a href="#/addresses/face" data-view="face">FACE</a>
+        </nav>
+      </div>
+
+      <div data-view="shop">
+        <div class="box-body">
+          <div class="seg full"><button type="button" data-v="addr" aria-pressed="true">Addresses</button><button type="button" data-v="nft" aria-pressed="false">NFTs</button></div>
+          <div class="empty">
+            <div class="empty-art" data-ascii="hatch" data-ascii-size="9" aria-hidden="true"></div>
+            <b>For sale on tacit.finance</b>
+            <p>Each address starts with zeros and comes as a token you use once to deploy any contract there, on Ethereum.</p>
+          </div>
+          <dl class="rows">
+            <div><dt>Paid in <button type="button" class="qi" aria-label="About buying" data-tip="A buy pays the price in TAC and nothing else. The shop's contract is verified on Etherscan."></button></dt><dd>TAC</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div data-view="face" hidden>
+        <div class="box-body">
+          <dl class="rows">
+            <div><dt>The prize <button type="button" class="qi" aria-label="About FACE" data-tip="Buy TAC from the sale at the oracle price less 5%; each buy unlocks over 90 days. The biggest buyer when the sale sells out, or after 30 days, wins this address."></button></dt>
+              <dd><button type="button" class="addr" data-copy="0x000000000000FACE4aa7d047C56a2981edA19432" title="Copy"><span>0x000000000000FACE</span><span>4aa7d047C56a2981edA19432</span></button></dd></div>
+            <div><dt>Leader</dt><dd class="mute">Live on tacit.finance</dd></div>
+          </dl>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You pay</span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You pay"><button type="button" class="ab static" data-asset="eth" data-chain="Ethereum" tabindex="-1"></button></div>
+          </div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You get <button type="button" class="qi" aria-label="About what you get" data-tip="TAC at 5% under the oracle price, unlocking over 90 days."></button></span><span>about</span></div>
+            <div class="fld-row"><input class="fld-amt" placeholder="0" aria-label="You get" readonly><button type="button" class="ab static" data-asset="tac" data-chain="Unlocks in 90 days" tabindex="-1"></button></div>
+          </div>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to buy" data-in="Review buy" data-review-title="Buy in the FACE sale" data-action="Buy">Sign in to buy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

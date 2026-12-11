@@ -1,0 +1,60 @@
+<section class="page" data-page="borrow" data-title="Borrow" data-default-view="btc" data-tone="paper" hidden>
+  <h1 class="vh">Borrow</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Borrow">
+          <a href="#/borrow/btc" data-view="btc">Against BTC</a>
+          <a href="#/borrow/tac" data-view="tac">Against TAC</a>
+        </nav>
+      </div>
+
+      <!-- against BTC -->
+      <div data-view="btc">
+        <div class="box-body">
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You lock <button type="button" class="qi" aria-label="About locking BTC" data-tip="Your BTC stays at your own Bitcoin address and you keep the key. It mints cBTC one for one, which backs the loan. At least 0.0001 BTC."></button></span><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You lock"><button type="button" class="ab static" data-asset="btc" data-chain="Bitcoin" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+          </div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You borrow</span><span>up to the ratio below</span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You borrow"><button type="button" class="ab static" data-asset="cusd" data-chain="Private" tabindex="-1"></button></div>
+          </div>
+          <dl class="rows">
+            <div><dt>Ratio <button type="button" class="qi" aria-label="About the ratio" data-tip="What you lock over what you borrow. 250% is the safest and 175% borrows the most. Under 130% the loan can be liquidated."></button></dt>
+              <dd><span class="seg"><button type="button" data-v="250" aria-pressed="false">250%</button><button type="button" data-v="200" aria-pressed="true">200%</button><button type="button" data-v="175" aria-pressed="false">175%</button></span></dd></div>
+            <div><dt>Bond <button type="button" class="qi" aria-label="About the bond" data-tip="A refundable bond in wstETH, at least 1.5 times the BTC you lock. You get it back with your BTC when you repay."></button></dt><dd>1.5x in wstETH</dd></div>
+            <div><dt>Bitcoin price</dt><dd class="mute">Live on tacit.finance</dd></div>
+          </dl>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to borrow" data-in="Review loan" data-review-title="Review loan" data-action="Lock and borrow" data-note="Three steps to sign: lock the BTC, post the bond, then borrow.">Sign in to borrow</button>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="loans">Your loans</button><span></span></div>
+      </div>
+
+      <!-- against TAC -->
+      <div data-view="tac" data-role="tac" hidden>
+        <div class="box-body">
+          <div class="seg full" data-role="dir"><button type="button" data-v="borrow" aria-pressed="true">Borrow</button><button type="button" data-v="repay" aria-pressed="false">Repay</button></div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l" data-role="l1">You put up</span><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="Amount"><button type="button" class="ab" data-role="ab1" data-pick="tac" data-asset="tac" data-chain="Ethereum"></button></div>
+            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+          </div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l" data-role="l2">You borrow</span><span class="fld-chips"><button type="button" data-fill="25%">25%</button><button type="button" data-fill="50%">50%</button><button type="button" data-fill="75%">75%</button></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="Amount"><button type="button" class="ab" data-role="ab2" data-pick="tacd,tace" data-asset="tacd" data-chain="Ethereum"></button></div>
+          </div>
+          <dl class="rows">
+            <div><dt>Health <button type="button" class="qi" aria-label="About health" data-tip="How far your vault is from liquidation. Under the redemption line your TAC can be redeemed against your debt; under the liquidation line it can be sold."></button></dt><dd><span class="bar" style="width:140px" aria-label="No vault yet"><i style="width:100%;background:var(--line)"></i></span></dd></div>
+            <div><dt>Interest <button type="button" class="qi" aria-label="About the cost" data-tip="No interest. One fee when you borrow, up to 5%, and up to 2.5% to redeem. The owner must announce any change 2 to 3 days ahead."></button></dt><dd>None</dd></div>
+            <div><dt>Borrow fee</dt><dd class="mute">Live on tacit.finance</dd></div>
+            <div data-role="close" hidden><dt>Close the vault</dt><dd><label class="sw" style="min-height:0"><input type="checkbox" role="switch" aria-label="Close the vault"></label></dd></div>
+          </dl>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to borrow" data-in="Review" data-review-title="Review" data-action="Borrow">Sign in to borrow</button>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="vault">Your vault</button><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>

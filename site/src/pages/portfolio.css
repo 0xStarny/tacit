@@ -1,0 +1,9 @@
+.page[data-page="portfolio"] {
+  .pf-top { gap: 12px; padding-top: 20px; }
+  .pf-out { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pf-seal { font-family: var(--mono); font-weight: 400; letter-spacing: -0.04em; color: var(--ink-3); }
+  .pf-split { display: flex; align-items: center; gap: 14px; font-size: var(--t-13); color: var(--ink-3); }
+  .pf-split .bar { flex: 1; }
+  .pf-list { padding-top: 4px; border-top: 1px solid var(--line-2); }
+  .box-sub > span { display: inline-flex; align-items: center; gap: 7px; }
+}

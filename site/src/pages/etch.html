@@ -1,0 +1,40 @@
+<section class="page" data-page="etch" data-title="Etch" data-default-view="create" data-tone="paper" hidden>
+  <h1 class="vh">Etch</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Etch">
+          <a href="#/etch/create" data-view="create">Make a token</a>
+          <a href="#/etch/find" data-view="find">Find one</a>
+        </nav>
+      </div>
+
+      <div data-view="create" data-role="create">
+        <div class="box-body">
+          <div class="seg full" data-role="chain"><button type="button" data-v="bitcoin" aria-pressed="true">On Bitcoin</button><button type="button" data-v="ethereum" aria-pressed="false">On Ethereum</button></div>
+          <div class="fields-2">
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Ticker</span></div><input class="fld-txt" placeholder="TICKER" maxlength="12" aria-label="Ticker" style="text-transform:uppercase"></div>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Supply</span></div><input class="fld-txt" inputmode="numeric" placeholder="1,000,000" aria-label="Supply"></div>
+          </div>
+          <div class="fld sm"><div class="fld-top"><span class="fld-l">Name</span></div><input class="fld-txt" placeholder="The full name" aria-label="Name"></div>
+          <dl class="rows">
+            <div data-role="mode"><dt>Launch <button type="button" class="qi" aria-label="About supply" data-tip="On Bitcoin, the supply can stay hidden, like any Tacit amount, or be minted in a fair launch where anyone can mint until it runs out."></button></dt>
+              <dd><button type="button" class="rp" data-title="Launch" data-value="hidden" data-choices='[["hidden","Hidden supply","Only you know the total"],["fair","Fair launch","Anyone mints until it runs out"]]'><span class="rp-v">Hidden supply</span></button></dd></div>
+          </dl>
+          <div class="fld sm"><div class="fld-top"><span class="fld-l">Logo</span><span>optional</span></div><input class="fld-to" placeholder="https://" spellcheck="false" aria-label="Logo address"></div>
+          <button type="button" class="btn btn-signal go" data-out="Sign in to etch" data-in="Review token" data-review-title="New token" data-action="Etch it">Sign in to etch</button>
+        </div>
+      </div>
+
+      <div data-view="find" hidden>
+        <div class="box-body">
+          <input class="search" type="search" placeholder="Ticker, name or asset ID" aria-label="Search tokens">
+          <div class="empty">
+            <b>Tokens load from tacit.finance</b>
+            <p>Every token etched on Bitcoin or Ethereum, with its supply and holders.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

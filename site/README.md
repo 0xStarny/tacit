@@ -4,14 +4,14 @@ A new identity and front end for tacit.finance: landing page, app, docs and bran
 tooling beyond one Python script.
 
 ```sh
-python site/build.py                                   # assemble the landing from src/
+python site/build.py                                   # assemble the landing and the app pages from src/
 python -m http.server 4933 --directory site            # http://localhost:4933
 ```
 
 | Page | Path |
 | --- | --- |
-| Landing, three proposals per section | `index.html` (sources in `src/`) |
-| App prototype | `app/` |
+| Landing, three proposals per section | `index.html` at `#/` (sources in `src/sections/`) |
+| App, every page of tacit.finance | `index.html` at `#/<section>/<view>`, e.g. `#/tac/shield` (sources in `src/pages/`, see [`APP.md`](./APP.md)) |
 | Docs, generated from the repository's markdown | `docs/` (`python site/docs/build_docs.py`) |
 | Brand | `brand/` |
 

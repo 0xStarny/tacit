@@ -1,0 +1,6 @@
+.page[data-page="assets"] {
+  @media (max-width: 640px) {
+    .li-v { display: none; }
+    .box-end .search { width: 140px !important; }
+  }
+}

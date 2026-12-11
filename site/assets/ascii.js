@@ -22,11 +22,29 @@
   const prop = (el, name, fb) => (getComputedStyle(el).getPropertyValue(name).trim() || fb);
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-  /* the split disc: top half centred (13.5, 15), bottom half centred (18.5, 17), radius 12, in mark units */
-  function inMark(x, y) {
-    if (y <= 15) { const d = Math.hypot(x - 13.5, y - 15); if (d <= 12) return { part: 1, edge: Math.min(12 - d, 15 - y) }; }
-    if (y >= 17) { const d = Math.hypot(x - 18.5, y - 17); if (d <= 12) return { part: 2, edge: Math.min(12 - d, y - 17) }; }
-    return null;
+  /* the Tacit logo (ring and t, 32 units), rasterised once per size; returns per-cell coverage of ring and t */
+  function logoCells(W, H, m, mode, k, cy) {
+    const R = 2, cw = Math.ceil(W / R), ch = Math.ceil(H / R);
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    const s = (mode === 'width' ? W / 32 : Math.min(W / 32, H / 32) * k) / R;
+    const ox = (cw - 32 * s) / 2, oy = mode === 'width' ? 0 : ch * cy - 16 * s;
+    x.setTransform(s, 0, 0, s, ox, oy);
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    x.strokeStyle = '#f00'; x.lineWidth = 2.5; x.beginPath(); x.arc(16, 16, 13, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = '#0f0'; x.lineWidth = 2.8; x.beginPath(); x.moveTo(17.5, 7); x.lineTo(13, 22.5); x.quadraticCurveTo(13, 25, 18, 24); x.stroke();
+    x.lineWidth = 2.4; x.beginPath(); x.moveTo(10, 11); x.lineTo(21, 11); x.stroke();
+    const d = x.getImageData(0, 0, cw, ch).data;
+    const cols = Math.ceil(W / m.w), rows = Math.ceil(H / m.h);
+    const ring = new Float32Array(cols * rows), tee = new Float32Array(cols * rows);
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+      const x0 = Math.floor(q * m.w / R), x1 = Math.min(cw, Math.ceil((q + 1) * m.w / R));
+      const y0 = Math.floor(r * m.h / R), y1 = Math.min(ch, Math.ceil((r + 1) * m.h / R));
+      let a = 0, b = 0, n = 0;
+      for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { const i = (yy * cw + xx) * 4; a += d[i]; b += d[i + 1]; n++; }
+      if (n) { ring[r * cols + q] = a / n / 255; tee[r * cols + q] = b / n / 255; }
+    }
+    return { ring, tee, cols };
   }
 
   function flowValue(c, r, t) {
@@ -49,7 +67,7 @@
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, m = measure(size);
     let raf = 0, onScreen = false, t = Math.random() * 60, last = 0, acc = 0, col = {};
-    let notes = [];
+    let notes = [], logo = null;
     const animated = !reduce && (mode === 'flow' || mode === 'mark');
 
     function colors() {
@@ -111,28 +129,22 @@
           }
         }
       } else if (mode === 'mark') {
-        const fit = el.dataset.asciiFit || 'contain';
-        const k = +el.dataset.asciiScale || 0.86;
-        const s = fit === 'width' ? W / 29 : Math.min(W / 29, H / 26) * k;
-        const ox = (W - 29 * s) / 2;
-        const oy = fit === 'width' ? 0 : H * (+el.dataset.asciiCy || 0.5) - 13 * s;
-        const edgeCells = 1.1 * m.w / s;
+        if (!logo || logo.W !== W || logo.H !== H) {
+          logo = logoCells(W, H, m, el.dataset.asciiFit || 'contain', +el.dataset.asciiScale || 0.86, +el.dataset.asciiCy || 0.5);
+          logo.W = W; logo.H = H;
+        }
+        const bg = el.dataset.asciiBg === 'hatch';
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
-            const ux = ((c + 0.5) * m.w - ox) / s + 1.5;
-            const uy = ((r + 0.5) * m.h - oy) / s + 3;
-            const hit = inMark(ux, uy);
-            if (!hit) {
-              if (el.dataset.asciiBg === 'hatch' && ((c + 2 * r) % 6 === 0 || ((c - 2 * r) % 6 + 6) % 6 === 0)) put(L.low, c, r, (c + 2 * r) % 6 === 0 ? '/' : '\\');
+            const i = r * logo.cols + c, a = logo.ring[i] || 0, b = logo.tee[i] || 0;
+            if (a < 0.12 && b < 0.12) {
+              if (bg && ((c + 2 * r) % 6 === 0 || ((c - 2 * r) % 6 + 6) % 6 === 0)) put(L.low, c, r, (c + 2 * r) % 6 === 0 ? '/' : '\\');
               continue;
             }
-            let ch;
-            if (hit.edge < edgeCells) ch = hit.edge < edgeCells * 0.5 ? '+' : '*';
-            else {
-              const w = Math.sin(ux * 0.75 + uy * 0.5 - t * 1.1) + 0.6 * Math.sin(uy * 1.3 - ux * 0.4 + t * 0.7);
-              ch = w > 0.9 ? '@' : w > 0.1 ? '#' : w > -0.7 ? '%' : 'x';
-            }
-            put(hit.part === 1 ? L.ink : L.sig, c, r, ch);
+            const w = Math.sin(c * 0.5 + r * 0.8 - t * 1.6) + 0.5 * Math.sin(r * 1.1 - c * 0.3 + t * 0.9);
+            const v = Math.max(a, b);
+            const ch = v > 0.55 ? (w > 0.6 ? '@' : w > -0.3 ? '#' : '%') : v > 0.3 ? (w > 0 ? '%' : 'x') : (w > 0 ? '+' : '=');
+            put(b >= a ? L.sig : L.ink, c, r, ch);
           }
         }
       } else if (mode === 'hatch') {
