@@ -1,20 +1,66 @@
-/* How it works v7: a header, one scene with soft side edges, and under it the four steps as the app's tabs with one
-   sentence for the step the visitor picked. */
+/* How it works v7: two of the app's boxes, Bitcoin and Ethereum, holding the same sealed note (the same commitment under
+   both). Between them one hairline, where a short orange proof mark crosses slowly; nothing else moves. */
 #how > .v[data-v="7"] {
   --ascii-clear: calc(var(--z-wm) / 2 + var(--z-gap));
-  .z7-sh { margin-bottom: clamp(48px, 6vw, 88px); }
-  .z7-sh .lead { text-wrap: balance; }
-  .z7w-fig { max-width: 60rem; margin: 0 auto; }
-  .z7w-scene { position: relative; aspect-ratio: 2 / 1; border-radius: var(--z-r); overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
-  .z7w-steps { display: grid; justify-items: center; gap: 20px; max-width: 60rem; margin: clamp(32px, 4vw, 56px) auto 0; text-align: center; }
-  .z7w-steps .box-tabs { background: var(--field); }
-  .z7w-steps .box-tabs a { height: 36px; padding: 0 18px; font-size: var(--t-15); }
-  .z7w-say { min-height: 1.6em; color: var(--ink-2); text-wrap: balance; }
-  @media (max-width: 560px) {
-    .z7w-scene { aspect-ratio: 4 / 3; -webkit-mask-image: none; mask-image: none; }
-    .z7w-steps .box-tabs { width: 100%; }
-    .z7w-steps .box-tabs a { flex: 1 0 auto; justify-content: center; padding: 0 10px; font-size: var(--t-13); }
+  --h7-box: clamp(300px, 27vw, 460px);
+
+  .h7-sh { margin-bottom: clamp(56px, 7vw, 112px); }
+  .h7-sh .lead { text-wrap: balance; }
+
+  .h7-fig { display: grid; grid-template-columns: var(--h7-box) minmax(150px, 1fr) var(--h7-box); align-items: center; max-width: calc(2 * var(--h7-box) + clamp(200px, 22vw, 420px)); margin: 0 auto; }
+
+  .h7-box { display: grid; gap: 14px; padding: clamp(16px, 1.4vw, 22px); }
+  .h7-chain { display: flex; align-items: center; gap: 10px; padding: 2px 4px; font: 600 var(--t-17)/1 var(--sans); letter-spacing: -0.015em; }
+  .h7-chain img { width: 22px; height: 22px; }
+  .h7-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: clamp(18px, 1.6vw, 26px) 16px; }
+  .h7-seal { --w: 100%; --seal-fs: 26px; height: 34px; border-radius: 6px; max-width: 12rem; }
+  .h7-ab { height: 40px; }
+  .h7-ab .tk { width: 28px; height: 28px; }
+  .h7-rows { padding: 0 4px; }
+  .h7-rows dd { color: var(--ink); }
+
+  /* the way between: a label, the hairline with its mark, a label */
+  .h7-way { display: grid; justify-items: center; gap: 16px; }
+  .h7-l { font-size: var(--t-13); line-height: 1.3; color: var(--ink-3); text-align: center; white-space: nowrap; }
+  .h7-line { position: relative; display: block; width: 100%; height: 1px; background: var(--line-3); container-type: inline-size; }
+  .h7-mark { position: absolute; left: 0; top: -1px; width: 28px; height: 3px; border-radius: 2px; background: var(--signal); opacity: 0; transform: translateX(calc(50cqw - 14px)); }
+  &.h7-on .h7-mark { animation: h7-cross 18s cubic-bezier(.45, 0, .55, 1) infinite; }
+
+  @media (min-width: 1800px) { .h7-fig { zoom: 1.16; } }
+  @media (min-width: 2200px) { .h7-fig { zoom: 1.3; } }
+
+  @media (max-width: 860px) {
+    --h7-box: min(100%, 440px);
+    .h7-fig { grid-template-columns: minmax(0, 1fr); justify-items: center; max-width: 440px; }
+    .h7-box { width: 100%; }
+    .h7-way { grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: center; gap: 20px; width: 100%; height: 132px; padding: 0; }
+    .h7-way .h7-l:first-child { justify-self: end; text-align: right; }
+    .h7-way .h7-l:last-child { justify-self: start; text-align: left; }
+    .h7-line { width: 1px; height: 100%; container-type: size; }
+    .h7-mark { left: -1px; top: 0; width: 3px; height: 28px; transform: translateY(calc(50cqh - 14px)); }
+    &.h7-on .h7-mark { animation-name: h7-cross-v; }
   }
+  @media (max-width: 400px) { .h7-l { white-space: normal; } }
 }
+/* out to Ethereum, a long rest, then home to Bitcoin */
+@keyframes h7-cross {
+  0% { transform: translateX(0); opacity: 0; }
+  4% { opacity: 1; }
+  36% { opacity: 1; }
+  40% { transform: translateX(calc(100cqw - 28px)); opacity: 0; }
+  50% { transform: translateX(calc(100cqw - 28px)); opacity: 0; }
+  54% { opacity: 1; }
+  86% { opacity: 1; }
+  90%, 100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes h7-cross-v {
+  0% { transform: translateY(0); opacity: 0; }
+  4% { opacity: 1; }
+  36% { opacity: 1; }
+  40% { transform: translateY(calc(100cqh - 28px)); opacity: 0; }
+  50% { transform: translateY(calc(100cqh - 28px)); opacity: 0; }
+  54% { opacity: 1; }
+  86% { opacity: 1; }
+  90%, 100% { transform: translateY(0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { #how > .v[data-v="7"] .h7-mark { opacity: 1; } }

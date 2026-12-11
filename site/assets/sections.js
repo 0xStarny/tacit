@@ -335,100 +335,138 @@
 })();
 
 /* ---- actions v6 ---- */
-/* Product, direction 6: a strip of actions along the top of one panel, the picked one below it: what it does on the
-   left, one of the app's fields on the right. Only the visitor switches tabs. */
+/* Product, direction 6: every action shown at once. Each dark tile traces the app's menu glyph in characters once,
+   slowly, the first time its row comes into view; afterwards only a very slow, faint light crosses it. */
 (() => {
   const D = window.TacitD6;
   const root = document.querySelector('#actions > .v[data-v="6"]');
   if (!D || !root) return;
-  D.tabs(root.querySelector('.a6-tabs'), [...root.querySelectorAll('.a6-p')], { area: root.querySelector('.a6-panel') });
-})();
 
-/* ---- actions v7 ---- */
-/* Product v7: the slider (tabs, swipe, arrow keys; it only moves when the visitor picks) and each action's drawing:
-   the app's menu glyph traced in characters, then a slow, faint light passing over it. */
-(() => {
-  const root = document.querySelector('#actions > .v[data-v="7"]');
-  if (!root || !window.Z7) return;
-  const track = root.querySelector('.z7a-track');
-  const slides = [...root.querySelectorAll('.z7a-slide')];
-  const tabs = [...root.querySelectorAll('.z7a-tabs a')];
-  let at = 0;
-  const arts = [];
-
-  function go(i) {
-    at = (i + slides.length) % slides.length;
-    track.style.transform = `translateX(calc(${-at} * (100% + 16px)))`;
-    slides.forEach((s, k) => { s.classList.toggle('on', k === at); s.inert = k !== at; });
-    tabs.forEach((a, k) => { k === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); a.setAttribute('aria-selected', String(k === at)); });
-    const a = arts[at]; if (a) { a.t = 0; a.draw(); }
-  }
-  tabs.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); go(k); }));
-  root.querySelector('.z7a-tabs').addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(at + (e.key === 'ArrowRight' ? 1 : -1)); tabs[at].focus(); }
-  });
-  let x0 = null;
-  track.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-  track.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1)); });
-
-  /* the glyph shapes, read from the app's own menu drawings */
   function shapes(key) {
     const t = document.createElement('template');
     t.innerHTML = window.Tacit?.svg ? Tacit.svg(key) : '';
-    return [...t.content.querySelectorAll('path,circle,ellipse,rect')].map((n) => {
+    return [...t.content.querySelectorAll('path,circle,ellipse,rect,line,polyline')].map((n) => {
       const a = (k) => +n.getAttribute(k);
       if (n.tagName === 'path') return new Path2D(n.getAttribute('d'));
       const p = new Path2D();
       if (n.tagName === 'circle') p.arc(a('cx'), a('cy'), a('r'), 0, Math.PI * 2);
       else if (n.tagName === 'ellipse') p.ellipse(a('cx'), a('cy'), a('rx'), a('ry'), 0, 0, Math.PI * 2);
+      else if (n.tagName === 'line') { p.moveTo(a('x1'), a('y1')); p.lineTo(a('x2'), a('y2')); }
+      else if (n.tagName === 'polyline') { const q = n.getAttribute('points').trim().split(/[\s,]+/).map(Number); for (let i = 0; i < q.length; i += 2) i ? p.lineTo(q[i], q[i + 1]) : p.moveTo(q[i], q[i + 1]); }
       else p.rect(a('x'), a('y'), a('width'), a('height'));
       return p;
     });
   }
 
-  slides.forEach((slide) => {
-    const host = slide.querySelector('.z7a-media');
-    const ps = shapes(slide.dataset.g);
-    arts.push(Z7.art(host, {
-      section: 'actions', fps: 12, res: 0.5,
-      size: (W) => (W > 160 ? 8 : 7),
+  root.querySelectorAll('.a6-row').forEach((row) => {
+    const host = row.querySelector('.a6-tile');
+    const ps = shapes(row.dataset.g);
+    let seen = D.reduce ? 1 : 0, t0 = D.reduce ? -1e9 : 0;
+    const art = D.art(host, (x, W, H, t) => {
+      const s = H / 24 * 0.62;
+      x.save();
+      x.translate((W - 24 * s) / 2, (H - 24 * s) / 2); x.scale(s, s);
+      x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 2.2; x.strokeStyle = '#fff';
+      const since = t - t0;
+      ps.forEach((p, i) => {
+        const d = seen ? Math.min(1, Math.max(0, (since - i * 0.9) / 4.5)) : 0;
+        if (d <= 0) return;
+        x.setLineDash(d >= 1 ? [] : [d * 90, 200]);
+        x.stroke(p);
+      });
+      x.restore();
+      /* a slow, faint light across the tile: dims everything outside a band */
+      x.globalCompositeOperation = 'destination-out';
+      const b = ((t * 0.03) % 1.6) - 0.3, c = (v) => Math.max(0, Math.min(1, v));
+      const g = x.createLinearGradient(0, 0, W, H * 0.4);
+      g.addColorStop(0, 'rgba(0,0,0,.38)'); g.addColorStop(c(b - .16), 'rgba(0,0,0,.38)');
+      g.addColorStop(c(b), 'rgba(0,0,0,0)');
+      g.addColorStop(c(b + .16), 'rgba(0,0,0,.38)'); g.addColorStop(1, 'rgba(0,0,0,.38)');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = 'source-over';
+    }, { size: 9, k: 2 });
+    if (art && !D.reduce) {
+      new IntersectionObserver((es, io) => {
+        if (es[0].isIntersecting && !seen && host.offsetParent !== null) { seen = 1; t0 = art.state.t || 0; io.disconnect(); art.redraw(); }
+      }, { threshold: 0.5 }).observe(host);
+    }
+  });
+})();
+
+/* ---- actions v7 ---- */
+/* Product v7: all six actions shown at once. Each tile traces the app's menu glyph in characters once, slowly, the
+   first time its row comes into view; afterwards only a very slow, faint light passes over it. */
+(() => {
+  const root = document.querySelector('#actions > .v[data-v="7"]');
+  if (!root || !window.Z7) return;
+
+  /* the glyph shapes, read from the app's own menu drawings */
+  function shapes(key) {
+    const t = document.createElement('template');
+    t.innerHTML = window.Tacit?.svg ? Tacit.svg(key) : '';
+    return [...t.content.querySelectorAll('path,circle,ellipse,rect,line,polyline')].map((n) => {
+      const a = (k) => +n.getAttribute(k);
+      if (n.tagName === 'path') return new Path2D(n.getAttribute('d'));
+      const p = new Path2D();
+      if (n.tagName === 'circle') p.arc(a('cx'), a('cy'), a('r'), 0, Math.PI * 2);
+      else if (n.tagName === 'ellipse') p.ellipse(a('cx'), a('cy'), a('rx'), a('ry'), 0, 0, Math.PI * 2);
+      else if (n.tagName === 'line') { p.moveTo(a('x1'), a('y1')); p.lineTo(a('x2'), a('y2')); }
+      else if (n.tagName === 'polyline') { const q = n.getAttribute('points').trim().split(/[\s,]+/).map(Number); for (let i = 0; i < q.length; i += 2) i ? p.lineTo(q[i], q[i + 1]) : p.moveTo(q[i], q[i + 1]); }
+      else p.rect(a('x'), a('y'), a('width'), a('height'));
+      return p;
+    });
+  }
+
+  root.querySelectorAll('.z7a-row').forEach((row) => {
+    const host = row.querySelector('.z7a-media');
+    const ps = shapes(row.dataset.g);
+    let seen = Z7.reduce ? 1 : 0, t0 = Z7.reduce ? -1e9 : 0;
+    const art = Z7.art(host, {
+      section: 'actions', fps: 10, res: 0.5,
+      size: (W) => (W > 180 ? 8 : 7),
       draw(S, t) {
         const x = S.sx, w = S.src.width, h = S.src.height;
         x.setTransform(1, 0, 0, 1, 0, 0);
         x.clearRect(0, 0, w, h);
         /* a very faint envelope tint behind the drawing */
-        x.strokeStyle = 'rgba(255,255,255,.07)'; x.lineWidth = Math.max(1, w / 260);
-        const step = w / 14;
+        x.strokeStyle = 'rgba(255,255,255,.06)'; x.lineWidth = Math.max(1, Math.min(w, h) / 260);
+        const step = Math.min(w, h) / 14;
         x.beginPath();
         for (let k = -h; k < w + h; k += step) { x.moveTo(k, 0); x.lineTo(k + h * .6, h); }
         x.stroke();
-        const s = Math.min(w, h) / 24 * 0.86;
+        const s = Math.min(w, h) / 24 * 0.8;
         x.setTransform(s, 0, 0, s, (w - 24 * s) / 2, (h - 24 * s) / 2);
-        x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 2;
+        x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 2; x.strokeStyle = '#fff';
+        const since = t - t0;
         ps.forEach((p, i) => {
-          const draw = Z7.reduce ? 1 : Math.min(1, Math.max(0, (t - i * 0.7) / 3.2));
-          x.setLineDash(draw >= 1 ? [] : [draw * 90, 200]);
-          x.strokeStyle = i === ps.length - 1 ? '#F7931A' : '#fff';
+          const d = seen ? Math.min(1, Math.max(0, (since - i * 0.9) / 4.5)) : 0;
+          if (d <= 0) return;
+          x.setLineDash(d >= 1 ? [] : [d * 90, 200]);
           x.stroke(p);
         });
         x.setLineDash([]);
         /* the passing light: dims the drawing outside a slow band */
         x.setTransform(1, 0, 0, 1, 0, 0);
         x.globalCompositeOperation = 'destination-out';
-        const b = ((t * 0.05) % 1.6) - 0.3;
+        const b = ((t * 0.03) % 1.6) - 0.3;
         const g = x.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, 'rgba(0,0,0,.45)');
-        g.addColorStop(Math.max(0, Math.min(1, b - .15)), 'rgba(0,0,0,.45)');
-        g.addColorStop(Math.max(0, Math.min(1, b)), 'rgba(0,0,0,0)');
-        g.addColorStop(Math.max(0, Math.min(1, b + .15)), 'rgba(0,0,0,.45)');
-        g.addColorStop(1, 'rgba(0,0,0,.45)');
+        const c = (v) => Math.max(0, Math.min(1, v));
+        g.addColorStop(0, 'rgba(0,0,0,.4)');
+        g.addColorStop(c(b - .18), 'rgba(0,0,0,.4)');
+        g.addColorStop(c(b), 'rgba(0,0,0,0)');
+        g.addColorStop(c(b + .18), 'rgba(0,0,0,.4)');
+        g.addColorStop(1, 'rgba(0,0,0,.4)');
         x.fillStyle = g; x.fillRect(0, 0, w, h);
         x.globalCompositeOperation = 'source-over';
         return true;
       },
-    }));
+    });
+    if (!Z7.reduce) {
+      new IntersectionObserver((es, io) => {
+        if (es[0].isIntersecting && !seen && host.offsetParent !== null) { seen = 1; t0 = art.t; io.disconnect(); art.draw(); }
+      }, { threshold: 0.5 }).observe(host);
+    }
   });
-  go(0);
 })();
 
 /* ---- privacy v7 ---- */
@@ -549,282 +587,307 @@
 })();
 
 /* ---- how v6 ---- */
-/* How it works, direction 6: two rings, Bitcoin and Ethereum, drawn in quiet grey characters with their marks inside.
-   One orange note, the only orange, runs a figure of eight through both; picking a step sends it there slowly. No
-   autoplay: the visitor steps. */
+/* How it works v6: the proof mark crosses only while this variant is on screen; a still frame for reduced motion. */
 (() => {
-  const D = window.TacitD6;
   const root = document.querySelector('#how > .v[data-v="6"]');
-  if (!D || !root) return;
-  const TAU = Math.PI * 2;
-  let u = 0.25, goal = 0.25;          /* where the note is on its loop, 0..1, and where it heads */
-  const trail = [];
-  /* the loop: a lemniscate; u = 0 and 0.5 at the middle crossing, 0.25 at the far left (Bitcoin), 0.75 far right (Ethereum) */
-  const at = (u, cx, cy, a) => { const s = u * TAU + Math.PI / 2, d = 1 + Math.sin(s) ** 2; return [cx + (a * Math.cos(s)) / d, cy + (a * Math.sin(s) * Math.cos(s)) / d]; };
-  const art = D.art(root.querySelector('.w6-art'), (x, W, H) => {
-    const a = Math.min(W * 0.48, H * 1.05), cx = W / 2, cy = H / 2, r = a * 0.38;
-    const L = [cx - a * 0.54, cy], R = [cx + a * 0.54, cy];
-    /* chains, thin and dim */
-    x.lineWidth = Math.max(5, r * 0.05); x.strokeStyle = 'rgba(237,237,234,.75)';
-    for (const [px, py] of [L, R]) { x.beginPath(); x.arc(px, py, r, 0, TAU); x.stroke(); }
-    const b = D.icon('btc', () => art && art.redraw()), e = D.icon('eth', () => art && art.redraw());
-    const m = r * 0.9;
-    x.save(); x.filter = 'grayscale(1)'; x.globalAlpha = 0.6;
-    if (b) x.drawImage(b, L[0] - m / 2, L[1] - m / 2, m, m);
-    if (e) x.drawImage(e, R[0] - m / 2, R[1] - m / 2, m, m);
-    x.restore();
-    /* the way */
-    x.strokeStyle = 'rgba(235,235,232,.22)'; x.lineWidth = 2;
-    x.beginPath();
-    for (let i = 0; i <= 200; i++) { const p = at(i / 200, cx, cy, a); i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); }
-    x.stroke();
-    /* the note: eases toward its goal at half the old pace, then rests there */
-    let d = (goal - u + 1) % 1; if (d > 0.98) d = 0;      /* always forward along the loop */
-    u = (u + (art && art.reduce ? d : d * 0.03)) % 1;
-    if (d < 0.002) u = goal;
-    trail.unshift(at(u, cx, cy, a)); if (trail.length > 8) trail.pop();
-    trail.forEach((p, i) => { x.fillStyle = `rgba(247,147,26,${1 - i / 8})`; x.beginPath(); x.arc(p[0], p[1], Math.max(4, r * 0.09) * (1 - i / 16), 0, TAU); x.fill(); });
-  }, { size: 12, k: 2 });
-  /* steps map to quarters: on Bitcoin (left lobe), the crossing, on Ethereum (right lobe), the crossing back */
-  const Q = [0.25, 0.5, 0.75, 0.0];
-  D.tabs(root.querySelector('.w6-steps'), [...root.querySelectorAll('.w6-p')], {
-    area: root.querySelector('.w6-panel'),
-    onpick: (i) => { goal = Q[i]; if (art) art.redraw(); },
-  });
+  if (!root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  const sync = () => root.classList.toggle('h6-on', seen && !reduce && !root.hidden);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(root);
+  document.addEventListener('tacit:show', sync);
 })();
 
 /* ---- how v7 ---- */
-/* How it works v7: one quiet scene in characters. Bitcoin's blocks on the left, the pool's ring on the right, the proof
-   paths between them; the orange note (the only orange) sits where the step the visitor picked puts it. No autoplay:
-   the tabs move it, slowly. */
+/* How it works v7: the proof mark crosses only while this variant is on screen; a still frame for reduced motion. */
 (() => {
   const root = document.querySelector('#how > .v[data-v="7"]');
-  if (!root || !window.Z7) return;
-  const tabs = [...root.querySelectorAll('.z7w-steps .box-tabs a')];
-  const say = root.querySelector('.z7w-say');
-  const SAY = [
-    'Your note sits on Bitcoin with its amount sealed.',
-    'A zero-knowledge proof carries it to Ethereum.',
-    'You swap, borrow, farm or pay, without gas.',
-    'A proof of the pool brings it home to Bitcoin.',
-  ];
-  const GO = 3.5;                    /* seconds the note takes to cross */
-  let step = 0, since = 0, lastT = -1;
-  function set(k) {
-    step = (k + 4) % 4; since = 0;
-    tabs.forEach((a, i) => { const on = i === step; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); a.setAttribute('aria-selected', String(on)); });
-    say.textContent = SAY[step];
-    if (Z7.reduce) art.draw();
-  }
-  tabs.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); set(i); }));
-  root.querySelector('.z7w-steps .box-tabs').addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault(); set(step + (e.key === 'ArrowRight' ? 1 : -1)); tabs[step].focus();
-  });
-  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-
-  const art = Z7.art(root.querySelector('.z7w-scene'), {
-    section: 'how', res: 0.5, fps: 20,
-    size: (W) => (W > 900 ? 12 : W > 500 ? 10 : 9),
-    draw(S, t) {
-      const dt = lastT < 0 ? 0 : Math.max(0, Math.min(0.2, t - lastT)); lastT = t;
-      since += dt;
-      const x = S.sx, w = S.src.width, h = S.src.height, u = Math.min(w / 16, h / 8);
-      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h);
-      x.lineCap = 'round'; x.lineJoin = 'round';
-      const tt = Z7.reduce ? 0 : t, f = Z7.reduce ? 1 : ease(since / GO);
-
-      /* Bitcoin: a short strip of blocks, still */
-      const bs = u * 1.05, gap = u * 0.42, by = h * 0.5 - bs / 2;
-      const X0 = w * 0.38 - bs - gap * 0.5;
-      for (let k = 0; k < 4; k++) {
-        const bx = X0 - k * (bs + gap);
-        x.globalAlpha = 1 - k * 0.22;
-        x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = u * 0.08; x.strokeRect(bx, by, bs, bs);
-        x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = u * 0.06;
-        x.beginPath(); x.moveTo(bx + bs, h * 0.5); x.lineTo(bx + bs + gap, h * 0.5); x.stroke();
-      }
-      x.globalAlpha = 1;
-
-      /* Ethereum: the pool's ring, a few other notes turning slowly inside */
-      const cx = w * 0.72, cy = h * 0.5, rr = h * 0.3;
-      x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = u * 0.1; x.beginPath(); x.arc(cx, cy, rr, 0, Math.PI * 2); x.stroke();
-      for (let k = 0; k < 4; k++) {
-        const a = k * 1.6 + tt * 0.05 * (k % 2 ? 1 : -1), d = rr * (0.3 + 0.14 * (k % 3));
-        x.fillStyle = 'rgba(255,255,255,.4)'; const s = u * 0.28;
-        x.fillRect(cx + Math.cos(a) * d - s / 2, cy + Math.sin(a) * d - s / 2, s, s);
-      }
-
-      /* the two proof paths, the one in use a little brighter */
-      const A = [w * 0.38, h * 0.5], B = [cx - rr, cy];
-      const up = (k) => [A[0] + (B[0] - A[0]) * k, h * 0.5 - Math.sin(Math.PI * k) * h * 0.24];
-      const dn = (k) => [B[0] + (A[0] - B[0]) * k, h * 0.5 + Math.sin(Math.PI * k) * h * 0.24];
-      const path = (fn, lit) => { x.strokeStyle = lit ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.25)'; x.lineWidth = u * 0.06; x.setLineDash([u * 0.4, u * 0.45]); x.beginPath(); for (let k = 0; k <= 40; k++) { const q = fn(k / 40); k ? x.lineTo(...q) : x.moveTo(...q); } x.stroke(); x.setLineDash([]); };
-      path(up, step === 1); path(dn, step === 3);
-
-      /* the note */
-      const lastBlock = [X0 + bs / 2, h * 0.5];
-      let n;
-      if (step === 0) n = lastBlock;
-      else if (step === 1) n = up(f);
-      else if (step === 2) { const a = Math.PI + tt * 0.12; n = [cx + Math.cos(a) * rr * 0.55, cy + Math.sin(a) * rr * 0.55]; }
-      else n = f >= 1 ? lastBlock : dn(f);
-      const ns = u * 0.45;
-      x.fillStyle = '#F7931A'; x.fillRect(n[0] - ns / 2, n[1] - ns / 2, ns, ns);
-      return true;
-    },
-  });
-  set(0);
+  if (!root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  const sync = () => root.classList.toggle('h7-on', seen && !reduce && !root.hidden);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(root);
+  document.addEventListener('tacit:show', sync);
 })();
 
 /* ---- verify v6 ---- */
-/* Verify v6: the contract switch picks a contract; the address, the Etherscan link and the three rows follow. */
+/* Verify v6: Copy puts the pool address on the clipboard. */
 (() => {
   const root = document.querySelector('#verify > .v[data-v="6"]');
   if (!root) return;
-  const $ = (r) => root.querySelector(`[data-role="${r}"]`);
-  const btns = [...root.querySelectorAll('.c6-seg button')];
-  const kind = $('kind'), hex = $('hex'), scan = $('scan'), rows = $('rows'), copy = $('copy');
-  const C = [
-    { kind: 'ConfidentialPool', hex: '0x000000000Ed1eabD231Be41d93b719056F7febFC', scan: 'address',
-      rows: [['Proxy', 'None'], ['Upgrade path', 'None'], ['Admin key', 'None']] },
-    { kind: 'TAC ERC-20', hex: '0xA1313eb9f3A445606D9583bcAc3ebeB56a858279', scan: 'token',
-      rows: [['Supply', '21,000,000, fixed'], ['Minted by', 'The pool only'], ['Sale or VC', 'None']] },
-    { kind: 'EVM pool', hex: '0x000000c2A20657CE25f2Ba99737933D031AFBEE9', scan: 'address',
-      rows: [['Live on', 'Ethereum, Base, Robinhood Chain'], ['Address', 'Same on each chain'], ['Key ceremony', '176 contributions']] },
-  ];
-  let at = 0;
-  function show(i) {
-    at = i;
-    const c = C[i];
-    btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    kind.textContent = c.kind; hex.textContent = c.hex;
-    scan.href = `https://etherscan.io/${c.scan}/${c.hex}`;
-    rows.innerHTML = c.rows.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('');
-    copy.textContent = 'Copy';
-  }
-  btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  const copy = root.querySelector('[data-role="copy"]');
+  const hex = root.querySelector('.a6v-hex').getAttribute('aria-label');
   copy.addEventListener('click', () => {
-    navigator.clipboard?.writeText(C[at].hex).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); }, () => {});
+    navigator.clipboard?.writeText(hex).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy address'; }, 1600); }, () => {});
   });
-  show(0);
 })();
 
 /* ---- verify v7 ---- */
-/* Verify v7: the code window's contract tabs pick a contract; the address, the Etherscan link and the three lines follow. */
+/* Verify v7: the sheen on None runs only while the ledger is on screen; Copy puts the pool address on the clipboard. */
 (() => {
   const root = document.querySelector('#verify > .v[data-v="7"]');
   if (!root) return;
-  const tabs = [...root.querySelectorAll('.z7v-head .box-tabs a')];
-  const $ = (r) => root.querySelector(`[data-role="${r}"]`);
-  const hex = $('hex'), scan = $('scan'), file = $('file').querySelector('code'), copy = $('copy');
-  const C = [
-    { hex: '0x000000000Ed1eabD231Be41d93b719056F7febFC', scan: 'address', rows: [['proxy', 'none'], ['upgrade path', 'none'], ['admin key', 'none']] },
-    { hex: '0xA1313eb9f3A445606D9583bcAc3ebeB56a858279', scan: 'token', rows: [['supply', '21,000,000, fixed'], ['minted by', 'the pool only'], ['sale or VC', 'none']] },
-    { hex: '0x000000c2A20657CE25f2Ba99737933D031AFBEE9', scan: 'address', rows: [['live on', 'Ethereum, Base, Robinhood Chain'], ['address', 'same on each chain'], ['key ceremony', '176 contributions']] },
-  ];
-  const pad = Math.max(...C.flatMap((c) => c.rows.map((r) => r[0].length))) + 3;
-  let at = 0;
-  function show(i) {
-    at = i;
-    const c = C[i];
-    tabs.forEach((a, k) => { k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); a.setAttribute('aria-selected', String(k === i)); });
-    hex.textContent = c.hex;
-    scan.href = `https://etherscan.io/${c.scan}/${c.hex}`;
-    file.innerHTML = c.rows.map(([k, v]) => `<b>${k}</b>${' '.repeat(pad - k.length)}${v}`).join('\n');
-    copy.textContent = 'Copy';
-  }
-  tabs.forEach((a, k) => a.addEventListener('click', (e) => { e.preventDefault(); show(k); }));
-  root.querySelector('.z7v-head .box-tabs').addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault(); show((at + (e.key === 'ArrowRight' ? 1 : -1) + C.length) % C.length); tabs[at].focus();
+  const hex = root.querySelector('.l7-hex').textContent.trim();
+  const copy = root.querySelector('[data-role="copy"]');
+  let seen = false, shown = true;
+  const sync = () => root.classList.toggle('l7-on', seen && shown);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }).observe(root);
+  } else { seen = true; sync(); }
+  document.addEventListener('tacit:show', (e) => {
+    const d = e.detail || {};
+    if (d.section === 'verify') { shown = d.v == 7; sync(); }
   });
   copy.addEventListener('click', () => {
-    navigator.clipboard?.writeText(C[at].hex).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); }, () => {});
-  });
-  show(0);
-})();
-
-/* ---- build v7 ---- */
-/* Build v7: each paper drawn as a sheet of characters (a title block, then lines of text as glyph runs, no words),
-   a still frame, dim until the pointer brightens it. No orange here: the section stays quiet. */
-(() => {
-  const root = document.querySelector('#build > .v[data-v="7"]');
-  if (!root || !window.Z7) return;
-
-  root.querySelectorAll('.z7b-paper').forEach((paper) => {
-    const seed = +paper.dataset.seed || 1;
-    let hot = false;
-    const rnd = (n) => { const x = Math.sin(seed * 97.13 + n * 12.9898) * 43758.5453; return x - Math.floor(x); };
-    const a = Z7.art(paper.querySelector('.z7b-sheet'), {
-      section: 'build', res: 'cell', still: true,
-      size: (W) => (W > 260 ? 10 : 9),
-      draw(S) {
-        const { cols: C, rows: R, ctx, m, col } = S;
-        ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.clearRect(0, 0, S.W, S.H);
-        const edge = [], head = [], text = [], mark = [];
-        const x0 = 2, x1 = C - 3, y0 = 1, y1 = R - 2;
-        for (let c = x0; c <= x1; c++) { edge.push(c, y0, c === x0 || c === x1 ? '+' : '-'); edge.push(c, y1, c === x0 || c === x1 ? '+' : '-'); }
-        for (let r = y0 + 1; r < y1; r++) { edge.push(x0, r, '|'); edge.push(x1, r, '|'); }
-        const L = x0 + 3, Rr = x1 - 3;
-        /* the ring and t, small, top left */
-        const ring = ['/-\\', '|t|', '\\-/'];
-        ring.forEach((s, r) => [...s].forEach((ch, c) => (ch === 't' ? mark : edge).push(L + c, y0 + 2 + r, ch)));
-        let r = y0 + 7;
-        const tw = Math.floor((Rr - L) * (0.55 + rnd(1) * 0.3));
-        for (let c = L; c < L + tw; c++) head.push(c, r, '#');
-        r += 1;
-        const tw2 = Math.floor(tw * (0.4 + rnd(2) * 0.4));
-        for (let c = L; c < L + tw2; c++) head.push(c, r, '#');
-        r += 3;
-        let n = 3;
-        while (r < y1 - 1) {
-          const para = 3 + Math.floor(rnd(n++) * 4);
-          for (let k = 0; k < para && r < y1 - 1; k++, r++) {
-            const end = k === para - 1 ? L + Math.floor((Rr - L) * (0.3 + rnd(n++) * 0.5)) : Rr;
-            let c = L;
-            while (c < end) {
-              const wl = 2 + Math.floor(rnd(n++) * 7);
-              for (let q = 0; q < wl && c < end; q++, c++) text.push(c, r, rnd(n + q) > 0.7 ? '=' : '~');
-              c++;
-            }
-          }
-          r += 1;
-        }
-        Z7.paint(ctx, m, [[col.base, hot ? 0.6 : 0.3, edge], [col.ink, hot ? 0.9 : 0.5, head], [col.base, hot ? 0.7 : 0.3, text], [col.ink, hot ? 0.9 : 0.5, mark]]);
-      },
-    });
-    paper.addEventListener('pointerenter', () => { hot = true; a.draw(); });
-    paper.addEventListener('pointerleave', () => { hot = false; a.draw(); });
+    navigator.clipboard?.writeText(hex).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); }, () => {});
   });
 })();
 
 /* ---- footer v6 ---- */
-/* Footer, direction 6: under the links, the wordmark set huge in characters and cropped by the page's edge; a faint band
-   of light crosses it slowly. */
+/* Footer, direction 6.
+   The closing panel: the Tacit mark set in characters as a dial (the ring, a crown of fine ticks, the orange t);
+   a soft light turns around it once every 18 seconds, like a key turning. Its own zone, never behind the words.
+   Runs only while shown and on screen; one still frame under prefers-reduced-motion.
+   Under the links, the wordmark huge in faint characters, cropped by the page's edge, still. */
 (() => {
-  const D = window.TacitD6;
   const root = document.querySelector('#footer > .v[data-v="6"]');
-  if (!D || !root) return;
-  D.art(root.querySelector('.f6-word'), (x, W, H, t) => {
-    let fs = Math.min(W * 0.4, H * 1.3);
-    x.font = `700 ${fs}px "Schibsted Grotesk", sans-serif`;
+  if (!root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prop = (el, n, fb) => getComputedStyle(el).getPropertyValue(n).trim() || fb;
+  const FONT = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  const RAMP = '-~=+*x%#@';
+
+  /* distance from p to a segment, in logo units (the logo is 32 units wide) */
+  function seg(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const h = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+    const ex = px - ax - dx * h, ey = py - ay - dy * h;
+    return Math.sqrt(ex * ex + ey * ey);
+  }
+  /* the t as a polyline: the stem, its curl (a quadratic sampled), and the bar */
+  const STEM = [[17.5, 7], [13, 22.5]];
+  for (let i = 1; i <= 8; i++) { const u = i / 8, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u; STEM.push([a * 13 + b * 13 + c * 18, a * 22.5 + b * 25 + c * 24]); }
+  function tee(x, y) {
+    let d = seg(x, y, 10, 11, 21, 11) - 1.2;
+    for (let i = 0; i < STEM.length - 1; i++) d = Math.min(d, seg(x, y, STEM[i][0], STEM[i][1], STEM[i + 1][0], STEM[i + 1][1]) - 1.4);
+    return d;
+  }
+  const cover = (d, aa) => Math.max(0, Math.min(1, 0.5 - d / aa));
+
+  function dial(host) {
+    const cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    host.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, m = null, cells = [], raf = 0, on = false, t = 0, last = 0, acc = 0, col = null;
+
+    function colors() { col = { base: prop(host, '--ink-3', '#86878D'), ink: prop(host, '--ink', '#E4E4E1'), sig: prop(host, '--signal', '#F7931A') }; }
+    function build() {
+      const r = host.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const size = W < 420 ? 10 : 11;
+      const c = document.createElement('canvas').getContext('2d');
+      c.font = FONT(size);
+      m = { w: c.measureText('M').width || size * 0.6, h: Math.round(size * 1.32), size };
+      const cols = Math.floor(W / m.w), rows = Math.floor(H / m.h);
+      const ox = (W - cols * m.w) / 2, oy = (H - rows * m.h) / 2;
+      const D = Math.min(W, H) * 0.96;            /* the dial's outer diameter in px */
+      const s = D / 36;                            /* px per logo unit: ring r 13, marks out to r 17.4 */
+      const cx = W / 2, cy = H / 2, aa = Math.max(m.w, m.h) / s * 0.9;
+      cells = [];
+      for (let r2 = 0; r2 < rows; r2++) for (let q = 0; q < cols; q++) {
+        const px = ox + (q + 0.5) * m.w, py = oy + (r2 + 0.5) * m.h;
+        const x = (px - cx) / s + 16, y = (py - cy) / s + 16;
+        const dx = x - 16, dy = y - 16, rr = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx);
+        const kt = cover(tee(x, y), aa);
+        if (kt > 0.25) { cells.push({ x: ox + q * m.w, y: oy + r2 * m.h, k: 2, v: kt, a: ang }); continue; }
+        const kr = cover(Math.abs(rr - 13) - 0.95, aa);
+        if (kr > 0.18) { cells.push({ x: ox + q * m.w, y: oy + r2 * m.h, k: 1, v: kr, a: ang }); continue; }
+      }
+      /* twelve marks outside the ring, like the hours of a dial, one cell each */
+      for (let i = 0; i < 12; i++) {
+        const ang = -Math.PI / 2 + i * Math.PI / 6, o = ((ang % Math.PI) + Math.PI) % Math.PI;
+        const ch = o < Math.PI / 8 || o > Math.PI * 7 / 8 ? '-' : o < Math.PI * 3 / 8 ? '\\' : o < Math.PI * 5 / 8 ? '|' : '/';
+        const seen = new Set();
+        for (const rr of [16.5]) {
+          const q = Math.floor((cx + Math.cos(ang) * rr * s - ox) / m.w), r2 = Math.floor((cy + Math.sin(ang) * rr * s - oy) / m.h);
+          if (q < 0 || r2 < 0 || q >= cols || r2 >= rows || seen.has(q + ',' + r2)) continue;
+          seen.add(q + ',' + r2);
+          cells.push({ x: ox + q * m.w, y: oy + r2 * m.h, k: 0, v: i % 3 === 0 ? 0.85 : 0.6, a: ang, ch });
+        }
+      }
+      return true;
+    }
+    function frame() {
+      if (!W) return;
+      if (!col) colors();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = FONT(m.size);
+      ctx.textBaseline = 'top';
+      const lit = reduce ? -2.3 : -Math.PI / 2 + t * (Math.PI * 2 / 18);
+      const B = [[], [], [], [], [], []];                /* buckets: base low/mid/high, ink, t soft, t full */
+      for (const c of cells) {
+        let d = Math.abs(c.a - lit) % (Math.PI * 2); if (d > Math.PI) d = Math.PI * 2 - d;
+        const light = Math.exp(-(d * d) / 0.5);
+        if (c.k === 2) { B[c.v > 0.7 ? 5 : 4].push(c.x, c.y, c.v > 0.7 ? 'x' : '+'); continue; }
+        const v = c.v * (c.k === 1 ? 0.42 + 0.58 * light : 0.3 + 0.7 * light);
+        const ch = c.ch || RAMP[Math.min(RAMP.length - 1, Math.max(0, Math.round(v * (RAMP.length - 1))))];
+        B[light > 0.72 && c.k === 1 ? 3 : v < 0.38 ? 0 : v < 0.6 ? 1 : 2].push(c.x, c.y, ch);
+      }
+      const spec = [[col.base, 0.32], [col.base, 0.55], [col.base, 0.85], [col.ink, 0.8], [col.sig, 0.45], [col.sig, 0.9]];
+      B.forEach((arr, i) => {
+        if (!arr.length) return;
+        ctx.fillStyle = spec[i][0]; ctx.globalAlpha = spec[i][1];
+        for (let j = 0; j < arr.length; j += 3) ctx.fillText(arr[j + 2], arr[j], arr[j + 1]);
+      });
+      ctx.globalAlpha = 1;
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; acc += dt;
+      if (acc < 1 / 20) return;
+      t += acc; acc = 0; frame();
+    }
+    const visible = () => on && host.offsetParent !== null && !document.hidden;
+    function start() {
+      if (raf || !visible()) return;
+      if (!W && !build()) return;
+      frame();
+      if (!reduce) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    function stop() { cancelAnimationFrame(raf); raf = 0; }
+    new ResizeObserver(() => { if (host.offsetParent !== null && build()) frame(); }).observe(host);
+    new IntersectionObserver((es) => { on = es[0].isIntersecting; on ? start() : stop(); }, { rootMargin: '60px' }).observe(host);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    document.addEventListener('tacit:show', () => { stop(); requestAnimationFrame(() => { if (host.offsetParent !== null) { colors(); if (build()) frame(); start(); } }); });
+    document.addEventListener('tacit:theme', () => { colors(); frame(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (host.offsetParent !== null && build()) frame(); });
+  }
+  dial(root.querySelector('.f6-dial'));
+
+  /* the wordmark, still: drawn once per size and turned into faint characters */
+  const D = window.TacitD6;
+  if (D) D.art(root.querySelector('.f6-word'), (x, W, H) => {
+    const set = (f) => { x.font = `700 ${f}px "Schibsted Grotesk", sans-serif`; return x.measureText('tacit').width; };
+    if ('letterSpacing' in x) x.letterSpacing = '-0.04em';
     x.textBaseline = 'alphabetic';
-    if ('letterSpacing' in x) x.letterSpacing = '-0.03em';
-    const word = 'tacit';
-    let w = x.measureText(word).width;
-    if (w > W * 0.96) { fs *= (W * 0.96) / w; x.font = `700 ${fs}px "Schibsted Grotesk", sans-serif`; w = x.measureText(word).width; }
-    const y = H + fs * 0.08, x0 = (W - w) / 2;
-    const g = x.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, 'rgba(240,240,237,.8)'); g.addColorStop(1, 'rgba(240,240,237,.35)');
-    x.fillStyle = g;
-    x.fillText(word, x0, y);
-    /* a band of light crosses the letters slowly, so the glyphs shift density as it passes */
-    x.globalCompositeOperation = 'source-atop';
-    const bx = ((t * 24) % (W + 600)) - 300;
-    const l = x.createLinearGradient(bx - 220, 0, bx + 220, 0);
-    l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(0.5, 'rgba(255,255,255,.25)'); l.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = l; x.fillRect(0, 0, W, H);
-    x.globalCompositeOperation = 'source-over';
-  }, { size: 11, k: 2 });
+    let fs = 100; const w = set(fs) ; fs = fs * (W * 0.92) / w; const w2 = set(fs);
+    x.fillStyle = 'rgba(240,240,237,.32)';
+    x.fillText('tacit', (W - w2) / 2, H * 0.1 + fs * 0.74);
+  }, { size: 11, k: 2, still: true });
+})();
+
+/* ---- footer v7 ---- */
+/* Footer, direction 7.
+   The banner's right side: the Tacit mark in characters, a soft band of light crossing it slowly from upper left,
+   then resting before the next pass. Runs only while shown and on screen; one still frame under reduced motion. */
+(() => {
+  const root = document.querySelector('#footer > .v[data-v="7"]');
+  if (!root) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prop = (el, n, fb) => getComputedStyle(el).getPropertyValue(n).trim() || fb;
+  const FONT = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  const RAMP = '-~=+*x%#@';
+
+  /* distance from p to a segment, in logo units (the logo is 32 units wide) */
+  function seg(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const h = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+    const ex = px - ax - dx * h, ey = py - ay - dy * h;
+    return Math.sqrt(ex * ex + ey * ey);
+  }
+  /* the t as a polyline: the stem, its curl (a quadratic sampled), and the bar */
+  const STEM = [[17.5, 7], [13, 22.5]];
+  for (let i = 1; i <= 8; i++) { const u = i / 8, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u; STEM.push([a * 13 + b * 13 + c * 18, a * 22.5 + b * 25 + c * 24]); }
+  function tee(x, y) {
+    let d = seg(x, y, 10, 11, 21, 11) - 1.2;
+    for (let i = 0; i < STEM.length - 1; i++) d = Math.min(d, seg(x, y, STEM[i][0], STEM[i][1], STEM[i + 1][0], STEM[i + 1][1]) - 1.4);
+    return d;
+  }
+  const cover = (d, aa) => Math.max(0, Math.min(1, 0.5 - d / aa));
+
+  function dial(host) {
+    const cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    host.appendChild(cv);
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, m = null, cells = [], raf = 0, on = false, t = 0, last = 0, acc = 0, col = null;
+
+    function colors() { col = { base: prop(host, '--ink-3', '#86878D'), ink: prop(host, '--ink', '#E4E4E1'), sig: prop(host, '--signal', '#F7931A') }; }
+    function build() {
+      const r = host.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const size = W < 420 ? 10 : 11;
+      const c = document.createElement('canvas').getContext('2d');
+      c.font = FONT(size);
+      m = { w: c.measureText('M').width || size * 0.6, h: Math.round(size * 1.32), size };
+      const cols = Math.floor(W / m.w), rows = Math.floor(H / m.h);
+      const ox = (W - cols * m.w) / 2, oy = (H - rows * m.h) / 2;
+      const s = Math.min(W, H) * 0.8 / 28;        /* px per logo unit: the ring (r 13) fills 80% of the short side */
+      const cx = W / 2, cy = H / 2, aa = Math.max(m.w, m.h) / s * 0.9;
+      cells = [];
+      for (let r2 = 0; r2 < rows; r2++) for (let q = 0; q < cols; q++) {
+        const px = ox + (q + 0.5) * m.w, py = oy + (r2 + 0.5) * m.h;
+        const x = (px - cx) / s + 16, y = (py - cy) / s + 16;
+        const dx = x - 16, dy = y - 16, rr = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx);
+        const kt = cover(tee(x, y), aa);
+        if (kt > 0.25) { cells.push({ x: ox + q * m.w, y: oy + r2 * m.h, k: 2, v: kt, a: dx * 0.8 + dy * 0.6 }); continue; }
+        const kr = cover(Math.abs(rr - 13) - 0.95, aa);
+        if (kr > 0.18) { cells.push({ x: ox + q * m.w, y: oy + r2 * m.h, k: 1, v: kr, a: dx * 0.8 + dy * 0.6 }); continue; }
+      }
+      return true;
+    }
+    function frame() {
+      if (!W) return;
+      if (!col) colors();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = FONT(m.size);
+      ctx.textBaseline = 'top';
+      const lit = reduce ? -6 : -30 + ((t * 2.4 + 18) % 60);   /* a band crossing every 25 s, with a rest between passes */
+      const B = [[], [], [], [], [], []];                /* buckets: base low/mid/high, ink, t soft, t full */
+      for (const c of cells) {
+        const d = c.a - lit, light = Math.exp(-(d * d) / 22);
+        if (c.k === 2) { B[c.v > 0.7 ? 5 : 4].push(c.x, c.y, c.v > 0.7 ? 'x' : '+'); continue; }
+        const v = c.v * (0.42 + 0.58 * light);
+        const ch = RAMP[Math.min(RAMP.length - 1, Math.max(0, Math.round(v * (RAMP.length - 1))))];
+        B[light > 0.72 && c.k === 1 ? 3 : v < 0.38 ? 0 : v < 0.6 ? 1 : 2].push(c.x, c.y, ch);
+      }
+      const spec = [[col.base, 0.32], [col.base, 0.55], [col.base, 0.85], [col.ink, 0.8], [col.sig, 0.45], [col.sig, 0.9]];
+      B.forEach((arr, i) => {
+        if (!arr.length) return;
+        ctx.fillStyle = spec[i][0]; ctx.globalAlpha = spec[i][1];
+        for (let j = 0; j < arr.length; j += 3) ctx.fillText(arr[j + 2], arr[j], arr[j + 1]);
+      });
+      ctx.globalAlpha = 1;
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; acc += dt;
+      if (acc < 1 / 20) return;
+      t += acc; acc = 0; frame();
+    }
+    const visible = () => on && host.offsetParent !== null && !document.hidden;
+    function start() {
+      if (raf || !visible()) return;
+      if (!W && !build()) return;
+      frame();
+      if (!reduce) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }
+    function stop() { cancelAnimationFrame(raf); raf = 0; }
+    new ResizeObserver(() => { if (host.offsetParent !== null && build()) frame(); }).observe(host);
+    new IntersectionObserver((es) => { on = es[0].isIntersecting; on ? start() : stop(); }, { rootMargin: '60px' }).observe(host);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    document.addEventListener('tacit:show', () => { stop(); requestAnimationFrame(() => { if (host.offsetParent !== null) { colors(); if (build()) frame(); start(); } }); });
+    document.addEventListener('tacit:theme', () => { colors(); frame(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (host.offsetParent !== null && build()) frame(); });
+  }
+  dial(root.querySelector('.z7f-art'));
 })();

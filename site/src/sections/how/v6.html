@@ -1,25 +1,27 @@
 <div class="v" data-v="6" data-tone="paper">
-  <div class="wrap d6-z w6">
-    <header class="d6-head w6-head">
-      <h2 class="h2">How a note crosses chains</h2>
-      <p class="lead">The same note lives on both chains and moves by proof, never by custody.</p>
+  <div class="wrap d6-z h6">
+    <header class="d6-head h6-head">
+      <h2 class="h2">One note on two chains</h2>
+      <p class="lead">A proof moves it across, and nobody holds it in between.</p>
     </header>
 
-    <div class="d6-panel d6-night w6-panel" data-tone="night">
-      <div class="w6-copy">
-        <div class="w6-steps" role="tablist" aria-label="The note's way">
-          <button type="button" role="tab" id="w6-t-a" aria-controls="w6-p-a">On Bitcoin</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-a" aria-labelledby="w6-t-a"><p class="body">Your note sits on Bitcoin with its amount sealed.</p></div>
-          <button type="button" role="tab" id="w6-t-b" aria-controls="w6-p-b">Across</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-b" aria-labelledby="w6-t-b" hidden><p class="body">A zero-knowledge proof carries it to Ethereum.</p></div>
-          <button type="button" role="tab" id="w6-t-c" aria-controls="w6-p-c">On Ethereum</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-c" aria-labelledby="w6-t-c" hidden><p class="body">You swap, borrow, farm or pay, without gas.</p></div>
-          <button type="button" role="tab" id="w6-t-d" aria-controls="w6-p-d">Back</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-d" aria-labelledby="w6-t-d" hidden><p class="body">A proof of the pool brings it home to Bitcoin.</p></div>
+    <div class="d6-panel d6-night h6-panel" data-tone="night">
+      <div class="h6-half h6-btc" aria-hidden="true"></div>
+      <div class="h6-half h6-eth" aria-hidden="true"></div>
+
+      <div class="box h6-note">
+        <div class="fld priv h6-fld">
+          <span class="seal h6-seal" role="img" aria-label="Sealed amount"></span>
+          <span class="ab static h6-ab"><img class="tk" src="assets/tokens/tac.svg" alt=""><b>TAC</b></span>
         </div>
-        <a class="btn btn-line" href="docs/">Read the docs</a>
+        <dl class="rows h6-rows"><div><dt>Note</dt><dd class="n">03f1 8c2e 7a90 &hellip; 4be6</dd></div></dl>
       </div>
-      <div class="d6-art w6-art" aria-hidden="true"></div>
+
+      <div class="h6-foot">
+        <span class="h6-chain"><img src="assets/tokens/btc.svg" alt="" width="20" height="20">Bitcoin</span>
+        <span class="h6-line" aria-hidden="true"><i class="h6-mark"></i></span>
+        <span class="h6-chain">Ethereum<img src="assets/tokens/eth.svg" alt="" width="20" height="20"></span>
+      </div>
     </div>
   </div>
 </div>

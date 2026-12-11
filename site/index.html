@@ -11,10 +11,10 @@
 <meta name="robots" content="noindex">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('tacit-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/tokens.css?v=1797000751">
-<link rel="stylesheet" href="assets/sections.css?v=1797000751">
-<link rel="stylesheet" href="assets/app.css?v=1797000751">
-<link rel="stylesheet" href="assets/pages.css?v=1797000751">
+<link rel="stylesheet" href="assets/tokens.css?v=1797002263">
+<link rel="stylesheet" href="assets/sections.css?v=1797002263">
+<link rel="stylesheet" href="assets/app.css?v=1797002263">
+<link rel="stylesheet" href="assets/pages.css?v=1797002263">
 </head>
 <body>
 <header class="nav" data-tone="paper">
@@ -39,8 +39,8 @@
   <div class="wrap d6-z h6">
     <div class="d6-panel h6-panel">
       <div class="h6-copy">
-        <h1 class="h6-t">Private finance on Bitcoin and Ethereum</h1>
-        <p class="lead h6-lead">Send, trade and borrow with the amounts sealed.</p>
+        <h1 class="h6-t">Private finance</h1>
+        <p class="lead h6-lead">Send, trade and borrow on Bitcoin &amp; Ethereum with the amounts sealed.</p>
         <div class="ctas"><a class="btn btn-signal btn-lg" href="#/swap">Open app</a><a class="btn btn-line btn-lg" href="docs/">Read the docs</a></div>
       </div>
       <div class="d6-art h6-art" aria-hidden="true"></div>
@@ -55,8 +55,8 @@
       <div class="z7h-art" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
 
       <div class="z7h-copy">
-        <h1 class="z7h-title">Private finance on Bitcoin and Ethereum</h1>
-        <p class="lead z7h-lead">Hold, send, trade and borrow with your amounts sealed.</p>
+        <h1 class="z7h-title">Private finance</h1>
+        <p class="lead z7h-lead">Hold, send, trade and borrow on Bitcoin &amp; Ethereum with your amounts sealed.</p>
         <div class="z7h-ctas"><a class="btn btn-signal btn-lg" href="#/swap">Open app</a><a class="btn btn-line btn-lg" href="docs/">Read the docs</a></div>
       </div>
     </div>
@@ -74,92 +74,60 @@
       <p class="lead">One ID for every action, on Bitcoin and on Ethereum.</p>
     </header>
 
-    <div class="d6-panel a6-panel">
-      <div class="a6-tabs" role="tablist" aria-label="Actions">
-        <button type="button" role="tab" id="a6-t-shield" aria-controls="a6-p-shield">Shield</button>
-        <button type="button" role="tab" id="a6-t-swap" aria-controls="a6-p-swap">Swap</button>
-        <button type="button" role="tab" id="a6-t-send" aria-controls="a6-p-send">Send</button>
-        <button type="button" role="tab" id="a6-t-bridge" aria-controls="a6-p-bridge">Bridge</button>
-        <button type="button" role="tab" id="a6-t-borrow" aria-controls="a6-p-borrow">Borrow</button>
-      </div>
-
-      <div class="a6-body">
-        <div class="a6-p" role="tabpanel" id="a6-p-shield" aria-labelledby="a6-t-shield">
-          <div class="a6-copy">
-            <p class="a6-q">Move ETH into the private pool, one for one.</p>
-            <dl class="rows a6-rows">
-              <div><dt>You hold</dt><dd>tETH</dd></div>
-              <div><dt>Network fee</dt><dd>Paid by a relay</dd></div>
-            </dl>
-            <a class="btn btn-ink" href="#/shield">Open Shield</a>
-          </div>
-          <div class="a6-media">
-            <div class="fld priv"><div class="fld-row"><span class="a6-amt"><span class="seal" style="--w:5ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/teth.svg" width="32" height="32" alt=""><span class="ab-t"><b>tETH</b></span></span></div></div>
-          </div>
+    <div class="a6-list">
+      <article class="a6-row" data-g="lock">
+        <div class="d6-panel d6-night d6-art a6-tile" aria-hidden="true"></div>
+        <div class="a6-copy">
+          <h3 class="h3">Shield</h3>
+          <p class="a6-q">Move ETH or tokens into the private pool, one for one.</p>
+          <a class="a6-go" href="#/shield">Open Shield</a>
         </div>
+      </article>
 
-        <div class="a6-p" role="tabpanel" id="a6-p-swap" aria-labelledby="a6-t-swap" hidden>
-          <div class="a6-copy">
-            <p class="a6-q">Trade inside the pool. The reserves are public, your size is not.</p>
-            <dl class="rows a6-rows">
-              <div><dt>Route</dt><dd>Up to four pools</dd></div>
-              <div><dt>Price</dt><dd>One per batch</dd></div>
-              <div><dt>Trade size</dt><dd>Hidden</dd></div>
-            </dl>
-            <a class="btn btn-ink" href="#/swap">Open Swap</a>
-          </div>
-          <div class="a6-media">
-            <div class="fld priv"><div class="fld-row"><span class="a6-amt"><span class="seal" style="--w:7ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/tac.svg" width="32" height="32" alt=""><span class="ab-t"><b>TAC</b></span></span></div></div>
-          </div>
+      <article class="a6-row is-flip" data-g="trade">
+        <div class="d6-panel d6-night d6-art a6-tile" aria-hidden="true"></div>
+        <div class="a6-copy">
+          <h3 class="h3">Swap</h3>
+          <p class="a6-q">Trade inside the pool. The reserves are public, your size is not.</p>
+          <a class="a6-go" href="#/swap">Open Swap</a>
         </div>
+      </article>
 
-        <div class="a6-p" role="tabpanel" id="a6-p-send" aria-labelledby="a6-t-send" hidden>
-          <div class="a6-copy">
-            <p class="a6-q">Pay a tacit1 ID or a one-time stealth key.</p>
-            <dl class="rows a6-rows">
-              <div><dt>Fee</dt><dd>About a cent</dd></div>
-              <div><dt>Lands</dt><dd>In about a minute</dd></div>
-            </dl>
-            <a class="btn btn-ink" href="#/portfolio">Open Portfolio</a>
-          </div>
-          <div class="a6-media">
-            <div class="fld priv"><div class="fld-row"><span class="a6-amt"><span class="seal" style="--w:5ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/tac.svg" width="32" height="32" alt=""><span class="ab-t"><b>TAC</b></span></span></div></div>
-          </div>
+      <article class="a6-row" data-g="pay">
+        <div class="d6-panel d6-night d6-art a6-tile" aria-hidden="true"></div>
+        <div class="a6-copy">
+          <h3 class="h3">Send</h3>
+          <p class="a6-q">Pay a tacit1 ID or a one-time stealth key.</p>
+          <a class="a6-go" href="#/portfolio">Open Send</a>
         </div>
+      </article>
 
-        <div class="a6-p" role="tabpanel" id="a6-p-bridge" aria-labelledby="a6-t-bridge" hidden>
-          <div class="a6-copy">
-            <p class="a6-q">Move a note between Bitcoin and Ethereum by proof.</p>
-            <dl class="rows a6-rows">
-              <div><dt>Signers</dt><dd>None</dd></div>
-              <div><dt>Confirmations</dt><dd>24</dd></div>
-            </dl>
-            <a class="btn btn-ink" href="#/bridge">Open Bridge</a>
-          </div>
-          <div class="a6-media">
-            <div class="pair a6-pair">
-              <span class="rp static"><span class="rp-v"><img src="assets/tokens/btc.svg" alt="">Bitcoin</span></span>
-              <span class="a6-ring" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
-              <span class="rp static"><span class="rp-v"><img src="assets/tokens/eth.svg" alt="">Ethereum</span></span>
-            </div>
-          </div>
+      <article class="a6-row is-flip" data-g="farm">
+        <div class="d6-panel d6-night d6-art a6-tile" aria-hidden="true"></div>
+        <div class="a6-copy">
+          <h3 class="h3">Earn</h3>
+          <p class="a6-q">Add liquidity to a farm and earn wTAC.</p>
+          <a class="a6-go" href="#/defi">Open Earn</a>
         </div>
+      </article>
 
-        <div class="a6-p" role="tabpanel" id="a6-p-borrow" aria-labelledby="a6-t-borrow" hidden>
-          <div class="a6-copy">
-            <p class="a6-q">Lock BTC at your own address and borrow cUSD against it.</p>
-            <dl class="rows a6-rows">
-              <div><dt>Mint at</dt><dd>150%</dd></div>
-              <div><dt>Liquidation at</dt><dd>130%</dd></div>
-              <div><dt>Repay</dt><dd>Any time</dd></div>
-            </dl>
-            <a class="btn btn-ink" href="#/borrow/btc">Open Borrow</a>
-          </div>
-          <div class="a6-media">
-            <div class="fld priv"><div class="fld-row"><span class="a6-amt"><span class="seal" style="--w:6ch"></span></span><span class="ab static"><img class="tk" src="assets/tokens/cusd.svg" width="32" height="32" alt=""><span class="ab-t"><b>cUSD</b></span></span></div></div>
-          </div>
+      <article class="a6-row" data-g="bridge">
+        <div class="d6-panel d6-night d6-art a6-tile" aria-hidden="true"></div>
+        <div class="a6-copy">
+          <h3 class="h3">Bridge</h3>
+          <p class="a6-q">Move a note between Bitcoin and Ethereum by proof.</p>
+          <a class="a6-go" href="#/bridge">Open Bridge</a>
         </div>
-      </div>
+      </article>
+
+      <article class="a6-row is-flip" data-g="borrow">
+        <div class="d6-panel d6-night d6-art a6-tile" aria-hidden="true"></div>
+        <div class="a6-copy">
+          <h3 class="h3">Borrow</h3>
+          <p class="a6-q">Lock BTC at your own address and borrow cUSD against it.</p>
+          <a class="a6-go" href="#/borrow/btc">Open Borrow</a>
+        </div>
+      </article>
     </div>
   </div>
 </div>
@@ -168,101 +136,70 @@
 <div class="v" data-v="7" data-name="Zama" data-tone="paper">
   <div class="z7-plain is-wide z7a">
     <div class="z7-sh">
-      <h2 class="h2">What you can do with Tacit</h2>
+      <h2 class="h2">What you can do</h2>
       <p class="lead">One tacit1 ID across Bitcoin, Ethereum and the Tacit chain.</p>
     </div>
 
-    <div class="z7a-slider" aria-label="Actions">
-      <div class="z7a-ctl">
-        <div class="box-tabs z7a-tabs" role="tablist" aria-label="Pick an action">
-          <a href="#actions" role="tab" data-i="0" aria-current="true">Shield</a>
-          <a href="#actions" role="tab" data-i="1">Swap</a>
-          <a href="#actions" role="tab" data-i="2">Send</a>
-          <a href="#actions" role="tab" data-i="3">Earn</a>
-          <a href="#actions" role="tab" data-i="4">Bridge</a>
-          <a href="#actions" role="tab" data-i="5">Borrow</a>
+    <div class="z7a-list">
+      <article class="z7-panel z7a-row" data-g="lock">
+        <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+        <div class="z7a-text">
+          <h3 class="h3">Shield</h3>
+          <p class="body">Move ETH or tokens into the private pool.</p>
+          <dl class="z7a-fact"><dt>Gas</dt><dd>None</dd></dl>
+          <a class="z7-link z7a-go" href="#/shield">Open Shield</a>
         </div>
-      </div>
+      </article>
 
-      <div class="z7a-track">
-        <article class="z7-panel z7a-slide" data-g="lock" role="tabpanel" aria-label="Shield">
-          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-          <div class="z7a-text">
-            <h3 class="h3">Shield</h3>
-            <p class="body">Move ETH or tokens into the private pool.</p>
-            <a class="btn btn-ink z7a-go" href="#/shield">Open Shield</a>
-          </div>
-          <dl class="rows z7a-rows">
-            <div><dt>You hold</dt><dd>tETH, sealed</dd></div>
-            <div><dt>Gas</dt><dd>None</dd></div>
-          </dl>
-        </article>
+      <article class="z7-panel z7a-row is-flip" data-g="trade">
+        <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+        <div class="z7a-text">
+          <h3 class="h3">Swap</h3>
+          <p class="body">Trade inside the pool without showing your size.</p>
+          <dl class="z7a-fact"><dt>Routes</dt><dd>Up to four pools</dd></dl>
+          <a class="z7-link z7a-go" href="#/swap">Open Swap</a>
+        </div>
+      </article>
 
-        <article class="z7-panel z7a-slide" data-g="trade" role="tabpanel" aria-label="Swap">
-          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-          <div class="z7a-text">
-            <h3 class="h3">Swap</h3>
-            <p class="body">Trade inside the pool without showing your size.</p>
-            <a class="btn btn-ink z7a-go" href="#/swap">Open Swap</a>
-          </div>
-          <dl class="rows z7a-rows">
-            <div><dt>Routes</dt><dd>Up to four pools</dd></div>
-            <div><dt>Your size</dt><dd><span class="seal live" style="--w:7ch"></span></dd></div>
-          </dl>
-        </article>
+      <article class="z7-panel z7a-row" data-g="pay">
+        <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+        <div class="z7a-text">
+          <h3 class="h3">Send</h3>
+          <p class="body">Pay a tacit1 ID or a one-time stealth key.</p>
+          <dl class="z7a-fact"><dt>Fee</dt><dd>About a cent</dd></dl>
+          <a class="z7-link z7a-go" href="#/portfolio">Open Send</a>
+        </div>
+      </article>
 
-        <article class="z7-panel z7a-slide" data-g="pay" role="tabpanel" aria-label="Send">
-          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-          <div class="z7a-text">
-            <h3 class="h3">Send</h3>
-            <p class="body">Pay a tacit1 ID or a one-time stealth key.</p>
-            <a class="btn btn-ink z7a-go" href="#/portfolio">Open Send</a>
-          </div>
-          <dl class="rows z7a-rows">
-            <div><dt>Fee</dt><dd>About a cent</dd></div>
-            <div><dt>Lands in</dt><dd>About a minute</dd></div>
-          </dl>
-        </article>
+      <article class="z7-panel z7a-row is-flip" data-g="farm">
+        <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+        <div class="z7a-text">
+          <h3 class="h3">Earn</h3>
+          <p class="body">Add liquidity to a farm and earn wTAC.</p>
+          <dl class="z7a-fact"><dt>Lock</dt><dd>None</dd></dl>
+          <a class="z7-link z7a-go" href="#/defi">Open Earn</a>
+        </div>
+      </article>
 
-        <article class="z7-panel z7a-slide" data-g="farm" role="tabpanel" aria-label="Earn">
-          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-          <div class="z7a-text">
-            <h3 class="h3">Earn</h3>
-            <p class="body">Add liquidity to a farm and earn wTAC every second.</p>
-            <a class="btn btn-ink z7a-go" href="#/defi">Open Earn</a>
-          </div>
-          <dl class="rows z7a-rows">
-            <div><dt>Lock</dt><dd>None</dd></div>
-            <div><dt>Your position</dt><dd><span class="seal live" style="--w:7ch"></span></dd></div>
-          </dl>
-        </article>
+      <article class="z7-panel z7a-row" data-g="bridge">
+        <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+        <div class="z7a-text">
+          <h3 class="h3">Bridge</h3>
+          <p class="body">Move a note between Bitcoin and Ethereum by proof.</p>
+          <dl class="z7a-fact"><dt>Multisig</dt><dd>None</dd></dl>
+          <a class="z7-link z7a-go" href="#/bridge">Open Bridge</a>
+        </div>
+      </article>
 
-        <article class="z7-panel z7a-slide" data-g="bridge" role="tabpanel" aria-label="Bridge">
-          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-          <div class="z7a-text">
-            <h3 class="h3">Bridge</h3>
-            <p class="body">Move a note between Bitcoin and Ethereum by proof.</p>
-            <a class="btn btn-ink z7a-go" href="#/bridge">Open Bridge</a>
-          </div>
-          <dl class="rows z7a-rows">
-            <div><dt>To Ethereum</dt><dd>After 24 confirmations</dd></div>
-            <div><dt>Multisig</dt><dd>None</dd></div>
-          </dl>
-        </article>
-
-        <article class="z7-panel z7a-slide" data-g="borrow" role="tabpanel" aria-label="Borrow">
-          <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-          <div class="z7a-text">
-            <h3 class="h3">Borrow</h3>
-            <p class="body">Borrow cUSD against BTC locked at your own address.</p>
-            <a class="btn btn-ink z7a-go" href="#/borrow/btc">Open Borrow</a>
-          </div>
-          <dl class="rows z7a-rows">
-            <div><dt>Mint</dt><dd>At 150%</dd></div>
-            <div><dt>Liquidation</dt><dd>At 130%</dd></div>
-          </dl>
-        </article>
-      </div>
+      <article class="z7-panel z7a-row is-flip" data-g="borrow">
+        <div class="z7a-media" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
+        <div class="z7a-text">
+          <h3 class="h3">Borrow</h3>
+          <p class="body">Borrow cUSD against BTC locked at your own address.</p>
+          <dl class="z7a-fact"><dt>Mint</dt><dd>At 150%</dd></dl>
+          <a class="z7-link z7a-go" href="#/borrow/btc">Open Borrow</a>
+        </div>
+      </article>
     </div>
   </div>
 </div>
@@ -448,52 +385,66 @@
 <section class="sec" id="how" data-section="how" data-label="How it works" data-default="7">
 <!-- how v6 -->
 <div class="v" data-v="6" data-name="Arcium" data-tone="paper">
-  <div class="wrap d6-z w6">
-    <header class="d6-head w6-head">
-      <h2 class="h2">How a note crosses chains</h2>
-      <p class="lead">The same note lives on both chains and moves by proof, never by custody.</p>
+  <div class="wrap d6-z h6">
+    <header class="d6-head h6-head">
+      <h2 class="h2">One note on two chains</h2>
+      <p class="lead">A proof moves it across, and nobody holds it in between.</p>
     </header>
 
-    <div class="d6-panel d6-night w6-panel" data-tone="night">
-      <div class="w6-copy">
-        <div class="w6-steps" role="tablist" aria-label="The note's way">
-          <button type="button" role="tab" id="w6-t-a" aria-controls="w6-p-a">On Bitcoin</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-a" aria-labelledby="w6-t-a"><p class="body">Your note sits on Bitcoin with its amount sealed.</p></div>
-          <button type="button" role="tab" id="w6-t-b" aria-controls="w6-p-b">Across</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-b" aria-labelledby="w6-t-b" hidden><p class="body">A zero-knowledge proof carries it to Ethereum.</p></div>
-          <button type="button" role="tab" id="w6-t-c" aria-controls="w6-p-c">On Ethereum</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-c" aria-labelledby="w6-t-c" hidden><p class="body">You swap, borrow, farm or pay, without gas.</p></div>
-          <button type="button" role="tab" id="w6-t-d" aria-controls="w6-p-d">Back</button>
-          <div class="w6-p" role="tabpanel" id="w6-p-d" aria-labelledby="w6-t-d" hidden><p class="body">A proof of the pool brings it home to Bitcoin.</p></div>
+    <div class="d6-panel d6-night h6-panel" data-tone="night">
+      <div class="h6-half h6-btc" aria-hidden="true"></div>
+      <div class="h6-half h6-eth" aria-hidden="true"></div>
+
+      <div class="box h6-note">
+        <div class="fld priv h6-fld">
+          <span class="seal h6-seal" role="img" aria-label="Sealed amount"></span>
+          <span class="ab static h6-ab"><img class="tk" src="assets/tokens/tac.svg" alt=""><b>TAC</b></span>
         </div>
-        <a class="btn btn-line" href="docs/">Read the docs</a>
+        <dl class="rows h6-rows"><div><dt>Note</dt><dd class="n">03f1 8c2e 7a90 &hellip; 4be6</dd></div></dl>
       </div>
-      <div class="d6-art w6-art" aria-hidden="true"></div>
+
+      <div class="h6-foot">
+        <span class="h6-chain"><img src="assets/tokens/btc.svg" alt="" width="20" height="20">Bitcoin</span>
+        <span class="h6-line" aria-hidden="true"><i class="h6-mark"></i></span>
+        <span class="h6-chain">Ethereum<img src="assets/tokens/eth.svg" alt="" width="20" height="20"></span>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- how v7 -->
 <div class="v" data-v="7" data-name="Zama" data-tone="paper">
-  <div class="z7-plain z7w">
-    <div class="z7-sh">
-      <h2 class="h2">One note, two chains</h2>
-      <p class="lead">The same note lives on both chains and moves by proof, never by custody.</p>
+  <div class="z7-plain h7">
+    <div class="z7-sh h7-sh">
+      <h2 class="h2">The same note on both chains</h2>
+      <p class="lead">A proof moves it across, and nobody holds it in between.</p>
     </div>
 
-    <figure class="z7w-fig">
-      <div class="z7w-scene" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-    </figure>
-
-    <div class="z7w-steps">
-      <div class="box-tabs" role="tablist" aria-label="The note's way">
-        <a href="#how" role="tab" aria-current="true" aria-selected="true">On Bitcoin</a>
-        <a href="#how" role="tab" aria-selected="false">Across</a>
-        <a href="#how" role="tab" aria-selected="false">On Ethereum</a>
-        <a href="#how" role="tab" aria-selected="false">Back</a>
+    <figure class="h7-fig">
+      <div class="box h7-box">
+        <div class="h7-chain"><img src="assets/tokens/btc.svg" alt="" width="22" height="22">Bitcoin</div>
+        <div class="fld priv h7-fld">
+          <span class="seal h7-seal" role="img" aria-label="Sealed amount"></span>
+          <span class="ab static h7-ab"><img class="tk" src="assets/tokens/tac.svg" alt=""><b>TAC</b></span>
+        </div>
+        <dl class="rows h7-rows"><div><dt>Commitment</dt><dd>Identical on both chains</dd></div></dl>
       </div>
-      <p class="body z7w-say" aria-live="polite">Your note sits on Bitcoin with its amount sealed.</p>
-    </div>
+
+      <div class="h7-way" aria-hidden="true">
+        <span class="h7-l">Zero-knowledge proof</span>
+        <span class="h7-line"><i class="h7-mark"></i></span>
+        <span class="h7-l">No custodian</span>
+      </div>
+
+      <div class="box h7-box">
+        <div class="h7-chain"><img src="assets/tokens/eth.svg" alt="" width="22" height="22">Ethereum</div>
+        <div class="fld priv h7-fld">
+          <span class="seal h7-seal" role="img" aria-label="Sealed amount"></span>
+          <span class="ab static h7-ab"><img class="tk" src="assets/tokens/tac.svg" alt=""><b>TAC</b></span>
+        </div>
+        <dl class="rows h7-rows"><div><dt>Commitment</dt><dd>Identical on both chains</dd></div></dl>
+      </div>
+    </figure>
   </div>
 </div>
 </section>
@@ -502,58 +453,40 @@
 <section class="sec" id="verify" data-section="verify" data-label="Verify" data-default="7">
 <!-- verify v6 -->
 <div class="v" data-v="6" data-name="Arcium" data-tone="paper">
-  <div class="wrap d6-z c6">
-    <header class="d6-head c6-head">
-      <h2 class="h2">Check it yourself</h2>
-      <p class="lead">Pick a contract, copy its address and read it on Etherscan.</p>
+  <div class="wrap d6-z a6v">
+    <header class="d6-head a6v-head">
+      <h2 class="h2">Nobody can change the pool</h2>
+      <p class="lead">It has no admin key, no upgrade path and no bridge signer.</p>
     </header>
 
-    <div class="d6-panel c6-panel">
-      <div class="seg c6-seg" role="group" aria-label="Contract">
-        <button type="button" aria-pressed="true">Pool</button>
-        <button type="button" aria-pressed="false">TAC</button>
-        <button type="button" aria-pressed="false">EVM pool</button>
+    <div class="d6-panel d6-night a6v-panel">
+      <code class="a6v-hex" aria-label="0x000000000Ed1eabD231Be41d93b719056F7febFC"><span class="a6v-l"><i>0x000000000</i>Ed1eabD231</span><span class="a6v-l">Be41d93b719056F7febFC</span></code>
+      <div class="a6v-acts">
+        <button type="button" class="btn btn-ink" data-role="copy">Copy address</button>
+        <a class="btn btn-line" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Etherscan</a>
       </div>
-      <div class="fld c6-addr">
-        <div class="fld-top"><span class="fld-l" data-role="kind">ConfidentialPool</span><span class="c6-acts"><button type="button" class="lnk" data-role="copy">Copy</button><a class="lnk" data-role="scan" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Etherscan</a></span></div>
-        <code class="c6-hex" data-role="hex">0x000000000Ed1eabD231Be41d93b719056F7febFC</code>
-      </div>
-      <dl class="rows c6-rows" data-role="rows">
-        <div><dt>Proxy</dt><dd>None</dd></div>
-        <div><dt>Upgrade path</dt><dd>None</dd></div>
-        <div><dt>Admin key</dt><dd>None</dd></div>
-      </dl>
     </div>
   </div>
 </div>
 
 <!-- verify v7 -->
 <div class="v" data-v="7" data-name="Zama" data-tone="paper">
-  <div class="z7-frame">
-    <div class="z7-panel z7-night z7v">
-      <div class="z7-sh">
-        <h2 class="h2">Check it yourself</h2>
-        <p class="lead">Every address is public, so you can read the code without asking us.</p>
-      </div>
+  <div class="z7-plain l7">
+    <header class="z7-sh l7-sh">
+      <h2 class="h2">No one holds the keys</h2>
+      <p class="lead">The pool and bridge are immutable and public, so you can check this.</p>
+    </header>
 
-      <div class="box z7v-win">
-        <div class="box-head z7v-head">
-          <div class="box-tabs" role="tablist" aria-label="Contract">
-            <a href="#verify" role="tab" aria-current="true" aria-selected="true">Pool</a>
-            <a href="#verify" role="tab" aria-selected="false">TAC</a>
-            <a href="#verify" role="tab" aria-selected="false">EVM pool</a>
-          </div>
-        </div>
-        <div class="box-body">
-          <div class="z7v-code">
-            <div class="z7v-bar"><code class="z7v-hex" data-role="hex">0x000000000Ed1eabD231Be41d93b719056F7febFC</code><span class="z7v-acts"><button type="button" class="lnk" data-role="copy">Copy</button><a class="lnk" data-role="scan" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Etherscan</a></span></div>
-            <pre class="z7v-file" data-role="file"><code><b>proxy</b>          none
-<b>upgrade path</b>   none
-<b>admin key</b>      none</code></pre>
-          </div>
-        </div>
-      </div>
-    </div>
+    <dl class="l7-led">
+      <div><dt>Admin key</dt><dd><span>None</span></dd></div>
+      <div><dt>Upgrades</dt><dd><span>None</span></dd></div>
+      <div><dt>Bridge signers</dt><dd><span>None</span></dd></div>
+    </dl>
+
+    <p class="l7-addr">
+      <code class="l7-hex">0x000000000Ed1eabD231Be41d93b719056F7febFC</code>
+      <span class="l7-acts"><button type="button" class="l7-copy" data-role="copy">Copy</button><a class="z7-link" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Etherscan</a></span>
+    </p>
   </div>
 </div>
 </section>
@@ -565,29 +498,52 @@
   <div class="wrap d6-z b6">
     <header class="d6-head">
       <h2 class="h2">Read the papers</h2>
-      <p class="lead">The design, the protocol and how to build on it, all in the open.</p>
+      <p class="lead">The design, the protocol and every review, in the open.</p>
     </header>
 
-    <div class="b6-row">
-      <a class="b6-sheet" href="https://tacit.finance/tacit-v1" rel="noopener">
-        <span class="b6-cover" data-ascii="mark" data-ascii-size="9" data-ascii-scale=".62" aria-hidden="true"></span>
-        <span class="b6-body"><b>Whitepaper</b></span>
-      </a>
-      <a class="b6-sheet" href="https://tacit.finance/secret-sats" rel="noopener">
-        <span class="b6-cover" data-ascii="hatch" data-ascii-size="10" data-ascii-fade="none" aria-hidden="true"></span>
-        <span class="b6-body"><b>Secret Sats</b></span>
-      </a>
-      <a class="b6-sheet" href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">
-        <span class="b6-cover" data-ascii="micro" data-ascii-size="10" data-ascii-fade="none" aria-hidden="true"></span>
-        <span class="b6-body"><b>Specification</b></span>
-      </a>
-      <a class="b6-sheet" href="https://github.com/src-company/tacit/blob/main/docs/BUILD-A-TACIT-DAPP.md" rel="noopener">
-        <span class="b6-cover" data-ascii="hatch" data-ascii-size="10" data-ascii-fade="none" aria-hidden="true"></span>
-        <span class="b6-body"><b>Build a dapp</b></span>
-      </a>
-    </div>
+    <ul class="b6-row" role="list">
+      <li><a class="b6-doc" href="https://tacit.finance/tacit-v1" rel="noopener" aria-label="Whitepaper: design and rationale">
+        <span class="b6-sheet" aria-hidden="true">
+          <span class="b6-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+          <span class="b6-title">Whitepaper</span>
+          <span class="b6-sub">Design and rationale</span>
+          <span class="b6-ln"><i style="--w:100%"></i><i style="--w:97%"></i><i style="--w:100%"></i><i style="--w:58%"></i></span>
+          <span class="b6-cols"><span class="b6-ln"><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:100%"></i><i style="--w:88%"></i><i style="--w:100%"></i><i style="--w:70%"></i><i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:64%"></i></span><span class="b6-ln"><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:82%"></i><i style="--w:100%"></i><i style="--w:93%"></i><i style="--w:100%"></i><i style="--w:48%"></i><i style="--w:100%"></i><i style="--w:97%"></i><i style="--w:100%"></i><i style="--w:90%"></i><i style="--w:76%"></i></span></span>
+        </span>
+      </a></li>
+      <li><a class="b6-doc" href="https://tacit.finance/secret-sats" rel="noopener" aria-label="Secret Sats: private payments on Bitcoin">
+        <span class="b6-sheet" aria-hidden="true">
+          <span class="b6-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+          <span class="b6-title">Secret Sats</span>
+          <span class="b6-sub">Private payments on Bitcoin</span>
+          <span class="b6-ln"><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:66%"></i></span>
+          <span class="b6-seal"><i style="--w:62%"></i></span>
+          <span class="b6-ln"><i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:84%"></i><i style="--w:100%"></i><i style="--w:52%"></i><i class="b6-gap"></i><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:100%"></i><i style="--w:98%"></i><i style="--w:100%"></i><i style="--w:72%"></i><i class="b6-gap"></i><i style="--w:100%"></i><i style="--w:60%"></i></span>
+        </span>
+      </a></li>
+      <li><a class="b6-doc" href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener" aria-label="Specification: the normative protocol">
+        <span class="b6-sheet" aria-hidden="true">
+          <span class="b6-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+          <span class="b6-title">Specification</span>
+          <span class="b6-sub">The normative protocol</span>
+          <span class="b6-ln"><b style="--w:42%"></b><i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:54%"></i></span>
+          <span class="b6-code b6-ln"><i style="--w:72%"></i><i style="--w:48%"></i><i style="--w:60%"></i><i style="--w:38%"></i></span>
+          <span class="b6-ln"><b style="--w:34%"></b><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:98%"></i><i style="--w:66%"></i><i class="b6-gap"></i><b style="--w:46%"></b><i style="--w:100%"></i><i style="--w:44%"></i></span>
+        </span>
+      </a></li>
+      <li><a class="b6-doc" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener" aria-label="Audits: the full review history">
+        <span class="b6-sheet" aria-hidden="true">
+          <span class="b6-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+          <span class="b6-title">Audits</span>
+          <span class="b6-sub">The full review history</span>
+          <span class="b6-ln"><i style="--w:100%"></i><i style="--w:86%"></i><i style="--w:40%"></i></span>
+          <span class="b6-tab"><i style="--w:70%"></i><i style="--w:46%"></i><i style="--w:56%"></i><i style="--w:84%"></i><i style="--w:38%"></i><i style="--w:56%"></i><i style="--w:62%"></i><i style="--w:52%"></i><i style="--w:56%"></i><i style="--w:78%"></i><i style="--w:42%"></i><i style="--w:56%"></i><i style="--w:66%"></i><i style="--w:50%"></i><i style="--w:56%"></i><i style="--w:74%"></i><i style="--w:44%"></i><i style="--w:56%"></i></span>
+          <span class="b6-ln"><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:100%"></i><i style="--w:62%"></i></span>
+        </span>
+      </a></li>
+    </ul>
 
-    <div class="ctas b6-ctas"><a class="btn btn-ink" href="docs/">Read the docs</a><a class="btn btn-line" href="https://github.com/src-company/tacit" rel="noopener">Source</a></div>
+    <div class="ctas b6-ctas"><a class="btn btn-line" href="docs/">Read the docs</a></div>
   </div>
 </div>
 
@@ -596,28 +552,51 @@
   <div class="z7-frame">
     <div class="z7-panel z7b">
       <div class="z7-sh">
-        <h2 class="h2">Build on Tacit</h2>
-        <p class="lead">Every path is documented, and every contract it touches is immutable.</p>
+        <h2 class="h2">Read the papers</h2>
+        <p class="lead">The design, the protocol and every review, in the open.</p>
       </div>
 
-      <div class="z7b-papers">
-        <a class="z7b-paper" href="https://tacit.finance/tacit-v1" rel="noopener" data-seed="3">
-          <span class="z7b-sheet" aria-hidden="true"><canvas class="z7-cv"></canvas></span>
-          <b class="z7b-t">Whitepaper</b>
-        </a>
-        <a class="z7b-paper" href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener" data-seed="11">
-          <span class="z7b-sheet" aria-hidden="true"><canvas class="z7-cv"></canvas></span>
-          <b class="z7b-t">Specification</b>
-        </a>
-        <a class="z7b-paper" href="https://github.com/src-company/tacit/blob/main/docs/BUILD-A-TACIT-DAPP.md" rel="noopener" data-seed="7">
-          <span class="z7b-sheet" aria-hidden="true"><canvas class="z7-cv"></canvas></span>
-          <b class="z7b-t">Build a dapp</b>
-        </a>
-        <a class="z7b-paper" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener" data-seed="19">
-          <span class="z7b-sheet" aria-hidden="true"><canvas class="z7-cv"></canvas></span>
-          <b class="z7b-t">Audits</b>
-        </a>
-      </div>
+      <ul class="b7-row" role="list">
+        <li><a class="b7-doc" href="https://tacit.finance/tacit-v1" rel="noopener" aria-label="Whitepaper: design and rationale">
+          <span class="b7-sheet" aria-hidden="true">
+            <span class="b7-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+            <span class="b7-title">Whitepaper</span>
+            <span class="b7-sub">Design and rationale</span>
+            <span class="b7-ln"><i style="--w:100%"></i><i style="--w:97%"></i><i style="--w:100%"></i><i style="--w:58%"></i></span>
+            <span class="b7-cols"><span class="b7-ln"><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:100%"></i><i style="--w:88%"></i><i style="--w:100%"></i><i style="--w:70%"></i><i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:64%"></i></span><span class="b7-ln"><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:82%"></i><i style="--w:100%"></i><i style="--w:93%"></i><i style="--w:100%"></i><i style="--w:48%"></i><i style="--w:100%"></i><i style="--w:97%"></i><i style="--w:100%"></i><i style="--w:90%"></i><i style="--w:76%"></i></span></span>
+          </span>
+        </a></li>
+        <li><a class="b7-doc" href="https://tacit.finance/secret-sats" rel="noopener" aria-label="Secret Sats: private payments on Bitcoin">
+          <span class="b7-sheet" aria-hidden="true">
+            <span class="b7-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+            <span class="b7-title">Secret Sats</span>
+            <span class="b7-sub">Private payments on Bitcoin</span>
+            <span class="b7-ln"><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:66%"></i></span>
+            <span class="b7-seal"><i style="--w:62%"></i></span>
+            <span class="b7-ln"><i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:84%"></i><i style="--w:100%"></i><i style="--w:52%"></i><i class="b7-gap"></i><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:100%"></i><i style="--w:98%"></i><i style="--w:100%"></i><i style="--w:72%"></i><i class="b7-gap"></i><i style="--w:100%"></i><i style="--w:60%"></i></span>
+          </span>
+        </a></li>
+        <li><a class="b7-doc" href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener" aria-label="Specification: the normative protocol">
+          <span class="b7-sheet" aria-hidden="true">
+            <span class="b7-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+            <span class="b7-title">Specification</span>
+            <span class="b7-sub">The normative protocol</span>
+            <span class="b7-ln"><b style="--w:42%"></b><i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:54%"></i></span>
+            <span class="b7-code b7-ln"><i style="--w:72%"></i><i style="--w:48%"></i><i style="--w:60%"></i><i style="--w:38%"></i></span>
+            <span class="b7-ln"><b style="--w:34%"></b><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:100%"></i><i style="--w:98%"></i><i style="--w:66%"></i><i class="b7-gap"></i><b style="--w:46%"></b><i style="--w:100%"></i><i style="--w:44%"></i></span>
+          </span>
+        </a></li>
+        <li><a class="b7-doc" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener" aria-label="Audits: the full review history">
+          <span class="b7-sheet" aria-hidden="true">
+            <span class="b7-top"><svg class="mark" viewBox="0 0 32 32"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</span>
+            <span class="b7-title">Audits</span>
+            <span class="b7-sub">The full review history</span>
+            <span class="b7-ln"><i style="--w:100%"></i><i style="--w:86%"></i><i style="--w:40%"></i></span>
+            <span class="b7-tab"><i style="--w:70%"></i><i style="--w:46%"></i><i style="--w:56%"></i><i style="--w:84%"></i><i style="--w:38%"></i><i style="--w:56%"></i><i style="--w:62%"></i><i style="--w:52%"></i><i style="--w:56%"></i><i style="--w:78%"></i><i style="--w:42%"></i><i style="--w:56%"></i><i style="--w:66%"></i><i style="--w:50%"></i><i style="--w:56%"></i><i style="--w:74%"></i><i style="--w:44%"></i><i style="--w:56%"></i></span>
+            <span class="b7-ln"><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:100%"></i><i style="--w:62%"></i></span>
+          </span>
+        </a></li>
+      </ul>
     </div>
   </div>
 </div>
@@ -629,8 +608,11 @@
 <div class="v" data-v="6" data-name="Arcium" data-tone="paper">
   <div class="wrap d6-z f6">
     <div class="d6-panel f6-panel">
-      <h2 class="h2">Your key is the whole account</h2>
-      <a class="btn btn-signal btn-lg" href="#/portfolio">Open app</a>
+      <div class="f6-dial" aria-hidden="true"></div>
+      <div class="f6-copy">
+        <h2 class="h2">Your key is the whole account</h2>
+        <a class="btn btn-signal btn-lg" href="#/portfolio">Open app</a>
+      </div>
     </div>
   </div>
 
@@ -642,7 +624,7 @@
         <nav class="f6-col" aria-label="Learn"><b>Learn</b><a href="docs/">Docs</a><a href="https://tacit.finance/tacit-v1" rel="noopener">Whitepaper</a><a href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Specification</a><a href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Audits</a></nav>
         <nav class="f6-col" aria-label="Community"><b>Community</b><a href="https://x.com/tacitfi" rel="noopener">X</a><a href="https://discord.gg/VxYx9XSBrM" rel="noopener">Discord</a><a href="https://github.com/src-company/tacit" rel="noopener">GitHub</a></nav>
       </div>
-      <p class="f6-bottom micro">Ethereum mainnet since 18 September 2026. Open source, MIT.</p>
+      <p class="f6-bottom micro"><span>Ethereum mainnet since 18 September 2026</span><span>Open source, MIT</span></p>
     </div>
     <div class="d6-art f6-word" aria-hidden="true"></div>
   </footer>
@@ -656,7 +638,7 @@
         <h2 class="h2">Your key is the whole account</h2>
         <a class="btn btn-signal btn-lg" href="#/portfolio">Open app</a>
       </div>
-      <div class="z7f-art" data-ascii="mark" data-ascii-size="11" data-ascii-scale=".7" aria-hidden="true"></div>
+      <div class="z7f-art" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -667,7 +649,8 @@
       <nav class="z7f-col" aria-label="Learn"><b>Learn</b><a href="docs/">Docs</a><a href="https://tacit.finance/tacit-v1" rel="noopener">Whitepaper</a><a href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Specification</a><a href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Audits</a></nav>
       <nav class="z7f-col" aria-label="Community"><b>Community</b><a href="https://x.com/tacitfi" rel="noopener">X</a><a href="https://discord.gg/VxYx9XSBrM" rel="noopener">Discord</a><a href="https://github.com/src-company/tacit" rel="noopener">GitHub</a></nav>
     </div>
-    <p class="z7f-base micro">Ethereum mainnet since 18 September 2026. Open source, MIT.</p>
+    <p class="z7f-base micro"><span>Ethereum mainnet since 18 September 2026</span><span>Open source, MIT</span></p>
+    <div class="z7f-word" aria-hidden="true">tacit</div>
   </footer>
 </div>
 </section>
@@ -2361,11 +2344,11 @@
   </div>
 </footer>
 
-<script src="assets/ascii.js?v=1797000751"></script>
-<script src="assets/app.js?v=1797000751"></script>
-<script src="assets/sections.js?v=1797000751"></script>
-<script src="assets/pages.js?v=1797000751"></script>
-<script src="assets/switcher.js?v=1797000751"></script>
-<script src="assets/site.js?v=1797000751"></script>
+<script src="assets/ascii.js?v=1797002263"></script>
+<script src="assets/app.js?v=1797002263"></script>
+<script src="assets/sections.js?v=1797002263"></script>
+<script src="assets/pages.js?v=1797002263"></script>
+<script src="assets/switcher.js?v=1797002263"></script>
+<script src="assets/site.js?v=1797002263"></script>
 </body>
 </html>

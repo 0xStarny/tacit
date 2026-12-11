@@ -1,22 +1,34 @@
 <div class="v" data-v="7" data-tone="paper">
-  <div class="z7-plain z7w">
-    <div class="z7-sh">
-      <h2 class="h2">One note, two chains</h2>
-      <p class="lead">The same note lives on both chains and moves by proof, never by custody.</p>
+  <div class="z7-plain h7">
+    <div class="z7-sh h7-sh">
+      <h2 class="h2">The same note on both chains</h2>
+      <p class="lead">A proof moves it across, and nobody holds it in between.</p>
     </div>
 
-    <figure class="z7w-fig">
-      <div class="z7w-scene" aria-hidden="true"><canvas class="z7-cv"></canvas></div>
-    </figure>
-
-    <div class="z7w-steps">
-      <div class="box-tabs" role="tablist" aria-label="The note's way">
-        <a href="#how" role="tab" aria-current="true" aria-selected="true">On Bitcoin</a>
-        <a href="#how" role="tab" aria-selected="false">Across</a>
-        <a href="#how" role="tab" aria-selected="false">On Ethereum</a>
-        <a href="#how" role="tab" aria-selected="false">Back</a>
+    <figure class="h7-fig">
+      <div class="box h7-box">
+        <div class="h7-chain"><img src="assets/tokens/btc.svg" alt="" width="22" height="22">Bitcoin</div>
+        <div class="fld priv h7-fld">
+          <span class="seal h7-seal" role="img" aria-label="Sealed amount"></span>
+          <span class="ab static h7-ab"><img class="tk" src="assets/tokens/tac.svg" alt=""><b>TAC</b></span>
+        </div>
+        <dl class="rows h7-rows"><div><dt>Commitment</dt><dd>Identical on both chains</dd></div></dl>
       </div>
-      <p class="body z7w-say" aria-live="polite">Your note sits on Bitcoin with its amount sealed.</p>
-    </div>
+
+      <div class="h7-way" aria-hidden="true">
+        <span class="h7-l">Zero-knowledge proof</span>
+        <span class="h7-line"><i class="h7-mark"></i></span>
+        <span class="h7-l">No custodian</span>
+      </div>
+
+      <div class="box h7-box">
+        <div class="h7-chain"><img src="assets/tokens/eth.svg" alt="" width="22" height="22">Ethereum</div>
+        <div class="fld priv h7-fld">
+          <span class="seal h7-seal" role="img" aria-label="Sealed amount"></span>
+          <span class="ab static h7-ab"><img class="tk" src="assets/tokens/tac.svg" alt=""><b>TAC</b></span>
+        </div>
+        <dl class="rows h7-rows"><div><dt>Commitment</dt><dd>Identical on both chains</dd></div></dl>
+      </div>
+    </figure>
   </div>
 </div>

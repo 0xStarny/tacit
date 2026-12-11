@@ -1,22 +1,19 @@
-/* Verify v6: a centred header over one narrow panel: the contract switch, the address with Copy and Etherscan, three rows. */
+/* Verify v6: a centred header over one inset dark panel holding only the pool's address, set very large in two lines,
+   with Copy and Etherscan under it. The address is the proof: anyone can read it. */
 #verify > .v[data-v="6"] {
   padding: var(--d6-open) 0;
 
-  .c6-head { margin-bottom: clamp(56px, 7vw, 96px); }
-  .c6-panel { display: grid; gap: 20px; max-width: 640px; margin-inline: auto; padding: clamp(20px, 3vw, 32px); }
-  .c6-seg { justify-self: start; background: var(--field); }
-  .c6-seg > button { height: 34px; padding: 0 16px; font-size: var(--t-13); }
-  .c6-addr { gap: 8px; padding: 14px 16px 16px; }
-  .c6-acts { display: inline-flex; gap: 16px; }
-  .c6-acts .lnk { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
-  .c6-hex { display: block; font: 400 clamp(14px, 1.4vw, 17px)/1.45 var(--mono); letter-spacing: 0; color: var(--ink); overflow-wrap: anywhere; word-break: break-all; }
-  .c6-rows { padding: 0 2px; }
-  .c6-rows > div { min-height: 44px; font-size: var(--t-15); border-bottom: 1px solid var(--line); }
-  .c6-rows > div:last-child { border-bottom: 0; }
-
-  @media (min-width: 2000px) { .c6-panel { max-width: 720px; } }
-  @media (max-width: 520px) {
-    .c6-seg { justify-self: stretch; display: flex; }
-    .c6-seg > button { flex: 1; padding: 0 8px; }
+  .a6v-head { margin-bottom: clamp(56px, 7vw, 96px); }
+  .a6v-panel {
+    container-type: inline-size;
+    display: grid; justify-items: center; gap: clamp(36px, 5vw, 64px);
+    padding: clamp(56px, 9vw, 120px) clamp(20px, 4vw, 56px);
   }
+  .a6v-hex {
+    display: grid; justify-items: center;
+    font: 500 min(88px, 7.6cqi)/1.08 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .a6v-l { display: block; white-space: nowrap; }
+  .a6v-hex i { font-style: normal; color: var(--ink-3); }
+  .a6v-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 }

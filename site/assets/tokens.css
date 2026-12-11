@@ -265,6 +265,6 @@ html.ascii-ready .v::before, html.ascii-ready .page::before, html.ascii-ready bo
 /* landing: the same ground as the app pages, one paper with the lattice fixed in the side margins;
    sections never paint their own band colour or their own margin lattice */
 #landing { position: relative; isolation: isolate; --ascii-clear: 680px; }
-#landing::before { position: fixed; }
+#landing::before { display: none; } /* the client prefers a plain ground on the landing: no lattice */
 #landing .v, #landing .v[data-tone] { background: transparent; }
 #landing .v::before { display: none; }

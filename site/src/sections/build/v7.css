@@ -1,14 +1,65 @@
-/* Build, as a framed panel: a centred header, then the four papers side by side, each named by one title. */
+/* Build, Zama layout: inside the framed panel, the four papers as light printed sheets laid in a loose fan, each
+   slightly turned and overlapping the next, like papers set down on a desk. Each sheet is a typeset first page
+   (the mark, a title, one line, grey bars for text) in the app's light Graphite. Hover lifts a sheet and brings it
+   to the front; nothing else moves. */
 #build > .v[data-v="7"] {
   padding-bottom: clamp(48px, 6vw, 96px);
-  .z7b { padding: clamp(48px, 6vw, 88px) var(--z-pad) var(--z-pad); background: linear-gradient(var(--card-top) 0, var(--white) 220px); }
-  .z7b-papers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1120px; margin: clamp(24px, 3vw, 40px) auto 0; }
-  .z7b-paper { display: grid; gap: 16px; align-content: start; }
-  .z7b-sheet { position: relative; display: block; aspect-ratio: 4 / 4.6; border-radius: 14px; background: var(--field); overflow: hidden; transition: background-color .25s var(--ease); }
-  .z7b-paper:hover .z7b-sheet { background: var(--raise); }
-  .z7b-t { padding: 0 4px; font-weight: 600; font-size: var(--t-17); letter-spacing: -0.015em; }
-  .z7b-paper:hover .z7b-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .z7b { padding: clamp(56px, 7vw, 104px) var(--z-pad) clamp(64px, 8vw, 120px); }
+  .z7-sh { margin-bottom: clamp(48px, 5.4vw, 80px); }
 
-  @media (max-width: 1100px) { .z7b-papers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .z7b-papers { gap: 20px 12px; } .z7b-t { font-size: var(--t-15); } }
+  .b7-row { display: flex; justify-content: center; align-items: flex-start; max-width: 1180px; margin-inline: auto; padding-bottom: 28px; }
+  .b7-row > li { position: relative; flex: 0 1 26%; min-width: 0; margin-inline: -.9%; transition: z-index 0s .2s; }
+  .b7-row > li:nth-child(1) { transform: translateY(30px) rotate(-4.5deg); z-index: 1; }
+  .b7-row > li:nth-child(2) { transform: translateY(4px) rotate(-1.6deg); z-index: 2; }
+  .b7-row > li:nth-child(3) { transform: translateY(4px) rotate(1.6deg); z-index: 3; }
+  .b7-row > li:nth-child(4) { transform: translateY(30px) rotate(4.5deg); z-index: 4; }
+  .b7-row > li:hover, .b7-row > li:focus-within { z-index: 5; transition-delay: 0s; }
+  .b7-doc { display: block; border-radius: 3px; container-type: inline-size; }
+
+  .b7-sheet {
+    --s-ink: #17181B; --s-ink-2: #5C5D62; --s-bar: rgba(23, 24, 27, .11); --s-bar-2: rgba(23, 24, 27, .22); --s-line: rgba(23, 24, 27, .10);
+    display: flex; flex-direction: column; gap: 4.6cqi;
+    aspect-ratio: 1 / 1.414; padding: 10cqi 9cqi; overflow: hidden;
+    background: #F1F1EF; color: var(--s-ink); border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 24px 50px -30px rgba(0, 0, 0, .7);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .b7-doc:hover .b7-sheet, .b7-doc:focus-visible .b7-sheet {
+    transform: translateY(-6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 34px 60px -30px rgba(0, 0, 0, .8);
+  }
+
+  .b7-top {
+    display: flex; align-items: center; gap: 2.4cqi; padding-bottom: 4cqi; margin-bottom: 4cqi; border-bottom: 1px solid var(--s-line);
+    font-size: 5.4cqi; font-weight: 600; letter-spacing: -0.02em;
+    & .mark { width: 7.6cqi; height: 7.6cqi; color: var(--s-ink); }
+  }
+  .b7-title { font-size: 11.4cqi; line-height: 1; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+  .b7-sub { margin-top: -1.6cqi; margin-bottom: 3cqi; font-size: 5cqi; line-height: 1.3; color: var(--s-ink-2); letter-spacing: -0.01em; white-space: nowrap; }
+
+  /* the last block fills what is left and stops at the bottom margin, like a page */
+  .b7-sheet > :last-child { flex: 1 1 0; min-height: 0; overflow: hidden; }
+
+  /* text drawn as bars: no fake words */
+  .b7-ln { display: grid; gap: 2.5cqi; align-content: start; }
+  .b7-ln i, .b7-ln b { display: block; width: var(--w, 100%); height: 1.5cqi; border-radius: 1cqi; background: var(--s-bar); }
+  .b7-ln b { height: 2.4cqi; background: var(--s-bar-2); margin-block: 1.4cqi .4cqi; }
+  .b7-ln .b7-gap { height: 1.5cqi; background: none; }
+  .b7-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqi; }
+  .b7-seal { padding: 4cqi; border-radius: 2.4cqi; outline: 1px dashed var(--s-bar-2); outline-offset: -1px; background: rgba(23, 24, 27, .035);
+    & i { display: block; width: var(--w); height: 2.4cqi; border-radius: 1cqi; background: var(--s-bar-2); } }
+  .b7-code { padding: 4cqi; border-radius: 2cqi; background: rgba(23, 24, 27, .05); }
+  .b7-tab { display: grid; grid-template-columns: 1.4fr 1fr .5fr; border-top: 1px solid var(--s-line);
+    & i { display: block; height: 7.6cqi; border-bottom: 1px solid var(--s-line); position: relative; }
+    & i::after { content: ""; position: absolute; left: 0; top: 50%; width: var(--w); height: 1.5cqi; margin-top: -.75cqi; border-radius: 1cqi; background: var(--s-bar); }
+    & i:nth-child(3n)::after { background: var(--s-bar-2); } }
+
+  @media (min-width: 1800px) { .b7-row { max-width: 1480px; } }
+  @media (max-width: 760px) {
+    .b7-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding-bottom: 0; }
+    .b7-row > li { margin: 0; }
+    .b7-row > li:nth-child(odd) { transform: rotate(-1.6deg); }
+    .b7-row > li:nth-child(even) { transform: rotate(1.6deg); }
+  }
 }
+html:not([data-theme="dark"]) #build > .v[data-v="7"] .b7-sheet { background: #FFFFFF; box-shadow: 0 0 0 1px rgba(23, 24, 27, .08), 0 24px 50px -34px rgba(23, 24, 27, .45); }

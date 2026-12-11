@@ -1,35 +1,32 @@
-/* Product: the app's tabs on top pick one slide at a time (no autoplay). Each slide is one row: a small square
-   tile with the action drawn in characters, what it does with the way into the app, then up to three facts. */
+/* Product v7: every action at once, as long framed rows set in a zigzag. Each row is a little narrower than the
+   column and sits against one edge, then the other; the drawing sits on the outer side, the words on the inner side. */
 #actions > .v[data-v="7"] {
-  .z7a-slider { min-width: 0; overflow: hidden; border-radius: var(--z-r); padding: 1px; margin: -1px; }
-  .z7a-ctl { display: flex; justify-content: center; margin-bottom: clamp(20px, 2.4vw, 32px); }
-  .z7a-tabs a { height: 36px; padding: 0 16px; font-size: var(--t-15); }
-  .z7a-track { display: flex; gap: 16px; transition: transform .7s var(--ease); touch-action: pan-y; }
-  .z7a-slide {
-    flex: 0 0 100%; min-width: 0; display: grid; align-items: center;
-    grid-template-columns: clamp(150px, 15%, 220px) minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 80px); padding: clamp(16px, 1.8vw, 24px) clamp(24px, 4vw, 64px) clamp(16px, 1.8vw, 24px) clamp(16px, 1.8vw, 24px);
+  .z7a-list { display: grid; gap: clamp(28px, 4vw, 64px); }
+  .z7a-row {
+    width: min(100%, 82%); margin-right: auto; display: grid; align-items: center;
+    grid-template-columns: clamp(150px, 15vw, 240px) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 96px); padding: clamp(14px, 1.4vw, 20px) clamp(24px, 4vw, 64px) clamp(14px, 1.4vw, 20px) clamp(14px, 1.4vw, 20px);
   }
+  .z7a-row.is-flip { margin-right: 0; margin-left: auto; grid-template-columns: minmax(0, 1fr) clamp(150px, 15vw, 240px); padding: clamp(14px, 1.4vw, 20px) clamp(14px, 1.4vw, 20px) clamp(14px, 1.4vw, 20px) clamp(24px, 4vw, 64px); }
+  .z7a-row.is-flip .z7a-media { order: 2; }
   .z7a-media { position: relative; aspect-ratio: 1; border-radius: 14px; background: var(--field); overflow: hidden; }
-  .z7a-text { display: grid; gap: 14px; justify-items: start; align-content: center; }
-  .z7a-text .h3 { font-size: clamp(26px, 2.2vw, 36px); letter-spacing: -0.03em; }
-  .z7a-text .body { max-width: 28rem; text-wrap: pretty; color: var(--ink-2); }
-  .z7a-go { margin-top: 8px; }
-  .z7a-rows { border-top: 1px solid var(--line); }
-  .z7a-rows > div { min-height: 48px; border-bottom: 1px solid var(--line-2); gap: 20px; }
-  .z7a-rows dt { color: var(--ink-2); }
-  .z7a-rows dd { font-size: var(--t-15); text-align: right; }
-  .z7a-rows .seal { --seal-fs: 12px; height: 15px; }
+  .z7a-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; row-gap: 12px; align-items: baseline; }
+  .z7a-text .h3 { grid-column: 1; font-size: clamp(26px, 2.2vw, 36px); letter-spacing: -0.03em; }
+  .z7a-text .body { grid-column: 1; max-width: 30rem; text-wrap: pretty; color: var(--ink-2); }
+  .z7a-fact { grid-column: 2; grid-row: 1; display: flex; gap: 12px; justify-self: end; font-size: var(--t-15); white-space: nowrap; }
+  .z7a-fact dt { color: var(--ink-3); }
+  .z7a-fact dd { color: var(--ink); }
+  .z7a-go { grid-column: 1; justify-self: start; margin-top: 6px; font-size: var(--t-15); color: var(--ink); }
 
   @media (max-width: 1000px) {
-    .z7a-slide { grid-template-columns: clamp(120px, 22%, 180px) minmax(0, 1fr); padding: 16px; }
-    .z7a-rows { grid-column: 1 / -1; }
+    .z7a-row, .z7a-row.is-flip { width: 100%; }
+    .z7a-text { grid-template-columns: minmax(0, 1fr); }
+    .z7a-fact { grid-column: 1; grid-row: auto; justify-self: start; }
   }
   @media (max-width: 620px) {
-    .z7a-ctl { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
-    .z7a-tabs a { padding: 0 11px; font-size: var(--t-13); }
-    .z7a-slide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .z7a-media { aspect-ratio: auto; height: 96px; width: 96px; }
-    .z7a-rows dd { font-size: var(--t-13); }
+    .z7a-row, .z7a-row.is-flip { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 14px 14px 24px; }
+    .z7a-row.is-flip .z7a-media { order: 0; }
+    .z7a-media { aspect-ratio: auto; height: 132px; }
+    .z7a-text { padding: 0 6px; }
   }
 }
