@@ -32,7 +32,7 @@
     const dark = document.documentElement.dataset.theme === 'dark';
     themeBtn.textContent = dark ? 'Light' : 'Black';
     themeBtn.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0A0C10' : '#F2F3F5');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#131417' : '#E6E6E4');
   }
   themeBtn.addEventListener('click', () => {
     const dark = document.documentElement.dataset.theme !== 'dark';

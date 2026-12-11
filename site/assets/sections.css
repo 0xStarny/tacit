@@ -1,4 +1,4 @@
-/* ---- hero ---- */
+/* ---- hero (earlier) ---- */
 #hero {
   .v { padding-top: calc(var(--nav-h) + clamp(56px, 8vw, 96px)); }
 
@@ -164,7 +164,7 @@
   }
 }
 
-/* ---- actions ---- */
+/* ---- actions (earlier) ---- */
 #actions {
 
   /* ---------- v1: places ---------- */
@@ -296,7 +296,7 @@
 @keyframes al-both { 0%, 14% { left: 0; } 86%, 100% { left: calc(100% - 16px); } }
 @keyframes al-one { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 78% { left: calc(100% - 16px); opacity: 1; } 92%, 100% { left: calc(100% - 16px); opacity: 0; } }
 
-/* ---- privacy ---- */
+/* ---- privacy (earlier) ---- */
 #privacy {
 
   /* the empty slot: a public value, nothing over it */
@@ -390,7 +390,7 @@
   }
 }
 
-/* ---- assets ---- */
+/* ---- assets (earlier) ---- */
 #assets {
   /* v1: tabs */
   [data-v="1"] {
@@ -501,7 +501,7 @@
 }
 @keyframes as1-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* ---- how ---- */
+/* ---- how (earlier) ---- */
 #how {
   /* v1: diagram */
   [data-v="1"] {
@@ -644,7 +644,7 @@
 @keyframes hw2-pulse { 50% { transform: translate(-50%, -50%) scale(1.18); } }
 @keyframes hw2-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* ---- verify ---- */
+/* ---- verify (earlier) ---- */
 #verify {
   /* v1: trust */
   [data-v="1"] {
@@ -709,7 +709,7 @@
   }
 }
 
-/* ---- build ---- */
+/* ---- build (earlier) ---- */
 #build {
   /* ---------- v1: Paths ---------- */
   [data-v="1"] {
@@ -810,7 +810,7 @@
   }
 }
 
-/* ---- footer ---- */
+/* ---- footer (earlier) ---- */
 #footer {
   /* shared link map */
   .ft-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }

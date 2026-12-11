@@ -1,4 +1,4 @@
-/* ---- hero ---- */
+/* ---- hero (earlier) ---- */
 (() => {
   const sec = document.getElementById('hero');
   if (!sec) return;
@@ -323,7 +323,7 @@
   });
 })();
 
-/* ---- actions ---- */
+/* ---- actions (earlier) ---- */
 (() => {
   const sec = document.getElementById('actions');
   if (!sec) return;
@@ -357,7 +357,7 @@
   }
 })();
 
-/* ---- privacy ---- */
+/* ---- privacy (earlier) ---- */
 (() => {
   const sec = document.getElementById('privacy');
   if (!sec) return;
@@ -373,7 +373,7 @@
   }
 })();
 
-/* ---- assets ---- */
+/* ---- assets (earlier) ---- */
 (() => {
   const root = document.getElementById('assets');
   if (!root) return;
@@ -409,7 +409,7 @@
   }
 })();
 
-/* ---- how ---- */
+/* ---- how (earlier) ---- */
 (() => {
   const root = document.getElementById('how');
   if (!root) return;
@@ -502,7 +502,7 @@
   });
 })();
 
-/* ---- verify ---- */
+/* ---- verify (earlier) ---- */
 (() => {
   const root = document.getElementById('verify');
   if (!root) return;
@@ -519,7 +519,7 @@
   });
 })();
 
-/* ---- build ---- */
+/* ---- build (earlier) ---- */
 (() => {
   // Papers: bring the row back to its first sheet whenever the variant is shown again.
   document.addEventListener('tacit:show', (e) => {
@@ -529,5 +529,5 @@
   });
 })();
 
-/* ---- footer ---- */
+/* ---- footer (earlier) ---- */
 /* Footer: the watermark is drawn by assets/ascii.js (data-ascii="mark"). */

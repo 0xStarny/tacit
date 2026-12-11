@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 SECTIONS = ["hero", "actions", "privacy", "assets", "how", "verify", "build", "footer"]
+LABELS = {"hero": "Hero", "actions": "Product", "privacy": "Privacy", "assets": "Assets", "how": "How it works", "verify": "Verify", "build": "Build", "footer": "Footer"}
+# five art directions: variant N of every section belongs to direction N (src/sections/<key>/v<N>.*, src/directions/d<N>.*)
+DIRECTIONS = 5
 # app pages, each one <section class="page" data-page="<key>"> in src/pages/<key>.html (+ optional .css and .js)
 PAGES = ["portfolio", "swap", "shield", "bridge", "defi", "borrow", "tac", "etch", "addresses", "build", "assets", "help", "missing"]
 
@@ -16,17 +19,33 @@ PAGES = ["portfolio", "swap", "shield", "bridge", "defi", "borrow", "tac", "etch
 def main() -> None:
     page = (SRC / "page.html").read_text(encoding="utf-8")
     html, css, js = [], [], []
+    for n in range(1, DIRECTIONS + 1):
+        for ext, out in ((".css", css), (".js", js)):
+            f = SRC / "directions" / f"d{n}{ext}"
+            if f.exists():
+                out.append(f"/* ---- direction {n} ---- */\n" + f.read_text(encoding="utf-8").strip())
     for key in SECTIONS:
-        base = SRC / "sections" / key
-        h, c, j = base.with_suffix(".html"), base.with_suffix(".css"), base.with_suffix(".js")
-        if h.exists():
-            html.append(f"<!-- section: {key} -->\n" + h.read_text(encoding="utf-8").strip())
-        else:
-            html.append(f"<!-- section: {key} (missing) -->")
-        if c.exists():
-            css.append(f"/* ---- {key} ---- */\n" + c.read_text(encoding="utf-8").strip())
-        if j.exists():
-            js.append(f"/* ---- {key} ---- */\n" + j.read_text(encoding="utf-8").strip())
+        folder = SRC / "sections" / key
+        parts = []
+        for n in range(1, DIRECTIONS + 1):
+            h, c, j = folder / f"v{n}.html", folder / f"v{n}.css", folder / f"v{n}.js"
+            if h.exists():
+                parts.append(f"<!-- {key} v{n} -->\n" + h.read_text(encoding="utf-8").strip())
+            if c.exists():
+                css.append(f"/* ---- {key} v{n} ---- */\n" + c.read_text(encoding="utf-8").strip())
+            if j.exists():
+                js.append(f"/* ---- {key} v{n} ---- */\n" + j.read_text(encoding="utf-8").strip())
+        if not parts:
+            # nothing new yet: the earlier proposals stand in, so the page is never empty
+            old = SRC / "_old" / key
+            for ext, out in ((".css", css), (".js", js)):
+                if old.with_suffix(ext).exists():
+                    out.append(f"/* ---- {key} (earlier) ---- */\n" + old.with_suffix(ext).read_text(encoding="utf-8").strip())
+            if old.with_suffix(".html").exists():
+                html.append(f"<!-- section: {key} (earlier) -->\n" + old.with_suffix(".html").read_text(encoding="utf-8").strip())
+            continue
+        html.append(f'<!-- section: {key} -->\n<section class="sec" id="{key}" data-section="{key}" data-label="{LABELS[key]}">\n'
+                    + "\n\n".join(parts) + "\n</section>")
     phtml, pcss, pjs = [], [], []
     for key in PAGES:
         base = SRC / "pages" / key

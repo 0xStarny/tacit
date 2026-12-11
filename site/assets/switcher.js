@@ -1,7 +1,7 @@
 /* Proposal switcher: one variant per section, a small control on each section, a global panel.
    Keys: 1 / 2 / 3 switch the section most in view, H hides every control. Picks persist in localStorage and the URL. */
 (() => {
-  const KEY = 'tacit-picks-2';
+  const KEY = 'tacit-picks-5';
   const HIDE = 'tacit-picks-hidden';
   const sections = [...document.querySelectorAll('.sec[data-section]')];
   if (!sections.length) return;
@@ -14,16 +14,16 @@
   const css = document.createElement('style');
   css.textContent = `
   .pk { position: absolute; top: calc(var(--nav-h) + 14px); right: 14px; z-index: 30; display: flex; align-items: center; gap: 2px;
-    padding: 3px; border-radius: 7px; background: rgba(13,20,36,.86); color: #EEF1F7; font: 500 12px/1 var(--sans);
+    padding: 3px; border-radius: 7px; background: rgba(26,27,31,.92); color: #E4E4E1; font: 500 12px/1 var(--sans);
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
   .sec:not(:first-of-type) .pk { top: 14px; }
   .pk span { padding: 0 8px 0 7px; opacity: .7; white-space: nowrap; }
   .pk button { width: 26px; height: 24px; border-radius: 5px; color: inherit; font: inherit; opacity: .75; }
   .pk button:hover { opacity: 1; background: rgba(255,255,255,.08); }
   .pk button[aria-pressed="true"] { background: #F7931A; color: #1C1204; opacity: 1; }
-  .pk-g { position: fixed; right: 16px; bottom: 16px; z-index: 90; font: 500 13px/1.2 var(--sans); color: #EEF1F7; }
-  .pk-g > button { height: 38px; padding: 0 14px; border-radius: 8px; background: rgba(13,20,36,.92); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
-  .pk-p { position: absolute; right: 0; bottom: 46px; width: 268px; padding: 10px; border-radius: 10px; background: #0F1A33; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 20px 40px -16px rgba(0,0,0,.5); }
+  .pk-g { position: fixed; right: 16px; bottom: 16px; z-index: 90; font: 500 13px/1.2 var(--sans); color: #E4E4E1; }
+  .pk-g > button { height: 38px; padding: 0 14px; border-radius: 8px; background: rgba(26,27,31,.96); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+  .pk-p { position: absolute; right: 0; bottom: 46px; width: 268px; padding: 10px; border-radius: 10px; background: #1A1B1F; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 20px 40px -16px rgba(0,0,0,.5); }
   .pk-p[hidden] { display: none; }
   .pk-row { display: flex; align-items: center; gap: 4px; padding: 4px 2px; }
   .pk-row b { flex: 1; font-weight: 500; opacity: .85; cursor: pointer; }
@@ -32,6 +32,7 @@
   .pk-foot { display: flex; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); }
   .pk-foot button { flex: 1; height: 32px; border-radius: 6px; background: rgba(255,255,255,.07); }
   .pk-foot button:hover { background: rgba(255,255,255,.13); }
+  .pk-all { padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
   .pk-tip { margin: 8px 2px 0; opacity: .5; font-size: 12px; font-weight: 400; }
   body.pk-off .pk, body.pk-off .pk-g { display: none; }
   @media (max-width: 640px) { .pk span { display: none; } }`;
@@ -39,18 +40,23 @@
 
   const variantsOf = (s) => [...s.querySelectorAll(':scope > .v')];
   const def = (s) => +s.dataset.default || 1;
+  const nums = (s) => variantsOf(s).map((v) => +v.dataset.v);
+  const btns = (s) => nums(s).map((k) => `<button type="button" data-n="${k}" aria-pressed="false" title="Proposal ${k}">${k}</button>`).join('');
 
   function show(s, n, quiet) {
     const vs = variantsOf(s);
     if (!vs.length) return;
-    n = Math.min(Math.max(1, n || 1), vs.length);
+    const ns = nums(s);
+    if (!ns.includes(n)) n = ns.includes(def(s)) ? def(s) : ns[0];
     vs.forEach((v) => { v.hidden = +v.dataset.v !== n; });
     s.dataset.current = n;
     s.querySelectorAll('.pk button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.n === n)));
     panelRows.get(s)?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.n === n)));
     picks[s.dataset.section] = n;
+    const same = sections.every((x) => +x.dataset.current === n);
+    document.querySelectorAll('.pk-all button').forEach((b) => b.setAttribute('aria-pressed', String(same && +b.dataset.n === n)));
     if (!quiet) save();
-    const el = vs[n - 1];
+    const el = vs.find((v) => +v.dataset.v === n);
     document.dispatchEvent(new CustomEvent('tacit:show', { detail: { section: s.dataset.section, v: n, el } }));
     document.dispatchEvent(new CustomEvent('tacit:tone'));
   }
@@ -70,7 +76,7 @@
     box.className = 'pk';
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', `${s.dataset.label || s.dataset.section} proposals`);
-    box.innerHTML = `<span>${s.dataset.label || s.dataset.section}</span>` + Array.from({ length: n }, (_, i) => `<button type="button" data-n="${i + 1}" aria-pressed="false" title="Proposal ${i + 1}">${i + 1}</button>`).join('');
+    box.innerHTML = `<span>${s.dataset.label || s.dataset.section}</span>` + btns(s);
     box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(s, +b.dataset.n); });
     s.prepend(box);
   });
@@ -86,7 +92,7 @@
     if (n < 2) return;
     const row = document.createElement('div');
     row.className = 'pk-row';
-    row.innerHTML = `<b>${s.dataset.label || s.dataset.section}</b>` + Array.from({ length: n }, (_, i) => `<button type="button" data-n="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('');
+    row.innerHTML = `<b>${s.dataset.label || s.dataset.section}</b>` + btns(s);
     row.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (b) show(s, +b.dataset.n);
@@ -95,6 +101,14 @@
     panel.appendChild(row);
     panelRows.set(s, row);
   });
+  const total = Math.max(...sections.flatMap((s) => nums(s)));
+  if (total > 1) {
+    const all = document.createElement('div');
+    all.className = 'pk-row pk-all';
+    all.innerHTML = `<b>Whole page</b>` + Array.from({ length: total }, (_, i) => `<button type="button" data-n="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('');
+    all.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) sections.forEach((s) => show(s, +b.dataset.n)); });
+    panel.prepend(all);
+  }
   const foot = document.createElement('div');
   foot.className = 'pk-foot';
   foot.innerHTML = `<button type="button" data-a="copy">Copy link</button><button type="button" data-a="reset">Defaults</button><button type="button" data-a="hide">Hide</button>`;
@@ -107,7 +121,7 @@
   panel.appendChild(foot);
   const tip = document.createElement('p');
   tip.className = 'pk-tip';
-  tip.textContent = 'Keys 1, 2, 3 switch the section in view. H hides these controls.';
+  tip.textContent = 'Keys 1 to 5 switch the section in view. H hides these controls.';
   panel.appendChild(tip);
   const gb = g.querySelector(':scope > button');
   gb.addEventListener('click', () => { panel.hidden = !panel.hidden; gb.setAttribute('aria-expanded', String(!panel.hidden)); });
@@ -127,7 +141,7 @@
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest('input, textarea, select, [contenteditable]')) return;
-    if (/^[1-9]$/.test(e.key)) { const s = inView(); if (variantsOf(s).length >= +e.key) show(s, +e.key); }
+    if (/^[1-9]$/.test(e.key)) { const s = inView(); if (nums(s).includes(+e.key)) show(s, +e.key); }
     if (e.key === 'h' || e.key === 'H') toggleHide();
   });
 
