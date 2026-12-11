@@ -1,35 +1,46 @@
 <div class="v" data-v="5" data-tone="paper">
   <div class="d5w ft5">
-    <div class="ft5-cta">
+    <div class="box ft5-panel">
       <div class="ft5-copy">
-        <h2 class="h2">Your key is the whole account</h2>
+        <h2 class="ft5-t">Your key is the whole account</h2>
         <p class="lead">One signature gives you a tacit1 ID that works on Bitcoin and Ethereum. Nothing to install, and every balance comes back from your key and the chain.</p>
-      </div>
-      <div class="box ft5-box">
-        <div class="box-head"><span class="box-t">Sign in with</span></div>
-        <div class="box-body">
-          <a class="dlg-row ft5-r" href="#/portfolio"><b>An Ethereum wallet</b><span>Your tacit1 ID from one signature</span></a>
-          <a class="dlg-row ft5-r" href="#/portfolio"><b>A Bitcoin wallet</b><span>The same ID, signed from Bitcoin</span></a>
-          <a class="dlg-row ft5-r" href="#/portfolio"><b>A passkey</b><span>Face, fingerprint or device PIN</span></a>
-          <a class="btn btn-signal btn-lg ft5-go" href="#/portfolio">Open app</a>
+        <div class="ft5-btns">
+          <a class="btn btn-signal btn-lg" href="#/portfolio">Open app</a>
+          <a class="btn btn-line btn-lg" href="docs/">Read the docs</a>
         </div>
+      </div>
+      <div class="ft5-sign">
+        <h3 class="ft5-st">Sign in</h3>
+        <p class="small">One tacit1 ID for Bitcoin and Ethereum. Signing in is free and sends nothing.</p>
+        <div class="dlg-list">
+          <button type="button" class="dlg-row" data-sign><b>Connect a wallet</b><span>MetaMask, Rabby, Rainbow, Xverse, Leather, UniSat or WalletConnect</span></button>
+          <button type="button" class="dlg-row" data-sign><b>Create with a passkey</b><span>Touch ID, Windows Hello or a security key</span></button>
+          <button type="button" class="dlg-row" data-sign><b>Import a Tacit private key</b><span>64 hex characters</span></button>
+        </div>
+        <p class="micro">Every balance recovers from your key plus chain data.</p>
       </div>
     </div>
 
     <div class="ft5-links">
-      <a class="wordmark" href="#/" aria-label="Tacit home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</a>
+      <div class="ft5-brand">
+        <a class="wordmark" href="#/" aria-label="Tacit home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</a>
+        <p class="small">Tokenization and confidential finance on Bitcoin, with a zero-knowledge bridge to Ethereum.</p>
+      </div>
       <nav class="ft5-col" aria-label="Product"><b>Product</b><a href="#/portfolio">Open app</a><a href="#/portfolio">Portfolio</a><a href="#/bridge">Bridge</a><a href="#/borrow/btc">Borrow</a><a href="#/portfolio/rewards">Rewards</a></nav>
       <nav class="ft5-col" aria-label="Learn"><b>Learn</b><a href="docs/">Docs</a><a href="https://tacit.finance/tacit-v1" rel="noopener">Whitepaper</a><a href="https://tacit.finance/secret-sats" rel="noopener">Secret Sats paper</a><a href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Specification</a><a href="brand/">Brand</a></nav>
       <nav class="ft5-col" aria-label="Build"><b>Build</b><a href="https://github.com/src-company/tacit" rel="noopener">Source</a><a href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Security</a><a href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Audits</a><a href="https://tacit.finance/weld/stats/" rel="noopener">Stats</a><a href="https://tacit.finance/nodes/" rel="noopener">Nodes</a></nav>
       <nav class="ft5-col" aria-label="Community"><b>Community</b><a href="https://x.com/tacitfi" rel="noopener">X</a><a href="https://discord.gg/VxYx9XSBrM" rel="noopener">Discord</a><a href="https://defillama.com/protocol/tacit" rel="noopener">DefiLlama</a><a href="https://ethbeat.org/privacy/projects/tacit-pay" rel="noopener">ETHBeat</a></nav>
     </div>
 
-    <dl class="ft5-status">
-      <div><dt>Bitcoin</dt><dd><span data-d5="tip" data-wait="" data-off="offline"></span></dd></div>
-      <div><dt>Next block</dt><dd><span data-d5="fee" data-wait="" data-off="offline"></span><span class="d5-u">sat/vB</span></dd></div>
-      <div><dt>BTC</dt><dd><span data-d5="btc" data-wait="" data-off="offline"></span></dd></div>
-      <div><dt>TAC</dt><dd><span data-d5="tac" data-wait="" data-off="offline"></span></dd></div>
-      <div class="ft5-wide"><dt>tacit.finance</dt><dd>Ethereum mainnet since 18 September 2026. Open source, MIT.</dd></div>
-    </dl>
+    <div class="ft5-foot">
+      <dl class="ft5-status" aria-label="The network as you read this">
+        <div><dt>Bitcoin block</dt><dd><span data-d5="tip" data-wait="" data-off="offline"></span></dd></div>
+        <div><dt>Next block fee</dt><dd><span data-d5="fee" data-wait="" data-off="offline"></span><span class="d5-u">sat/vB</span></dd></div>
+        <div><dt>BTC</dt><dd><span data-d5="btc" data-wait="" data-off="offline"></span></dd></div>
+        <div><dt>TAC</dt><dd><span data-d5="tac" data-wait="" data-off="offline"></span></dd></div>
+        <div class="ft5-age"><dd><span data-d5="age:tip" data-wait="" data-off=""></span></dd></div>
+      </dl>
+      <p class="ft5-note">Live on Ethereum mainnet since 18 September 2026. Open source, MIT licence.</p>
+    </div>
   </div>
 </div>

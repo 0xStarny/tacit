@@ -1,0 +1,51 @@
+/* Verify v9: an audit the visitor works through. The trust split opens as two plain sentences; then a ledger of claims,
+   each with where to check it and a tick, beside a sticky seal drawn in characters that prints one band per tick
+   and shows the Tacit mark once every line is checked. No frame: rows on the page ground. */
+#verify > .v[data-v="9"] {
+  --k9-w: 1200px;
+  --k9-gap: clamp(16px, 2.4vw, 32px);
+  --ascii-clear: calc(var(--k9-w) / 2 + var(--k9-gap));
+  .k9 { width: 100%; max-width: calc(var(--k9-w) + 2 * var(--k9-gap)); margin-inline: auto; padding: var(--sec) var(--k9-gap); }
+  .k9-head { display: grid; justify-items: center; gap: 18px; max-width: 56rem; margin: 0 auto clamp(36px, 4.4vw, 56px); text-align: center; }
+  .k9-head .lead { max-width: 44rem; text-wrap: balance; }
+
+  .k9-trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); margin-bottom: clamp(40px, 5vw, 72px); }
+  .k9-trust p { padding-top: 16px; border-top: 1px solid var(--line-3); font-size: var(--t-17); line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+  .k9-trust b { display: block; margin-bottom: 6px; font-weight: 600; color: var(--ink); font-size: var(--t-21); letter-spacing: -0.015em; }
+
+  .k9-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+  .k9-list { border-top: 1px solid var(--line); }
+  .k9-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 28px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .k9-claim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+  .k9-claim .h4 { transition: color .25s var(--ease); }
+  .k9-claim .small { max-width: 40rem; text-wrap: pretty; }
+  .k9-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 6px; font-size: var(--t-15); }
+  .k9-copy { display: inline-flex; max-width: 100%; min-width: 0; height: 32px; align-items: center; padding: 0 12px; border-radius: 8px; background: var(--field); color: var(--ink); font-size: 13px; transition: background-color .15s; }
+  .k9-copy:hover { background: var(--raise); }
+  .k9-copy.done { color: var(--signal); }
+  .k9-copy { overflow: hidden; }
+  .k9-copy .addr { font-size: 13px; min-width: 0; }
+  .k9-tick { min-width: 9.5rem; margin-top: 2px; }
+  .k9-tick[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+  li.on .k9-claim .h4 { color: var(--ink-2); }
+
+  .k9-side { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; gap: 14px; }
+  .k9-art { position: relative; aspect-ratio: 1; border-radius: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+  .k9-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .k9-count { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .k9-n { font-size: var(--t-21); font-weight: 600; letter-spacing: -0.015em; }
+
+  @media (min-width: 1800px) { --k9-w: 1360px; }
+  @media (min-width: 2200px) { --k9-w: 1360px; }
+  @media (max-width: 900px) {
+    .k9-trust, .k9-body { grid-template-columns: minmax(0, 1fr); }
+    .k9-side { position: static; order: -1; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: center; gap: 8px 20px; }
+    .k9-side .k9-art { grid-row: span 2; }
+    .k9-count { flex-direction: column; align-items: start; gap: 6px; }
+  }
+  @media (max-width: 560px) {
+    .k9-list li { grid-template-columns: minmax(0, 1fr); }
+    .k9-tick { justify-self: start; }
+    .k9-side { grid-template-columns: 120px minmax(0, 1fr); }
+  }
+}

@@ -1,20 +1,46 @@
+/* The panel fills the first screen under the nav exactly: copy, then the art, then the strip of facts, all inside.
+   Direction 6 zooms its layout on big screens (d6.css); --h6-z mirrors that zoom so the height still lands on 100svh. */
 #hero > .v[data-v="6"] {
-  padding: calc(var(--nav-h) + 20px) 0 clamp(20px, 3vw, 36px);
+  --h6-z: 1;
+  --h6-gap: clamp(12px, 1.4vw, 20px);
+  padding: calc(var(--nav-h) + var(--h6-gap)) 0 var(--h6-gap);
 
   .h6-panel {
-    display: grid; grid-template-rows: auto minmax(200px, 1fr);
-    min-height: clamp(560px, calc(100svh - var(--nav-h) - 128px), 820px);
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    height: calc((100svh - var(--nav-h) - 2 * var(--h6-gap)) / var(--h6-z));
+    min-height: 540px;
   }
-  .h6-copy { display: grid; justify-items: center; text-align: center; gap: 22px; padding: clamp(56px, 7vw, 96px) var(--gut) 12px; }
-  .h6-t { font-size: var(--t-88); line-height: .98; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; max-width: 11.5em; }
+  .h6-copy {
+    display: grid; justify-items: center; text-align: center;
+    gap: clamp(14px, calc(2.4svh / var(--h6-z)), 24px);
+    padding: clamp(36px, calc(9svh / var(--h6-z)), 104px) var(--gut) clamp(16px, calc(3svh / var(--h6-z)), 36px);
+  }
+  .h6-t {
+    font-size: min(var(--t-88), calc(11.2svh / var(--h6-z)));
+    line-height: .98; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; max-width: 11.5em;
+  }
   .h6-lead { max-width: 40rem; text-wrap: balance; }
-  .ctas { margin-top: 4px; }
-  .h6-art { min-height: 200px; cursor: crosshair; }
-  .h6-strip { margin-top: clamp(22px, 3vw, 34px); padding-block: 6px; }
+  .ctas { margin-top: clamp(0px, calc(1svh / var(--h6-z)), 10px); }
+  .h6-art { min-height: 140px; cursor: crosshair; }
+  .h6-strip {
+    position: relative; z-index: 1; padding: 18px 0 19px;
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 55%, var(--white));
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .h6-strip::before, .h6-strip::after { content: ''; position: absolute; top: 0; bottom: 0; width: 9%; z-index: 1; pointer-events: none; }
+  .h6-strip::before { left: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 55%, var(--white)), transparent); }
+  .h6-strip::after { right: 0; background: linear-gradient(-90deg, color-mix(in srgb, var(--paper) 55%, var(--white)), transparent); }
+
+  @media (min-width: 1800px) { --h6-z: 1.18; }
+  @media (min-width: 2200px) { --h6-z: 1.36; }
+  @media (min-width: 2800px) { --h6-z: 1.62; }
 
   @media (max-width: 640px) {
-    .h6-panel { min-height: 0; grid-template-rows: auto 210px; }
-    .h6-copy { padding-top: 44px; gap: 18px; }
+    .h6-panel { height: auto; min-height: calc(100svh - var(--nav-h) - 2 * var(--h6-gap)); grid-template-rows: auto minmax(170px, 1fr) auto; }
+    .h6-copy { padding-top: 40px; gap: 16px; }
+    .h6-t { font-size: clamp(38px, 11.4vw, 46px); line-height: 1; }
     .ctas .btn { flex: 1 1 100%; }
+    .h6-strip { padding: 14px 0 15px; }
   }
 }

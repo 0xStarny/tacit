@@ -1,13 +1,23 @@
-/* Assets, as one row of four tall tiles: the coin struck in characters at the top, the facts at the foot. */
+/* Assets, as one row of four tall tiles: the coin struck in characters at the top, then its name, its facts and the
+   way in. The tiles share their rows (subgrid), so names, facts and links line up across the row. */
 #assets > .v[data-v="7"] {
-  .z7s-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
-  .z7s-tile { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; padding: 8px 8px 24px; border-radius: var(--z-r); background: var(--white); }
-  .z7s-art { position: relative; flex: none; height: clamp(220px, 19vw, 340px); border-radius: 14px; background: var(--field); overflow: hidden; }
-  .z7s-text { display: grid; gap: 14px; padding: 0 16px; align-content: start; justify-items: start; }
-  .z7s-text .h4 { text-wrap: balance; min-height: calc(2.5em + 24px); }
-  .z7s-sym { display: block; font: 400 var(--t-13)/1.4 var(--mono); color: var(--ink-3); letter-spacing: 0; margin-bottom: 6px; }
-  .z7s-rows { width: 100%; border-top: 1px solid var(--line); padding: 4px 0 0; }
-  .z7s-rows > div { border-bottom: 1px solid var(--line-2); }
-  @media (max-width: 1100px) { .z7s-grid { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 620px) { .z7s-grid { grid-template-columns: minmax(0, 1fr); } .z7s-tile { min-height: 0; } .z7s-art { flex: none; height: 200px; } }
+  .z7s-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .z7s-tile {
+    grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0;
+    padding: 8px 8px 22px; border-radius: var(--z-r);
+    background: linear-gradient(var(--card-top) 0, var(--white) 160px); box-shadow: 0 0 0 1px var(--line);
+  }
+  .z7s-art { position: relative; aspect-ratio: 5 / 4; border-radius: 14px; background: var(--field); overflow: hidden; }
+  .z7s-text { display: contents; }
+  .z7s-tile .h4 { padding: 22px 14px 18px; text-wrap: balance; }
+  .z7s-sym { display: block; font: 400 var(--t-13)/1.4 var(--mono); color: var(--ink-3); letter-spacing: 0; margin-bottom: 8px; }
+  .z7s-rows { margin: 0 14px; border-top: 1px solid var(--line); align-self: start; }
+  .z7s-rows > div { min-height: 40px; border-bottom: 1px solid var(--line-2); }
+  .z7s-rows dt { color: var(--ink-2); }
+  .z7s-tile .z7-link { justify-self: start; align-self: end; margin: 20px 14px 0; color: var(--ink); }
+  @media (max-width: 1100px) { .z7s-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .z7s-grid { grid-template-columns: minmax(0, 1fr); }
+    .z7s-art { aspect-ratio: auto; height: 200px; }
+  }
 }

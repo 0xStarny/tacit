@@ -1,0 +1,57 @@
+<div class="v" data-v="9" data-tone="paper">
+  <div class="k9">
+    <header class="k9-head">
+      <h2 class="h2">Your own audit</h2>
+      <p class="lead">Each line below is a claim and the place to check it. Tick a line off once you have looked, and the seal prints a little more of itself.</p>
+    </header>
+
+    <div class="k9-trust">
+      <p><b>You trust</b> Bitcoin and Ethereum consensus, SP1 and Groth16 soundness, the sp1-helios sync committee, the ceremonies (only for circuits that use them) and the price feeds for cUSD and the cBTC escrow.</p>
+      <p><b>You don&apos;t trust</b> Relayers, the hosted API or IPFS gateways. Liveness only depends on someone proving, and anyone can.</p>
+    </div>
+
+    <div class="k9-body">
+      <ol class="k9-list">
+        <li data-k="pool">
+          <div class="k9-claim"><h3 class="h4">The pool cannot be changed</h3><p class="small">No proxy, no upgrade path, no pause switch and no admin key over escrow, exits or payouts. The same holds for the router and the SP1 guests.</p>
+            <p class="k9-act"><a class="link" href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Open the pool on Etherscan</a><button type="button" class="k9-copy mono" data-copy="0x000000000Ed1eabD231Be41d93b719056F7febFC" title="Copy the address"><span class="addr"><span>0x000000000Ed1eabD231Be41d93b7190</span><span>56F7febFC</span></span></button></p></div>
+          <button type="button" class="btn btn-line btn-sm k9-tick" aria-pressed="false">Mark as checked</button>
+        </li>
+        <li data-k="live">
+          <div class="k9-claim"><h3 class="h4">Mainnet runs the code in the repository</h3><p class="small">One script compares what is deployed on mainnet with the source.</p>
+            <p class="k9-act"><button type="button" class="k9-copy mono" data-copy="node tools/verify-live.mjs" title="Copy the command">$ node tools/verify-live.mjs</button><a class="link" href="https://github.com/src-company/tacit/blob/main/docs/VERIFY-LIVE.md" rel="noopener">How it checks</a></p></div>
+          <button type="button" class="btn btn-line btn-sm k9-tick" aria-pressed="false">Mark as checked</button>
+        </li>
+        <li data-k="build">
+          <div class="k9-claim"><h3 class="h4">The programs rebuild byte for byte</h3><p class="small">Three SP1 programs and the Tacit chain's block program, each pinned by ELF hash to an immutable verifying key.</p>
+            <p class="k9-act"><a class="link" href="https://github.com/src-company/tacit/blob/main/docs/REPRODUCIBLE-BUILDS.md" rel="noopener">Rebuild them</a></p></div>
+          <button type="button" class="btn btn-line btn-sm k9-tick" aria-pressed="false">Mark as checked</button>
+        </li>
+        <li data-k="bridge">
+          <div class="k9-claim"><h3 class="h4">Nobody signs the bridge</h3><p class="small">No multisig, federation or attestor set signs a bridge message. Bitcoin roots are accepted after 24 confirmations, on proof alone.</p>
+            <p class="k9-act"><a class="link" href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Read the spec</a></p></div>
+          <button type="button" class="btn btn-line btn-sm k9-tick" aria-pressed="false">Mark as checked</button>
+        </li>
+        <li data-k="supply">
+          <div class="k9-claim"><h3 class="h4">TAC has a fixed supply</h3><p class="small">21,000,000, issued once on Bitcoin with zero mint authority. A page recomputes it in your browser from Bitcoin, IPFS and Ethereum.</p>
+            <p class="k9-act"><a class="link" href="https://tacit.finance/verify.html" rel="noopener">Recompute the supply</a></p></div>
+          <button type="button" class="btn btn-line btn-sm k9-tick" aria-pressed="false">Mark as checked</button>
+        </li>
+        <li data-k="ceremony">
+          <div class="k9-claim"><h3 class="h4">The ceremony is on record</h3><p class="small">176 contributions from 120 keys on 26 and 27 September 2026, sealed with Bitcoin block 968,840.</p>
+            <p class="k9-act"><a class="link" href="https://github.com/src-company/tacit/blob/main/docs/CEREMONY.md" rel="noopener">Read the transcript</a></p></div>
+          <button type="button" class="btn btn-line btn-sm k9-tick" aria-pressed="false">Mark as checked</button>
+        </li>
+      </ol>
+
+      <aside class="k9-side">
+        <div class="k9-art" aria-hidden="true"><canvas></canvas></div>
+        <div class="k9-count">
+          <p class="k9-n" aria-live="polite"><span data-role="n">None</span> of six checked</p>
+          <button type="button" class="lnk" data-role="reset" hidden>Start over</button>
+        </div>
+        <p class="micro">Your ticks stay in this browser only.</p>
+      </aside>
+    </div>
+  </div>
+</div>

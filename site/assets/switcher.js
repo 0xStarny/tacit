@@ -1,7 +1,7 @@
 /* Proposal switcher: one variant per section, a small control on each section, a global panel.
    Keys: 1 / 2 / 3 switch the section most in view, H hides every control. Picks persist in localStorage and the URL. */
 (() => {
-  const KEY = 'tacit-picks-5';
+  const KEY = 'tacit-picks-8';
   const HIDE = 'tacit-picks-hidden';
   const sections = [...document.querySelectorAll('.sec[data-section]')];
   if (!sections.length) return;

@@ -16,9 +16,9 @@
         ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.clearRect(0, 0, S.W, S.H);
         if (!im) return;
         sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, C, Rw);
-        const dW = Math.min(S.W, S.H) * 0.82, sxk = C / S.W, syk = Rw / S.H;
+        const dW = Math.min(S.W, S.H) * 0.78, sxk = C / S.W, syk = Rw / S.H;
         sx.setTransform(sxk, 0, 0, syk, S.W / 2 * sxk, S.H / 2 * syk);
-        sx.rotate(-0.25 + 0.04 * Math.sin(t * 0.3 + k));
+        sx.rotate(0.05 * Math.sin(t * 0.3 + k));
         sx.drawImage(im, -dW / 2, -dW / 2, dW, dW);
         const d = sx.getImageData(0, 0, C, Rw).data;
         const band = ((t * 0.11 + k * 0.27) % 1.5) - 0.25;

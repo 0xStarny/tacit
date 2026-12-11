@@ -1953,9 +1953,11 @@ void main() {
 })();
 
 /* ---- hero v6 ---- */
-/* Hero, direction 6: the ring rising under the panel's edge, in characters. Rings travel outward from it like a
-   horizon, a few notes (orange: yours) ride them, and a press in the art sends a ring of its own.
-   The strip under the panel lists facts; one item is the Bitcoin height, read from mempool.space, hidden if that fails. */
+/* Hero, direction 6: Tacit's mark rising under the panel's edge, in characters, like a sun on the horizon. The ring
+   carries a band of security tint and a lit arc that keeps going round (the books being checked); the orange t rises
+   inside it. Rings travel outward like a horizon, a few notes (orange: yours) ride them, and a press in the art sends
+   a ring of its own. The strip at the panel's foot lists facts; one item is the Bitcoin height, read from
+   mempool.space, hidden if that fails. */
 (() => {
   const D = window.TacitD6;
   const root = document.querySelector('#hero > .v[data-v="6"]');
@@ -1971,47 +1973,91 @@ void main() {
 
   const host = root.querySelector('.h6-art');
   const presses = [];
-  const TAU = Math.PI * 2;
+  const TAU = Math.PI * 2, PI = Math.PI;
+  const ease = (u) => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
+  let rise0 = null;
+
   const art = D.art(host, (x, W, H, t) => {
-    const R = Math.min(W * 0.3, H * 1.25, 460), cx = W / 2, cy = H + R * 0.34;
+    /* the mark rises once when first shown, then stays */
+    if (rise0 === null) rise0 = t;
+    const rise = D.reduce ? 1 : ease((t - rise0) / 2.6);
+    const R = Math.max(90, Math.min(W * 0.29, (H * 0.9) / 0.78));
+    const cx = W / 2, cy = H + R * 0.22 + (1 - rise) * R * 0.9;
     const far = Math.hypot(Math.max(cx, W - cx), cy) + 40;
-    /* rings outward */
-    const gap = Math.max(22, R * 0.085), ph = (t * 10) % gap;
-    x.lineWidth = Math.max(6, gap * 0.42);
+    const gap = Math.max(22, R * 0.09), ph = (t * 10) % gap;
+    x.lineCap = 'butt';
+
+    /* the horizon: rings travelling outward, brighter where a slow wave passes */
+    x.lineWidth = Math.max(6, gap * 0.4);
     for (let k = 0; ; k++) {
-      const r = R + gap * 0.9 + k * gap + ph;
+      const r = R + gap * 2.2 + k * gap + ph;
       if (r > far) break;
       const f = 1 - (r - R) / (far - R);
-      const segs = 72;
+      const segs = 90;
       for (let s = 0; s < segs; s++) {
-        const a0 = Math.PI + (s / segs) * Math.PI, a1 = a0 + Math.PI / segs + 0.002;
-        const w = 0.45 + 0.55 * Math.sin(a0 * 7 - t * 0.5 + k * 0.9) ** 2;
-        x.strokeStyle = `rgba(235,235,232,${(0.18 + 0.82 * f * f) * w})`;
+        const a0 = PI + (s / segs) * PI, a1 = a0 + PI / segs + 0.002;
+        const w = 0.35 + 0.65 * Math.sin(a0 * 6 - t * 0.45 + k * 0.8) ** 2;
+        x.strokeStyle = `rgba(235,235,232,${(0.1 + 0.9 * f * f) * w})`;
         x.beginPath(); x.arc(cx, cy, r, a0, a1); x.stroke();
       }
     }
-    /* the disc: rings drawn inward, slowly, the tint inside the seal */
+
+    /* a guilloche band hugging the ring: two crossing waves, as on a banknote's border */
+    x.lineWidth = Math.max(5, R * 0.02);
+    for (const [n, sgn, al] of [[22, 1, 0.95], [22, -1, 0.7], [15, 1, 0.45]]) {
+      x.strokeStyle = `rgba(235,235,232,${al})`;
+      x.beginPath();
+      for (let i = 0; i <= 360; i++) {
+        const a = PI + (i / 360) * PI;
+        const r = R + gap * (1.1 + 0.55 * Math.sin(n * a + sgn * t * 0.35));
+        const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+        i ? x.lineTo(px, py) : x.moveTo(px, py);
+      }
+      x.stroke();
+    }
+
+    /* the disc: sealed tint inside, drawn as slow inward rings */
     x.save(); x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.clip();
-    x.fillStyle = 'rgba(235,235,232,.16)'; x.fillRect(0, 0, W, H);
-    const g2 = gap * 0.7, ph2 = (t * 6) % g2;
-    x.lineWidth = g2 * 0.34;
-    for (let r = R - g2 * 0.8 - ph2; r > 4; r -= g2) {
-      x.strokeStyle = `rgba(235,235,232,${0.25 + 0.4 * (r / R)})`;
+    x.fillStyle = 'rgba(235,235,232,.1)'; x.fillRect(0, 0, W, H);
+    const g2 = gap * 0.62, ph2 = (t * 5) % g2;
+    x.lineWidth = g2 * 0.3;
+    for (let r = R - g2 * 0.9 - ph2; r > 4; r -= g2) {
+      x.strokeStyle = `rgba(235,235,232,${0.22 + 0.4 * (r / R)})`;
       x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.stroke();
     }
     x.restore();
-    /* the ring itself */
-    x.strokeStyle = '#F4F4F1'; x.lineWidth = Math.max(14, R * 0.07);
+
+    /* the ring itself, and the lit arc going round it */
+    const ringW = Math.max(16, R * 0.085);
+    x.strokeStyle = 'rgba(244,244,241,.82)'; x.lineWidth = ringW;
     x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.stroke();
+    const sweep = PI + ((t * 0.32) % 1) * PI;
+    for (let i = 0; i < 14; i++) {
+      const a1 = sweep - i * 0.035, a0 = a1 - 0.036;
+      x.strokeStyle = `rgba(255,255,255,${1 - i / 14})`; x.lineWidth = ringW * 1.12;
+      x.beginPath(); x.arc(cx, cy, R, a0, a1); x.stroke();
+    }
+
+    /* the t, in orange, on the logo's own 32 grid (ring r = 13 at 16,16) */
+    const s = R / 13, ox = cx - 16 * s, oy = cy - 16 * s;
+    x.strokeStyle = '#F7931A'; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.lineWidth = 2.8 * s;
+    x.beginPath(); x.moveTo(ox + 17.5 * s, oy + 7 * s); x.lineTo(ox + 13 * s, oy + 22.5 * s);
+    x.quadraticCurveTo(ox + 13 * s, oy + 25 * s, ox + 18 * s, oy + 24 * s); x.stroke();
+    x.lineWidth = 2.4 * s;
+    x.beginPath(); x.moveTo(ox + 10 * s, oy + 11 * s); x.lineTo(ox + 21 * s, oy + 11 * s); x.stroke();
+    x.lineCap = 'butt';
+
     /* notes riding the rings */
     x.fillStyle = '#F7931A';
-    const notes = [[R, 0.16, 0], [R, 0.16, 2.1], [R + gap * 3.9, -0.09, 1], [R + gap * 7.9, 0.06, 4]];
+    const notes = [[R + gap * 1.1, 0.14, 0.4], [R + gap * 1.1, 0.14, 2.3], [R + gap * 4.2, -0.08, 1], [R + gap * 7.2, 0.06, 2.8], [R + gap * 10.2, -0.045, 0.2]];
     for (const [r, v, p] of notes) {
-      const a = Math.PI + ((((p + t * v) % Math.PI) + Math.PI) % Math.PI);
+      const a = PI + ((((p + t * v) % PI) + PI) % PI);
       const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
       if (py > H + 4) continue;
-      x.beginPath(); x.arc(px, py, Math.max(7, R * 0.022), 0, TAU); x.fill();
+      x.beginPath(); x.arc(px, py, Math.max(7, R * 0.024), 0, TAU); x.fill();
     }
+
     /* rings sent by a press */
     for (let i = presses.length - 1; i >= 0; i--) {
       const p = presses[i], age = t - p.t;
@@ -2029,66 +2075,53 @@ void main() {
 })();
 
 /* ---- hero v7 ---- */
-/* Hero v7: a slow mesh of light drawn in characters across the panel, with one orange note crossing it from the
-   Bitcoin side to the Ethereum side. Cells under the headline, the figures and the buttons stay empty. */
+/* Hero v7: a slow mesh of light drawn in characters in the panel's right column, with one orange note crossing it
+   from the Bitcoin side to the Ethereum side. The drawing has its own zone: no words ever sit on it. Its edge
+   toward the copy and toward the figures thins out, so the field reads as bleeding off the panel's corner. */
 (() => {
   const root = document.querySelector('#hero > .v[data-v="7"]');
   if (!root || !window.Z7) return;
-  const panel = root.querySelector('.z7h-panel');
   const host = root.querySelector('.z7h-art');
-  const clears = [...root.querySelectorAll('[data-z7-clear]')];
-  let img = null, holes = [];
+  let img = null;
 
   const lights = [
-    { x: .18, y: .30, ax: .14, ay: .16, w: .21, s: .9, r: .34, k: 1 },
-    { x: .55, y: .22, ax: .20, ay: .12, w: .13, s: 1.7, r: .30, k: .9 },
-    { x: .82, y: .48, ax: .12, ay: .22, w: .17, s: 3.1, r: .36, k: 1 },
-    { x: .66, y: .80, ax: .22, ay: .10, w: .11, s: 4.4, r: .26, k: .7 },
+    { x: .34, y: .26, ax: .16, ay: .12, w: .21, s: .9, r: .40, k: 1 },
+    { x: .70, y: .18, ax: .18, ay: .10, w: .13, s: 1.7, r: .32, k: .9 },
+    { x: .80, y: .62, ax: .12, ay: .18, w: .17, s: 3.1, r: .38, k: 1 },
+    { x: .40, y: .74, ax: .20, ay: .10, w: .11, s: 4.4, r: .34, k: .8 },
   ];
-
-  function place(S) {
-    const pr = panel.getBoundingClientRect(), m = S.m, pad = 28;
-    holes = clears.map((el) => {
-      const r = el.getBoundingClientRect();
-      return [Math.floor((r.left - pr.left - pad) / m.w), Math.floor((r.top - pr.top - pad) / m.h), Math.ceil((r.right - pr.left + pad) / m.w), S.rows + 1];
-    });
-    /* the copy block clears everything to its left down to the bottom, so the art reads as one L */
-    if (holes[0]) holes[0][0] = -1;
-    if (holes[1]) { holes[1][0] = -1; holes[1][2] = S.cols + 1; }
-    img = S.sx.createImageData(S.cols, S.rows);
-  }
+  const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 
   Z7.art(host, {
     section: 'hero', res: 'cell', fps: 20, pointer: true,
-    size: (W) => (W > 1700 ? 14 : W > 900 ? 12 : 11),
-    resize: place,
+    size: (W) => (W > 900 ? 14 : W > 500 ? 12 : 11),
+    resize: (S) => { img = S.sx.createImageData(S.cols, S.rows); },
     draw(S, t) {
-      if (!img || img.width !== S.cols || img.height !== S.rows) place(S);
-      const d = img.data, C = S.cols, R = S.rows;
-      /* on a phone the drawing only has the strip above the headline: fit the field to that strip */
-      const YR = S.W < 760 && holes[0] ? Math.max(4, holes[0][1]) : R, asp = (YR * S.m.h) / S.W;
+      if (!img || img.width !== S.cols || img.height !== S.rows) img = S.sx.createImageData(S.cols, S.rows);
+      const d = img.data, C = S.cols, R = S.rows, asp = S.H / S.W;
+      const phone = S.W > S.H * 1.6;
       const px = S.ptr ? S.ptr.x - .5 : 0, py = S.ptr ? S.ptr.y - .5 : 0;
       const L = lights.map((l) => ({ x: l.x + l.ax * Math.sin(t * l.w + l.s) + px * .05, y: l.y + l.ay * Math.cos(t * l.w * 1.3 + l.s) + py * .05, r2: l.r * l.r, k: l.k }));
       /* the note: crosses left to right every 14 seconds along a gentle wave */
-      const ph = (t / 14) % 1, nx = -0.1 + ph * 1.2, ny = .38 + .12 * Math.sin(ph * Math.PI * 2 + 1);
+      const ph = (t / 14) % 1, nx = -0.1 + ph * 1.2, ny = .42 + .14 * Math.sin(ph * Math.PI * 2 + 1);
       for (let r = 0; r < R; r++) {
-        const y = r / YR;
+        const y = r / R;
+        /* thin out toward the figures below (desktop) or the headline below (phone) */
+        const fy = 1 - smooth(phone ? .62 : .78, 1, y);
         for (let c = 0; c < C; c++) {
           const x = c / C, i = (r * C + c) * 4;
+          const fx = phone ? 1 : smooth(0, .16, x);
           let v = 0;
           for (const l of L) { const dx = x - l.x, dy = (y - l.y) * asp; v += l.k * Math.exp(-(dx * dx + dy * dy) / l.r2 * 2.2); }
           const band = 0.5 + 0.5 * Math.sin((x * 9 + y * 5) + v * 6 - t * .35);
-          v = Math.min(1, v * (0.5 + 0.55 * band));
+          v = Math.min(1, v * (0.5 + 0.55 * band)) * fx * fy;
           const ndx = (x - nx), ndy = (y - ny) * asp;
-          const trail = ndx < 0 && ndx > -0.28 ? Math.exp(-(ndy * ndy) / 0.0009) * (1 + ndx / 0.28) : 0;
-          const head = Math.exp(-(ndx * ndx + ndy * ndy) / 0.0012);
-          const o = Math.max(head, trail * .8);
+          const trail = ndx < 0 && ndx > -0.32 ? Math.exp(-(ndy * ndy) / 0.00035) * (1 + ndx / 0.32) : 0;
+          const head = Math.exp(-(ndx * ndx + ndy * ndy) / 0.0007);
+          const o = Math.max(head, trail * .8) * Math.min(fx * 1.4, 1) * fy;
           if (o > 0.18) { d[i] = 247; d[i + 1] = 147; d[i + 2] = 26; d[i + 3] = Math.min(255, 120 + o * 160); }
           else { const vv = Math.pow(v, 1.35), g = 150 + vv * 90; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = v < 0.08 ? 0 : vv * 190; }
         }
-      }
-      for (const [x0, y0, x1, y1] of holes) {
-        for (let r = Math.max(0, y0); r < Math.min(R, y1); r++) for (let c = Math.max(0, x0); c < Math.min(C, x1); c++) d[(r * C + c) * 4 + 3] = 0;
       }
       S.sx.putImageData(img, 0, 0);
       return true;
@@ -2480,7 +2513,7 @@ void main() {
         x.beginPath();
         for (let k = -h; k < w + h; k += step) { x.moveTo(k, 0); x.lineTo(k + h * .6, h); }
         x.stroke();
-        const s = Math.min(w, h) / 24 * 0.78;
+        const s = Math.min(w, h) / 24 * 0.86;
         x.setTransform(s, 0, 0, s, (w - 24 * s) / 2, (h - 24 * s) / 2);
         x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 2.3;
         ps.forEach((p, i) => {
@@ -2769,42 +2802,70 @@ void main() {
 })();
 
 /* ---- privacy v6 ---- */
-/* Privacy, direction 6: two equal cards, hidden and public. Under the public list, the transaction graph anyone can
-   read, drawn in characters: addresses as small rings, payments as lines, and a note entering the pool in orange.
-   The graph is fixed per size, only the travelling payments move. */
+/* Privacy, direction 6: two cards, hidden and public. At the foot of the public card, the transaction graph anyone can
+   read, drawn in characters: addresses as small rings, payments as lines travelling right, into the pool's ring on the
+   right edge. A note that enters the pool (orange) is visible up to the boundary and gone past it: inside the ring
+   only the tint shows. The graph is fixed per size; only the payments move. */
 (() => {
   const D = window.TacitD6;
   const root = document.querySelector('#privacy > .v[data-v="6"]');
   if (!D || !root) return;
-  let nodes = null, edges = null, key = '';
+  const TAU = Math.PI * 2;
+  let nodes = null, edges = null, pool = null, key = '';
+
   function build(W, H) {
-    let s = 7;
+    let s = 11;
     const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    const n = Math.max(8, Math.round(W / 46));
-    nodes = Array.from({ length: n }, (_, i) => ({ x: 24 + (i + rnd() * 0.6) * ((W - 48) / n), y: 22 + rnd() * (H - 44) }));
-    edges = [];
-    for (let i = 0; i < n; i++) {
-      const a = Math.min(n - 1, i + 1 + Math.floor(rnd() * 2)), b = Math.min(n - 1, i + 2 + Math.floor(rnd() * 3));
-      if (a !== i) edges.push([i, a, rnd()]);
-      if (b !== i && b !== a && rnd() > 0.4) edges.push([i, b, rnd()]);
+    const pr = Math.min(H * 0.4, W * 0.15);
+    pool = { x: W - pr - Math.max(18, W * 0.04), y: H / 2, r: pr };
+    const left = 26, right = pool.x - pr - 40;
+    const cols = Math.max(4, Math.round((right - left) / 96));
+    nodes = [];
+    for (let c = 0; c < cols; c++) {
+      const per = 2 + Math.floor(rnd() * 2);
+      for (let k = 0; k < per; k++) {
+        nodes.push({ c, x: left + (c + 0.15 + rnd() * 0.5) * ((right - left) / (cols - 0.4)), y: 22 + ((k + 0.2 + rnd() * 0.6) / per) * (H - 44) });
+      }
     }
+    edges = [];
+    nodes.forEach((n, i) => {
+      const next = nodes.map((m, j) => [m, j]).filter(([m]) => m.c === n.c + 1);
+      if (!next.length) {
+        /* last column: every other address deposits into the pool */
+        if (rnd() > 0.35) edges.push({ a: n, b: { x: pool.x, y: pool.y + (rnd() - 0.5) * pool.r * 0.6 }, r: rnd(), into: true });
+        return;
+      }
+      const t1 = next[Math.floor(rnd() * next.length)][0];
+      edges.push({ a: n, b: t1, r: rnd() });
+      if (rnd() > 0.5) { const t2 = next[Math.floor(rnd() * next.length)][0]; if (t2 !== t1) edges.push({ a: n, b: t2, r: rnd() }); }
+    });
   }
+
   D.art(root.querySelector('.p6-art'), (x, W, H, t) => {
     const k = Math.round(W) + 'x' + Math.round(H);
     if (k !== key) { key = k; build(W, H); }
     x.lineCap = 'round';
-    x.strokeStyle = 'rgba(235,235,232,.6)'; x.lineWidth = 5;
-    for (const [a, b] of edges) { x.beginPath(); x.moveTo(nodes[a].x, nodes[a].y); x.lineTo(nodes[b].x, nodes[b].y); x.stroke(); }
-    for (const p of nodes) {
-      x.fillStyle = 'rgba(240,240,237,1)';
-      x.beginPath(); x.arc(p.x, p.y, 10, 0, Math.PI * 2); x.fill();
-    }
-    /* payments travelling along the edges; every fifth one is a note entering the pool */
-    edges.forEach(([a, b, r], i) => {
-      const f = (t * 0.18 + r) % 1, A = nodes[a], B = nodes[b];
-      const px = A.x + (B.x - A.x) * f, py = A.y + (B.y - A.y) * f;
-      x.fillStyle = i % 5 === 0 ? '#F7931A' : 'rgba(255,255,255,1)';
-      x.beginPath(); x.arc(px, py, i % 5 === 0 ? 10 : 6, 0, Math.PI * 2); x.fill();
+    /* the open graph */
+    x.strokeStyle = "rgba(235,235,232,.55)"; x.lineWidth = 6;
+    for (const e of edges) { x.beginPath(); x.moveTo(e.a.x, e.a.y); x.lineTo(e.b.x, e.b.y); x.stroke(); }
+    x.lineWidth = 8; x.strokeStyle = "rgba(244,244,241,1)";
+    for (const p of nodes) { x.beginPath(); x.arc(p.x, p.y, 13, 0, TAU); x.stroke(); }
+    /* the pool: tint inside a ring */
+    x.save(); x.beginPath(); x.arc(pool.x, pool.y, pool.r, 0, TAU); x.clip();
+    x.fillStyle = 'rgba(235,235,232,.18)'; x.fillRect(0, 0, W, H);
+    x.lineWidth = 3; x.strokeStyle = 'rgba(235,235,232,.42)';
+    const ph = (t * 6) % 12;
+    for (let d = -H - pool.r * 2; d < W; d += 12) { x.beginPath(); x.moveTo(d + ph, 0); x.lineTo(d + ph + H, H); x.stroke(); }
+    x.restore();
+    x.lineWidth = Math.max(10, pool.r * 0.12); x.strokeStyle = 'rgba(244,244,241,.95)';
+    x.beginPath(); x.arc(pool.x, pool.y, pool.r, 0, TAU); x.stroke();
+    /* payments on the graph; the ones heading into the pool are notes (orange), cut at the ring */
+    edges.forEach((e) => {
+      const f = (t * 0.16 + e.r) % 1;
+      const px = e.a.x + (e.b.x - e.a.x) * f, py = e.a.y + (e.b.y - e.a.y) * f;
+      if (e.into && Math.hypot(px - pool.x, py - pool.y) < pool.r + 4) return;
+      x.fillStyle = e.into ? '#F7931A' : 'rgba(255,255,255,1)';
+      x.beginPath(); x.arc(px, py, e.into ? 13 : 9, 0, TAU); x.fill();
     });
   }, { size: 11, k: 2 });
 })();
@@ -3160,9 +3221,9 @@ void main() {
         ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.clearRect(0, 0, S.W, S.H);
         if (!im) return;
         sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, C, Rw);
-        const dW = Math.min(S.W, S.H) * 0.82, sxk = C / S.W, syk = Rw / S.H;
+        const dW = Math.min(S.W, S.H) * 0.78, sxk = C / S.W, syk = Rw / S.H;
         sx.setTransform(sxk, 0, 0, syk, S.W / 2 * sxk, S.H / 2 * syk);
-        sx.rotate(-0.25 + 0.04 * Math.sin(t * 0.3 + k));
+        sx.rotate(0.05 * Math.sin(t * 0.3 + k));
         sx.drawImage(im, -dW / 2, -dW / 2, dW, dW);
         const d = sx.getImageData(0, 0, C, Rw).data;
         const band = ((t * 0.11 + k * 0.27) % 1.5) - 0.25;
@@ -3590,6 +3651,411 @@ void main() {
   });
 })();
 
+/* ---- how v8 ---- */
+/* How it works v8. First the small art helper the four v8/v9 proposals of How and Verify share (window.TacitArt8):
+   one canvas kept alive only while its variant is shown, on screen and the tab visible; it either fills a source canvas
+   that TacitAscii.post() turns into characters, or paints glyphs itself. Pixel ratio capped at 2; with
+   prefers-reduced-motion it draws one still frame, and again only when asked. Then the stepper itself. */
+(() => {
+  if (window.TacitArt8) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FONT = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  const measure = (s) => (window.TacitAscii ? TacitAscii.measure(s) : { w: s * 0.6, h: Math.round(s * 1.32), size: s });
+  const prop = (el, n, fb) => getComputedStyle(el).getPropertyValue(n).trim() || fb;
+  const colors = (el) => ({ base: prop(el, '--ink-3', '#86878D'), ink: prop(el, '--ink', '#E4E4E1'), dim: prop(el, '--ink-2', '#9A9BA1'), sig: prop(el, '--signal', '#F7931A'), line: prop(el, '--line-3', 'rgba(228,228,225,.22)') });
+
+  function art(host, o) {
+    const cv = host.querySelector('canvas') || host.appendChild(document.createElement('canvas'));
+    cv.setAttribute('aria-hidden', 'true');
+    const ctx = cv.getContext('2d');
+    const src = document.createElement('canvas');
+    const sx = src.getContext('2d', { willReadFrequently: true });
+    const S = { host, cv, ctx, src, sx, W: 0, H: 0, dpr: 1, m: null, cols: 0, rows: 0, col: colors(host) };
+    let raf = 0, t = 0, last = 0, acc = 0, onScreen = false;
+    const fps = o.fps || 24;
+    function resize() {
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      S.dpr = Math.min(2, devicePixelRatio || 1);
+      S.W = r.width; S.H = r.height;
+      cv.width = Math.round(S.W * S.dpr); cv.height = Math.round(S.H * S.dpr);
+      S.m = measure(typeof o.size === 'function' ? o.size(S.W, S.H) : o.size || 12);
+      S.cols = Math.ceil(S.W / S.m.w); S.rows = Math.ceil(S.H / S.m.h);
+      const k = (o.res || 0.5) * S.dpr;
+      src.width = Math.max(1, Math.round(S.W * k)); src.height = Math.max(1, Math.round(S.H * k)); S.k = k;
+      S.col = colors(host);
+      return true;
+    }
+    function draw() {
+      if (!S.W && !resize()) return;
+      const post = o.draw(S, t);
+      if (post && window.TacitAscii) TacitAscii.post(src, cv, { W: S.W, H: S.H, dpr: S.dpr, size: S.m.size, base: S.col.base, ink: S.col.ink, sig: S.col.sig });      if (o.after) o.after(S, t);
+    }
+    const live = () => onScreen && !document.hidden && host.offsetParent !== null;
+    function frame(now) {
+      raf = 0;
+      if (!live()) return;
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.1, (now - last) / 1000 || 0);
+      last = now; acc += dt;
+      if (acc < 1 / fps) return;
+      t += acc; acc = 0;
+      draw();
+    }
+    function start() {
+      if (raf || !live()) return;
+      if (!resize()) return;
+      draw();
+      if (!reduce) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    }
+    function stop() { cancelAnimationFrame(raf); raf = 0; }
+    new ResizeObserver(() => { if (host.offsetParent !== null && resize()) draw(); }).observe(host);
+    new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; onScreen ? start() : stop(); }, { rootMargin: '80px' }).observe(host);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    document.addEventListener('tacit:show', () => { stop(); requestAnimationFrame(() => { if (host.offsetParent !== null) { S.W = 0; start(); } }); });
+    document.addEventListener('tacit:theme', () => { S.col = colors(host); if (S.W) draw(); });
+    return { S, draw, start, stop, get live() { return live(); } };
+  }
+
+  /* glyph layers: [[color, alpha, [c, r, ch, ...]], ...] */
+  function paint(S, layers) {
+    const x = S.ctx, m = S.m;
+    x.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    x.font = FONT(m.size); x.textBaseline = 'top';
+    for (const [color, alpha, arr] of layers) {
+      if (!arr.length) continue;
+      x.fillStyle = color; x.globalAlpha = alpha;
+      for (let i = 0; i < arr.length; i += 3) x.fillText(arr[i + 2], arr[i] * m.w, arr[i + 1] * m.h);
+    }
+    x.globalAlpha = 1;
+  }
+
+  /* the Bitcoin tip height from mempool.space, shared and refreshed once a minute while someone asks */
+  let tip = null, tipAt = 0, pending = null;
+  async function height() {
+    if (tip && Date.now() - tipAt < 60000) return tip;
+    if (pending) return pending;
+    pending = fetch('https://mempool.space/api/blocks/tip/height', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+      .then((s) => { const n = parseInt(s, 10); if (n > 0) { tip = n; tipAt = Date.now(); } return tip; })
+      .catch(() => tip)
+      .finally(() => { pending = null; });
+    return pending;
+  }
+
+  /* the Tacit mark (ring and t on a 32 grid) as per-cell coverage for a cols x rows glyph grid; k = share of the
+     shorter side it fills. Cached per size. */
+  const logos = new Map();
+  function logo(cols, rows, m, k = 0.84) {
+    const id = `${cols}x${rows}x${m.size}x${k}`;
+    if (logos.has(id)) return logos.get(id);
+    const R = 3, cw = cols * R, ch = Math.round(rows * R * m.h / m.w);
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    const s = Math.min(cw, ch) / 32 * k, ox = (cw - 32 * s) / 2, oy = (ch - 32 * s) / 2;
+    x.setTransform(s, 0, 0, s, ox, oy); x.lineCap = 'round'; x.lineJoin = 'round';
+    x.strokeStyle = '#f00'; x.lineWidth = 2.5; x.beginPath(); x.arc(16, 16, 13, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = '#0f0'; x.lineWidth = 2.8; x.beginPath(); x.moveTo(17.5, 7); x.lineTo(13, 22.5); x.quadraticCurveTo(13, 25, 18, 24); x.stroke();
+    x.lineWidth = 2.4; x.beginPath(); x.moveTo(10, 11); x.lineTo(21, 11); x.stroke();
+    const d = x.getImageData(0, 0, cw, ch).data, ry = ch / rows;
+    const ring = new Float32Array(cols * rows), tee = new Float32Array(cols * rows);
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+      let a = 0, b = 0, n = 0;
+      for (let yy = Math.floor(r * ry); yy < Math.min(ch, Math.floor((r + 1) * ry)); yy++) for (let xx = q * R; xx < (q + 1) * R; xx++) { const i = (yy * cw + xx) * 4; a += d[i]; b += d[i + 1]; n++; }
+      if (n) { ring[r * cols + q] = a / n / 255; tee[r * cols + q] = b / n / 255; }
+    }
+    const out = { ring, tee };
+    logos.set(id, out);
+    return out;
+  }
+
+  window.TacitArt8 = { art, paint, measure, colors, FONT, reduce, height, logo };
+})();
+
+(() => {
+  const root = document.querySelector('#how > .v[data-v="8"]');
+  const A = window.TacitArt8;
+  if (!root || !A) return;
+  const $ = (r) => root.querySelector(`[data-role="${r}"]`);
+  const tabs = [...root.querySelectorAll('.h8-bar .box-tabs a')];
+  const legend = [...root.querySelectorAll('.h8-legend span')];
+  const title = $('title'), text = $('text'), where = $('where'), check = $('check'), conf = $('conf');
+  const prev = $('prev'), next = $('next');
+
+  const STEPS = [
+    { title: 'Your note starts on Bitcoin', where: 'Bitcoin', check: 'Any indexer running the spec', conf: 'Not needed yet', zone: 0,
+      text: 'It sits in a Taproot envelope. Its amount is a Pedersen commitment with a range proof, so anyone can check that the books balance and only your key can read it.' },
+    { title: 'A proof carries it across', where: 'Crossing', check: 'An SP1 program', conf: '', zone: 1,
+      text: 'You burn the note on Bitcoin, paying only BTC. A relay of every Bitcoin header feeds an SP1 program, and Ethereum accepts its result after 24 confirmations.' },
+    { title: 'The same note, now on Ethereum', where: 'Ethereum', check: 'The private pool', conf: '24 of 24', zone: 2,
+      text: 'It is the same secp256k1 commitment on both chains, so nothing is reissued and nobody holds it for you. In the private pool you can swap, borrow, farm or pay, without gas.' },
+    { title: 'And back to Bitcoin', where: 'Crossing', check: 'An SP1 light-client proof', conf: 'Not needed', zone: 1,
+      text: 'To come back, an SP1 light-client proof of the pool is verified on the Bitcoin side. No multisig, federation or attestor set signs a bridge message, either way.' },
+  ];
+  let step = 0, since = 0, auto = !A.reduce, clock = 0;
+
+  function set(k, user) {
+    step = (k + STEPS.length) % STEPS.length;
+    since = 0;
+    if (user) auto = false;
+    const s = STEPS[step];
+    tabs.forEach((a, i) => { const on = i === step; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); a.setAttribute('aria-selected', String(on)); });
+    legend.forEach((l, i) => l.classList.toggle('on', i === s.zone));
+    title.textContent = s.title; text.textContent = s.text; where.textContent = s.where; check.textContent = s.check;
+    conf.textContent = s.conf || '0 of 24';
+    conf.classList.toggle('n', /\d/.test(conf.textContent));
+    prev.disabled = step === 0;
+    next.textContent = step === STEPS.length - 1 ? 'Start again' : 'Next step';
+    [where, check].forEach((el) => { el.classList.add('fresh'); setTimeout(() => el.classList.remove('fresh'), 700); });
+    if (A.reduce) { if (step === 1) conf.textContent = '24 of 24'; scene.draw(); }
+  }
+  tabs.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); set(i, true); }));
+  prev.addEventListener('click', () => set(step - 1, true));
+  next.addEventListener('click', () => set(step + 1, true));
+  root.querySelector('.h8-bar .box-tabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault(); set(step + (e.key === 'ArrowRight' ? 1 : -1), true); tabs[step].focus();
+  });
+
+  /* the scene, drawn in a small source canvas and posted as characters */
+  const ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const note = { x: -1, y: -1 };
+  let lastT = 0, marks = null;
+  const scene = A.art(root.querySelector('.h8-art'), {
+    res: 0.5, fps: 24,
+    size: (W) => (W > 1100 ? 12 : W > 600 ? 11 : 8),
+    draw(S, t) {
+      const x = S.sx, w = S.src.width, h = S.src.height, narrow = w / h < 2, u = narrow ? Math.min(w / 11, h / 6) : Math.min(w / 18, h / 6.4);
+      const dt = Math.max(0, Math.min(0.2, t - lastT)); lastT = t;
+      if (!A.reduce) {
+        since += dt; if (step !== 0) clock += dt;
+        if (auto && since > 7.5) set(step + 1, false);
+        if (step === 1) { const c = Math.min(24, Math.floor(since / 4.2 * 24)); conf.textContent = c + ' of 24'; }
+      }
+      const p = A.reduce ? 1 : ease(since / 4.2);
+      x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h);
+      x.lineCap = 'round'; x.lineJoin = 'round';
+      const zone = STEPS[step].zone;
+      const lit = (z) => (z === zone ? 1 : 0.55);
+      const cy = h * 0.5;
+
+      /* Bitcoin: a strip of blocks; a new one slides in now and then */
+      const bs = u * 1.5, gap = u * 0.55, right = w * (narrow ? 0.3 : 0.33);
+      /* blocks move only while the note is away (the clock pauses on step one), so the note never jumps */
+      const slide = A.reduce ? 0 : ease(((clock % 6) - 4.8) / 1.2);
+      x.save(); x.beginPath(); x.rect(0, 0, right + u * 0.2, h); x.clip();
+      for (let k = -1; k < 7; k++) {
+        const bx = right - bs - (k + slide) * (bs + gap);
+        const a = lit(0) * (k === -1 ? slide : 1) * Math.max(0, 1 - Math.max(0, k - 2) * 0.2);
+        if (a <= 0.01 || bx + bs < 0) continue;
+        x.globalAlpha = a;
+        x.strokeStyle = '#fff'; x.lineWidth = u * 0.16; x.strokeRect(bx, cy - bs / 2, bs, bs);
+        x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = u * 0.07;
+        x.beginPath(); for (let q = 1; q < 4; q++) { const yy = cy - bs / 2 + q * bs / 4; x.moveTo(bx + u * 0.3, yy); x.lineTo(bx + bs - u * 0.3, yy); } x.stroke();
+        x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = u * 0.1;
+        x.beginPath(); x.moveTo(bx - gap, cy); x.lineTo(bx, cy); x.stroke();
+      }
+      x.restore(); x.globalAlpha = 1;
+      const tipX = right - bs / 2 - slide * (bs + gap); /* centre of the block that holds the note */
+
+      /* Ethereum: the pool's ring, other people's notes moving inside it */
+      const ex = w * (narrow ? 0.8 : 0.79), rr = Math.min(h * 0.38, w * (narrow ? 0.17 : 0.15));
+      x.globalAlpha = lit(2);
+      x.strokeStyle = '#fff'; x.lineWidth = u * 0.2; x.beginPath(); x.arc(ex, cy, rr, 0, Math.PI * 2); x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = u * 0.08; x.beginPath(); x.arc(ex, cy, rr * 0.7, 0, Math.PI * 2); x.stroke();
+      for (let k = 0; k < 9; k++) {
+        const a = k * 0.7 + t * 0.1 * (k % 2 ? 1 : -1), d = rr * (0.25 + 0.14 * (k % 3));
+        const s = u * 0.42; x.fillStyle = 'rgba(255,255,255,.75)';
+        x.fillRect(ex + Math.cos(a) * d - s / 2, cy + Math.sin(a) * d - s / 2, s, s);
+      }
+      x.globalAlpha = 1;
+
+      /* the proof: two lanes between the chains, the upper one out, the lower one back, with 24 marks */
+      const L = right + u * 0.6, R = ex - rr - u * 0.6;
+      const up = (k) => [lerp(L, R, k), cy - Math.sin(Math.PI * k) * h * 0.24 - h * 0.04];
+      const dn = (k) => [lerp(R, L, k), cy + Math.sin(Math.PI * k) * h * 0.24 + h * 0.04];
+      const lane = (fn, on) => {
+        x.globalAlpha = on ? 1 : 0.55;
+        x.strokeStyle = '#fff'; x.lineWidth = u * (on ? 0.14 : 0.08); x.setLineDash([u * 0.5, u * 0.4]);
+        x.beginPath(); for (let k = 0; k <= 48; k++) { const q = fn(k / 48); k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); } x.stroke(); x.setLineDash([]);
+      };
+      lane(up, step === 1); lane(dn, step === 3);
+      x.globalAlpha = 1;
+      /* the 24 confirmations are painted as glyphs after the scene (see after()) */
+      marks = { mid: (L + R) / 2 / S.k, y: Math.max(S.m.h * 1.5, (cy - h * 0.4) / S.k), filled: step === 1 ? Math.floor(p * 24 + 0.0001) : step === 2 ? 24 : 0 };
+
+      /* the note: orange, always the same size, sealed; it glides to where the step puts it */
+      let tx, ty;
+      if (step === 0) { tx = tipX; ty = cy; }
+      else if (step === 1) { [tx, ty] = up(p); }
+      else if (step === 2) { const a = Math.PI + (A.reduce ? 0 : t * 0.35); tx = ex + Math.cos(a) * rr * 0.5; ty = cy + Math.sin(a) * rr * 0.5; }
+      else { [tx, ty] = dn(p); }
+      if (step === 3 && p >= 1) { tx = tipX; ty = cy; }
+      if (note.x < 0 || A.reduce) { note.x = tx; note.y = ty; }
+      const k = step === 1 || step === 3 ? 1 : Math.min(1, dt * 6);
+      note.x = lerp(note.x, tx, k); note.y = lerp(note.y, ty, k);
+      const ns = u * 0.95;
+      x.fillStyle = '#F7931A'; x.fillRect(note.x - ns / 2, note.y - ns / 2, ns, ns);
+      return true;
+    },
+    /* one row of 24 marks over the proof: '#' for a confirmation seen, '-' for one still to come */
+    after(S) {
+      if (!marks) return;
+      const m = S.m, n = 24, room = Math.floor(S.cols * 0.36);
+      const step2 = room >= n * 2 ? 2 : 1;
+      const c0 = Math.round(marks.mid / m.w - (n * step2) / 2), r = Math.round(marks.y / m.h);
+      const on = [], off = [];
+      for (let k = 0; k < n; k++) (k < marks.filled ? on : off).push(c0 + k * step2, r, k < marks.filled ? '#' : '-');
+      A.paint(S, [[S.col.base, 0.75, off], [S.col.ink, 1, on]]);
+    },
+  });
+
+  set(0, false);
+
+  /* the live Bitcoin height, quietly absent if mempool.space does not answer */
+  const tip = $('tip'), hv = $('height');
+  async function read() {
+    if (root.offsetParent === null) return;
+    const n = await A.height();
+    if (n) { hv.textContent = n.toLocaleString('en-US'); tip.hidden = false; }
+  }
+  let timer = 0;
+  new IntersectionObserver((es) => {
+    clearInterval(timer);
+    if (es[0].isIntersecting) { read(); timer = setInterval(read, 60000); }
+  }).observe(root);
+  document.addEventListener('tacit:show', (e) => { if (e.detail && (e.detail.section === 'how' || e.detail.section === '*') && root.offsetParent !== null) read(); });
+})();
+
+/* ---- how v9 ---- */
+/* How it works v9: a slider moves one note from Bitcoin to Ethereum. Both boxes report what their chain knows, and the
+   proof between them is drawn in characters: 24 confirmation blocks fill, then the note crosses. Until the visitor
+   touches the slider it moves on its own while the section is on screen (never under reduced motion). */
+(() => {
+  const root = document.querySelector('#how > .v[data-v="9"]');
+  const A = window.TacitArt8;
+  if (!root || !A) return;
+  const $ = (r) => root.querySelector(`[data-role="${r}"]`);
+  const range = root.querySelector('.h9-range');
+  const marks = [...root.querySelectorAll('.h9-marks span')];
+  const btc = root.querySelector('[data-side="btc"]'), eth = root.querySelector('[data-side="eth"]');
+  const bFld = btc.querySelector('.h9-fld'), eFld = $('e-fld');
+  const B = { state: $('b-state'), inn: $('b-in'), fee: $('b-fee') };
+  const E = { state: $('e-state'), conf: $('e-conf'), proof: $('e-proof'), empty: $('e-empty'), seal: $('e-seal') };
+  const say = $('say');
+
+  const BURN = 0.26, PROVEN = 0.74, HERE = 0.88;
+  const SAY = [
+    'Your note is on Bitcoin. Its amount is sealed, and only your key can read it.',
+    'You burn the note on Bitcoin and pay the fee in BTC alone. The amount stays sealed.',
+    'A relay of every Bitcoin header feeds an SP1 program that proves the burn. Ethereum waits for 24 confirmations.',
+    'Ethereum checks the proof. Nobody signs anything: no multisig, no federation, no attestor set.',
+    'The same commitment is now spendable in the private pool on Ethereum, with your key alone.',
+  ];
+  let v = 0, phase = -1;
+  const put = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+  function render(x) {
+    v = x;
+    range.style.setProperty('--p', (x * 100).toFixed(1) + '%');
+    const ph = x < 0.2 ? 0 : x < BURN + 0.02 ? 1 : x < PROVEN ? 2 : x < HERE ? 3 : 4;
+    const conf = x < BURN ? 0 : x >= PROVEN ? 24 : Math.floor(((x - BURN) / (PROVEN - BURN)) * 24);
+    put(B.state, x < 0.2 ? 'Unspent' : 'Burned');
+    put(B.inn, x < 0.2 ? 'A Taproot envelope' : 'Nothing now');
+    put(B.fee, x < 0.2 ? 'Nothing yet' : 'BTC only');
+    bFld.classList.toggle('gone', x >= 0.2);
+    bFld.classList.toggle('priv', x < 0.2);
+    put(E.conf, conf + ' of 24');
+    put(E.proof, x < BURN ? 'Waiting' : x < PROVEN ? 'Being proven' : 'Accepted');
+    const here = x >= HERE;
+    put(E.state, here ? 'Spendable' : 'Not here yet');
+    E.empty.hidden = here; E.seal.hidden = !here;
+    eFld.classList.toggle('priv', here);
+    E.proof.classList.toggle('yours', x >= PROVEN && x < HERE);
+    btc.classList.toggle('lit', x < 0.2);
+    eth.classList.toggle('lit', here);
+    marks.forEach((m, i) => m.classList.toggle('on', i === [0, 1, 1, 2, 3][ph]));
+    if (ph !== phase) { phase = ph; say.textContent = SAY[ph]; }
+    range.setAttribute('aria-valuetext', SAY[ph]);
+    if (+range.value !== Math.round(x * 1000)) range.value = Math.round(x * 1000);
+    if (A.reduce) scene.draw();
+  }
+
+  /* the visitor takes over as soon as they touch it */
+  let auto = !A.reduce, hold = 0;
+  const take = () => { auto = false; };
+  range.addEventListener('pointerdown', take);
+  range.addEventListener('keydown', take);
+  range.addEventListener('input', () => { take(); render(+range.value / 1000); });
+
+  const ease = (q) => (q < 0 ? 0 : q > 1 ? 1 : q * q * (3 - 2 * q));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  let lastT = 0;
+  const scene = A.art(root.querySelector('.h9-art'), {
+    res: 0.5, fps: 24,
+    size: (W) => (W > 380 ? 12 : 11),
+    draw(S, t) {
+      const dt = Math.max(0, Math.min(0.2, t - lastT)); lastT = t;
+      if (auto) {
+        if (hold > 0) hold -= dt;
+        else if (v >= 1) { render(0); hold = 1.2; }
+        else { const nx = Math.min(1, v + dt / 11); render(nx); if (nx >= 1) hold = 2.5; }
+      }
+      /* painted glyph by glyph, so each confirmation block reads as one block */
+      const c = S.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S.cv.width, S.cv.height);
+      const cols = S.cols, rows = S.rows, wide = S.W > S.H * 1.4;
+      const C = wide ? 12 : 6, Rn = wide ? 2 : 4;
+      const bw = Math.max(3, Math.min(8, Math.floor((cols - 2 - (C - 1)) / C)));
+      const TW = C * bw + (C - 1), TH = Rn * 2 + (Rn - 1);
+      const ox = Math.floor((cols - TW) / 2), lane = Math.max(1, Math.floor((rows - TH - 4) / 2)), oy = lane + 4;
+      const conf = v < BURN ? 0 : v >= PROVEN ? 24 : ((v - BURN) / (PROVEN - BURN)) * 24;
+      const dim = [], ink = [], sig = [];
+      /* the 24 confirmations: filled ones solid, the one being mined flickering, the rest as outlines */
+      for (let k = 0; k < 24; k++) {
+        const col = wide ? Math.floor(k / Rn) : k % C, row = wide ? Rn - 1 - (k % Rn) : Rn - 1 - Math.floor(k / C);
+        const bx = ox + col * (bw + 1), by = oy + row * 3;
+        const f = conf - k;
+        for (let q = 0; q < bw; q++) {
+          if (f >= 1) { ink.push(bx + q, by, '#', bx + q, by + 1, '#'); }
+          else if (f > 0) { const g = '%x#*'[(q + Math.floor(t * 8)) % 4]; ink.push(bx + q, by, g, bx + q, by + 1, g); }
+          else { const e = q === 0 || q === bw - 1 ? '+' : '-'; dim.push(bx + q, by, e, bx + q, by + 1, e); }
+        }
+      }
+      /* the lane from the Bitcoin box to the Ethereum box, the travelled part drawn brighter */
+      const ns = 4;
+      let nc;
+      const mid = Math.round(cols / 2 - ns / 2);
+      if (v < 0.2) nc = Math.round(lerp(0, 2, ease(v / 0.2)));
+      else if (v < BURN) nc = Math.round(lerp(2, mid, ease((v - 0.2) / (BURN - 0.2))));
+      else if (v < PROVEN) nc = mid;
+      else nc = Math.round(lerp(mid, cols - ns, ease((v - PROVEN) / (HERE - PROVEN))));
+      for (let q = 0; q < cols; q++) {
+        if (q >= nc && q < nc + ns) continue;
+        if (q < nc) ink.push(q, lane, '=', q, lane + 1, '=');
+        else if (q % 3 !== 2) dim.push(q, lane, '-', q, lane + 1, '-');
+      }
+      for (let q = 0; q < ns; q++) sig.push(nc + q, lane, '#', nc + q, lane + 1, '#');
+      A.paint(S, [[S.col.base, 0.7, dim], [S.col.ink, 0.95, ink], [S.col.sig, 1, sig]]);
+      return false;
+    },
+  });
+
+  render(A.reduce ? 0.5 : 0);
+  /* the live Bitcoin height in the Bitcoin box */
+  const tip = $('tip'), hv = $('height');
+  async function read() {
+    if (root.offsetParent === null) return;
+    const n = await A.height();
+    if (n) { hv.textContent = n.toLocaleString('en-US'); tip.hidden = false; }
+  }
+  let timer = 0;
+  new IntersectionObserver((es) => {
+    clearInterval(timer);
+    if (es[0].isIntersecting) { read(); timer = setInterval(read, 60000); }
+  }).observe(root);
+})();
+
 /* ---- verify v1 ---- */
 /* Verify, product first: Copy puts an address on the clipboard and says so in place. */
 (() => {
@@ -3732,6 +4198,158 @@ void main() {
   show(0);
 })();
 
+/* ---- verify v8 ---- */
+/* Verify v8: the contract inspector. The switch picks a contract; the field, the rows and the Etherscan link follow,
+   and the drawing beside it writes the Tacit mark with that address's own characters, a slow line passing down it
+   like a check being read. Copy buttons write the address or the command to the clipboard. */
+(() => {
+  const root = document.querySelector('#verify > .v[data-v="8"]');
+  const A = window.TacitArt8;
+  if (!root || !A) return;
+  const $ = (r) => root.querySelector(`[data-role="${r}"]`);
+  const btns = [...root.querySelectorAll('.k8-seg button')];
+  const kind = $('kind'), hex = $('hex'), scan = $('scan'), rows = $('rows'), copy = $('copy'), copyCmd = $('copy-cmd');
+  const NONE = (k) => [k, 'None'];
+  const C = [
+    { kind: 'ConfidentialPool on Ethereum', hex: '0x000000000Ed1eabD231Be41d93b719056F7febFC', scan: 'address',
+      rows: [['Live on Ethereum since', '18 September 2026'], ['Deploy block', '25998736', 1], NONE('Proxy'), NONE('Upgrade path'), NONE('Pause switch'), NONE('Admin key over escrow, exits or payouts')] },
+    { kind: 'TAC ERC-20 on Ethereum', hex: '0xA1313eb9f3A445606D9583bcAc3ebeB56a858279', scan: 'token',
+      rows: [['Minted by', 'The pool, and only the pool'], ['Supply', '21,000,000, fixed', 1], ['Issued', 'Once, on Bitcoin'], ['Sale or VC', 'None'], ['Recompute the supply', '<a class="link" href="https://tacit.finance/verify.html" rel="noopener">tacit.finance/verify.html</a>']] },
+    { kind: 'EVM pool', hex: '0x000000c2A20657CE25f2Ba99737933D031AFBEE9', scan: 'address',
+      rows: [['Live on', 'Ethereum, Base and Robinhood Chain'], ['Address', 'The same on each chain'], ['A private transfer', 'About 340k gas'], ['Key ceremony', '176 contributions from 120 keys'], ['Ceremony sealed with', 'Bitcoin block 968,840']] },
+    { kind: 'TAC asset id on Bitcoin', hex: '0xf0bbe868af10c6c67652a99709bf32048d1aa7194efe3e9a1ef1bde43f94762b', scan: '',
+      rows: [['Genesis block', '948242', 1], ['Issued', '7 May 2026'], ['Supply', '21,000,000, fixed', 1], ['Mint authority', 'Zero'], ['Recompute the supply', '<a class="link" href="https://tacit.finance/verify.html" rel="noopener">tacit.finance/verify.html</a>']] },
+  ];
+  let at = 0, swapT = -1, prevHex = C[0].hex;
+
+  function show(i) {
+    if (i === at && swapT >= 0) return;
+    prevHex = C[at].hex; at = i; swapT = 0;
+    const c = C[i];
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    kind.textContent = c.kind; hex.textContent = c.hex;
+    scan.hidden = !c.scan;
+    if (c.scan) scan.href = `https://etherscan.io/${c.scan}/${c.hex}`;
+    rows.innerHTML = c.rows.map(([dt, dd, n]) => `<div><dt>${dt}</dt><dd${n ? ' class="n"' : ''}>${dd}</dd></div>`).join('');
+    copy.textContent = 'Copy';
+    if (A.reduce) art.draw();
+  }
+  btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
+  const clip = (btn, text) => {
+    navigator.clipboard?.writeText(text).then(() => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 1600); }, () => {});
+  };
+  copy.addEventListener('click', () => clip(copy, C[at].hex));
+  copyCmd.addEventListener('click', () => clip(copyCmd, 'node tools/verify-live.mjs'));
+
+  let lastT = 0;
+  const art = A.art(root.querySelector('.k8-art'), {
+    fps: 20,
+    size: (W) => (W > 520 ? 10 : 9),
+    draw(S, t) {
+      const dt = Math.max(0, Math.min(0.2, t - lastT)); lastT = t;
+      if (swapT >= 0) swapT += A.reduce ? 9 : dt;
+      const c = S.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S.cv.width, S.cv.height);
+      const { ring, tee } = A.logo(S.cols, S.rows, S.m);
+      const cur = C[at].hex.slice(2), old = prevHex.slice(2);
+      const scanR = A.reduce ? -9 : ((t / 5) % 1) * (S.rows + 8) - 4;
+      const dim = [], ink = [], sig = [], faint = [];
+      let i = 0;
+      for (let r = 0; r < S.rows; r++) for (let q = 0; q < S.cols; q++) {
+        const idx = r * S.cols + q, a = ring[idx], b = tee[idx];
+        if (a < 0.3 && b < 0.3) continue;
+        /* the new address writes itself in from left to right over half a second */
+        const done = swapT < 0 || swapT * 2.2 > q / S.cols;
+        const s = done ? cur : old;
+        const ch = s[i++ % s.length];
+        const near = Math.abs(r - scanR) < 1.5;
+        if (b >= 0.3 && b >= a) sig.push(q, r, ch);
+        else if (near) ink.push(q, r, ch);
+        else (a > 0.6 ? dim : faint).push(q, r, ch);
+      }
+      A.paint(S, [[S.col.base, 0.5, faint], [S.col.dim, 0.9, dim], [S.col.ink, 1, ink], [S.col.sig, 1, sig]]);
+      return false;
+    },
+  });
+  show(0);
+})();
+
+/* ---- verify v9 ---- */
+/* Verify v9: the visitor's own audit. Each tick prints one band of security tint into the seal beside the list (kept in
+   localStorage, nothing leaves the browser); with every line ticked the Tacit mark appears in the tint. The tint drifts
+   slowly while the section is on screen. */
+(() => {
+  const root = document.querySelector('#verify > .v[data-v="9"]');
+  const A = window.TacitArt8;
+  if (!root || !A) return;
+  const KEY = 'tacit-verify-9';
+  const items = [...root.querySelectorAll('.k9-list li')];
+  const nEl = root.querySelector('[data-role="n"]'), reset = root.querySelector('[data-role="reset"]');
+  const WORD = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  const fill = items.map(() => 0); /* printed share of each band, eased towards 0 or 1 */
+
+  function sync(save) {
+    let n = 0;
+    items.forEach((li) => {
+      const on = !!done[li.dataset.k];
+      n += on;
+      li.classList.toggle('on', on);
+      const b = li.querySelector('.k9-tick');
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? 'Checked' : 'Mark as checked';
+    });
+    nEl.textContent = WORD[n];
+    reset.hidden = n === 0;
+    if (save) { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* private mode */ } }
+    if (A.reduce) { items.forEach((li, i) => { fill[i] = done[li.dataset.k] ? 1 : 0; }); art.draw(); }
+  }
+  items.forEach((li) => li.querySelector('.k9-tick').addEventListener('click', () => { done[li.dataset.k] = !done[li.dataset.k]; sync(true); }));
+  reset.addEventListener('click', () => { done = {}; sync(true); });
+  root.querySelectorAll('.k9-copy').forEach((b) => b.addEventListener('click', () => {
+    navigator.clipboard?.writeText(b.dataset.copy).then(() => { b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400); }, () => {});
+  }));
+
+  let lastT = 0, markA = 0;
+  const art = A.art(root.querySelector('.k9-art'), {
+    fps: 16,
+    size: (W) => (W > 300 ? 11 : 8),
+    draw(S, t) {
+      const dt = Math.max(0, Math.min(0.2, t - lastT)); lastT = t;
+      const all = items.every((li) => done[li.dataset.k]);
+      items.forEach((li, i) => { const g = done[li.dataset.k] ? 1 : 0; fill[i] += (g - fill[i]) * Math.min(1, A.reduce ? 1 : dt * 4); });
+      markA += ((all ? 1 : 0) - markA) * Math.min(1, A.reduce ? 1 : dt * 3);
+      const c = S.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, S.cv.width, S.cv.height);
+      const { ring, tee } = A.logo(S.cols, S.rows, S.m, 0.7);
+      const pad = 2, rows = S.rows - pad * 2, band = rows / items.length;
+      const shift = A.reduce ? 0 : Math.floor(t * 1.5);
+      const faint = [], tint = [], ink = [], sig = [];
+      for (let r = pad; r < S.rows - pad; r++) {
+        const bi = Math.min(items.length - 1, Math.floor((r - pad) / band));
+        const f = fill[bi];
+        for (let q = pad; q < S.cols - pad; q++) {
+          const idx = r * S.cols + q;
+          /* security tint: two families of diagonals crossing, offset as it drifts */
+          const a = (q + r + shift) % 4 === 0, b = (q - r - shift + 4000) % 4 === 0;
+          const glyph = a && b ? 'X' : a ? '/' : b ? '\\' : (q + 2 * r) % 7 === 0 ? '-' : '';
+          /* the band prints from the left as it fills */
+          const printed = (q - pad) / (S.cols - 2 * pad) < f;
+          if (markA > 0.05 && (tee[idx] > 0.35 || ring[idx] > 0.35)) {
+            const mg = tee[idx] > ring[idx] ? '#' : '%';
+            (tee[idx] > ring[idx] ? sig : ink).push(q, r, markA > 0.5 ? mg : glyph || '+');
+            continue;
+          }
+          if (!glyph) continue;
+          (printed ? tint : faint).push(q, r, glyph);
+        }
+      }
+      A.paint(S, [[S.col.base, 0.22, faint], [S.col.dim, 0.85, tint], [S.col.ink, 1, ink], [S.col.sig, 1, sig]]);
+      return false;
+    },
+  });
+  sync(false);
+})();
+
 /* ---- build v1 ---- */
 /* Build, product first: the file browser walks through the documents by itself until the visitor picks one. */
 (() => {
@@ -3851,28 +4469,65 @@ void main() {
 })();
 
 /* ---- build v5 ---- */
-/* Build, direction 5: the farm feed's live answer, trimmed to the fields the farm list uses, with its status and time. */
+/* Build, direction 5: one public read (the farm feed), shown two ways: as the app lists it, and as the API sends it
+   (trimmed). Every figure comes from the response or the app's own price read; a failed read shows a quiet word. */
 (() => {
   const v = document.querySelector('#build > .v[data-v="5"]');
   if (!v || !window.D5) return;
-  const out = v.querySelector('[data-bd5="json"]'), meta = v.querySelector('[data-bd5="meta"]');
-  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const q = (k) => v.querySelector(`[data-bd5="${k}"]`);
+  const out = q('json'), meta = q('meta'), list = q('farms');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = (n, d) => Number(n).toLocaleString('en-US', { maximumFractionDigits: d });
+
+  /* the two readings, as the app's box tabs */
+  const tabs = [...v.querySelectorAll('[data-bd5-tab]')];
+  function pick(k) {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.bd5Tab === k)));
+    v.querySelectorAll('[data-bd5-view]').forEach((p) => (p.hidden = p.dataset.bd5View !== k));
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => pick(t.dataset.bd5Tab)));
+
   function paint(o, ind) {
     const pad = '  '.repeat(ind);
     if (Array.isArray(o)) return '[\n' + o.map((x) => pad + '  ' + paint(x, ind + 1)).join(',\n') + '\n' + pad + ']';
     if (o && typeof o === 'object') return '{\n' + Object.entries(o).map(([k, x]) => `${pad}  <span class="k">"${esc(k)}"</span>: ${paint(x, ind + 1)}`).join(',\n') + '\n' + pad + '}';
     return typeof o === 'string' ? `<span class="s">"${esc(o)}"</span>` : `<span class="s">${esc(o)}</span>`;
   }
+  const icon = (k) => `<img src="assets/tokens/${k}.${k === 'spx' ? 'webp' : 'svg'}" alt="">`;
+  const set = (k, t) => { const el = q(k); if (el && el.textContent !== t) el.textContent = t; };
+
   function render() {
     const f = D5.S.farm;
     if (!f) {
-      if (D5.bad.farm) { out.textContent = 'The farm feed did not answer just now. It shows here again once it does.'; meta.textContent = 'No answer'; }
+      if (D5.bad.farm) {
+        ['net', 'count', 'day', 'ends', 'block'].forEach((k) => set(k, 'unavailable'));
+        list.innerHTML = '<p class="bd5-wait">The farm feed did not answer just now. It shows here again once it does.</p>';
+        out.textContent = 'The farm feed did not answer just now. It shows here again once it does.';
+        meta.textContent = 'No answer';
+      }
       return;
     }
+    const pools = f.pools || [];
+    set('net', f.network ? String(f.network) : 'unavailable');
+    set('count', String(pools.length));
+    const day = pools.reduce((s, p) => s + (Number(p.tacPerDayForPool) || 0), 0);
+    set('day', day > 0 ? num(day, 2) + ' TAC' : 'unavailable');
+    const end = Number(f.epoch?.periodFinish);
+    set('ends', end > 0 ? (end * 1000 > Date.now() ? D5.fmt.short(end - Date.now() / 1000) : 'ended') : 'unavailable');
+    set('block', f.block > 0 ? D5.fmt.int(f.block) : 'unavailable');
+
+    const rows = D5.farms() || [];
+    list.innerHTML = rows.map((r) => `
+      <div class="d5-r bd5-f">
+        <span class="d5-ic two">${(r.icons.length ? r.icons : []).map(icon).join('')}</span>
+        <span class="d5-n"><b>${esc(r.name)}</b><small>Swap fee ${r.feeBps > 0 ? (r.feeBps / 100).toFixed(2) + '%' : 'unavailable'}</small></span>
+        <span class="d5-v"><b>${esc(num(r.day, 2))}</b><span class="d5-u">TAC a day</span>${r.apr != null && isFinite(r.apr) ? `<br><b>${esc(D5.fmt.pct(r.apr))}</b><span class="d5-u">APR</span>` : ''}</span>
+      </div>`).join('');
+
     const trim = {
       network: f.network,
       epoch: f.epoch && { active: f.epoch.active, ratePerDayTac: f.epoch.ratePerDayTac, periodFinish: f.epoch.periodFinish },
-      pools: (f.pools || []).map((p) => ({ pid: p.pid, pair: p.pair, tacPerDayForPool: p.tacPerDayForPool, feeBps: p.feeBps })),
+      pools: pools.map((p) => ({ pid: p.pid, pair: p.pair, tacPerDayForPool: p.tacPerDayForPool, feeBps: p.feeBps })),
       block: f.block,
       updatedAt: f.updatedAt,
     };
@@ -3881,9 +4536,10 @@ void main() {
     meta.textContent = (m ? `${m.status}, ${m.ms} ms` : '200') + (at ? ', read at ' + D5.fmt.clock(at) : '');
   }
   D5.on('farm', render);
+  D5.on('px', () => { if (D5.S.farm) render(); });
   document.addEventListener('tacit:show', (e) => {
     const d = e.detail || {};
-    if ((d.section === 'build' || d.section === '*') && !v.hidden) D5.need(['farm']);
+    if ((d.section === 'build' || d.section === '*') && !v.hidden) D5.need(['farm', 'px']);
   });
 })();
 

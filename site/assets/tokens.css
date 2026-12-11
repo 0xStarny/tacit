@@ -243,7 +243,7 @@ main { display: block; }
 .ascii-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 /* the page margins carry a faint ASCII lattice on wide screens; the reading column stays clear */
 .v, .page { isolation: isolate; --ascii-clear: 600px; }
-.v::before, .page::before, body.ascii-bg::before {
+.v::before, .page::before, body.ascii-bg::before, #landing::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: color-mix(in srgb, var(--tint) 36%, transparent);
   -webkit-mask-image: var(--ascii-tile), linear-gradient(90deg, #000 0, #000 calc(50% - var(--ascii-clear) - 44px), transparent calc(50% - var(--ascii-clear)), transparent calc(50% + var(--ascii-clear)), #000 calc(50% + var(--ascii-clear) + 44px), #000 100%);
@@ -256,8 +256,15 @@ main { display: block; }
 }
 body.ascii-bg { --ascii-clear: 680px; }
 body.ascii-bg::before { position: fixed; }
-html.ascii-ready .v::before, html.ascii-ready .page::before, html.ascii-ready body.ascii-bg::before { opacity: 1; }
+html.ascii-ready .v::before, html.ascii-ready .page::before, html.ascii-ready body.ascii-bg::before, html.ascii-ready #landing::before { opacity: 1; }
 
 /* theme switch in the nav */
 .nav-theme { height: 36px; padding: 0 10px; border-radius: var(--r-btn); font-size: var(--t-13); opacity: .72; }
 .nav-theme:hover { opacity: 1; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+
+/* landing: the same ground as the app pages, one paper with the lattice fixed in the side margins;
+   sections never paint their own band colour or their own margin lattice */
+#landing { position: relative; isolation: isolate; --ascii-clear: 680px; }
+#landing::before { position: fixed; }
+#landing .v, #landing .v[data-tone] { background: transparent; }
+#landing .v::before { display: none; }

@@ -61,7 +61,7 @@
         x.beginPath();
         for (let k = -h; k < w + h; k += step) { x.moveTo(k, 0); x.lineTo(k + h * .6, h); }
         x.stroke();
-        const s = Math.min(w, h) / 24 * 0.78;
+        const s = Math.min(w, h) / 24 * 0.86;
         x.setTransform(s, 0, 0, s, (w - 24 * s) / 2, (h - 24 * s) / 2);
         x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = 2.3;
         ps.forEach((p, i) => {

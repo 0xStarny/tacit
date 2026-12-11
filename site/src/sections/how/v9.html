@@ -1,0 +1,54 @@
+<div class="v" data-v="9" data-tone="paper">
+  <div class="h9">
+    <header class="h9-head">
+      <h2 class="h2">Two ledgers, one note</h2>
+      <p class="lead">Bitcoin and Ethereum each keep their own record of Tacit notes. Move the slider to send one note across and see what each chain knows at every moment.</p>
+    </header>
+
+    <div class="h9-panel">
+      <div class="h9-grid">
+        <div class="box h9-side" data-side="btc">
+          <div class="box-head"><span class="box-t"><img class="tk" src="assets/tokens/btc.svg" width="22" height="22" alt="">Bitcoin</span><span class="box-end h9-live" data-role="tip" hidden>Height <span class="mono" data-role="height"></span></span></div>
+          <div class="box-body">
+            <div class="fld priv h9-fld">
+              <div class="fld-top"><span class="fld-l">Your note</span><span data-role="b-state">Unspent</span></div>
+              <div class="fld-row"><span class="h9-amt"><span class="seal live" style="--w:6ch" aria-label="Amount hidden"></span></span><span class="ab static"><img class="tk" src="assets/tokens/tac.svg" width="32" height="32" alt=""><span class="ab-t"><b>TAC</b></span></span></div>
+            </div>
+            <dl class="rows">
+              <div><dt>Held in</dt><dd data-role="b-in">A Taproot envelope</dd></div>
+              <div><dt>Fee paid in</dt><dd data-role="b-fee">Nothing yet</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="h9-art" aria-hidden="true"><canvas></canvas></div>
+
+        <div class="box h9-side" data-side="eth">
+          <div class="box-head"><span class="box-t"><img class="tk" src="assets/tokens/eth.svg" width="22" height="22" alt="">Ethereum</span><span class="box-end h9-live">Private pool</span></div>
+          <div class="box-body">
+            <div class="fld h9-fld" data-role="e-fld">
+              <div class="fld-top"><span class="fld-l">Your note</span><span data-role="e-state">Not here yet</span></div>
+              <div class="fld-row"><span class="h9-amt"><span class="h9-empty" data-role="e-empty">None</span><span class="seal live" style="--w:6ch" aria-label="Amount hidden" data-role="e-seal" hidden></span></span><span class="ab static"><img class="tk" src="assets/tokens/tac.svg" width="32" height="32" alt=""><span class="ab-t"><b>TAC</b></span></span></div>
+            </div>
+            <dl class="rows">
+              <div><dt>Confirmations</dt><dd class="n" data-role="e-conf">0 of 24</dd></div>
+              <div><dt>Proof</dt><dd data-role="e-proof">Waiting</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="h9-scrub">
+        <label class="h9-label" for="h9-range">Move the note</label>
+        <input class="h9-range" id="h9-range" type="range" min="0" max="1000" value="0" step="1" aria-describedby="h9-say">
+        <div class="h9-marks" aria-hidden="true"><span>On Bitcoin</span><span>Burned</span><span>Proven</span><span>On Ethereum</span></div>
+        <p class="h9-say" id="h9-say" aria-live="polite" data-role="say">Your note is on Bitcoin. Its amount is sealed, and only your key can read it.</p>
+      </div>
+    </div>
+
+    <div class="h9-more">
+      <div><h3 class="h4">The way back</h3><p class="small">An SP1 light-client proof of the pool is verified on the Bitcoin side. No multisig, federation or attestor set signs a bridge message in either direction.</p></div>
+      <div><h3 class="h4">The fast lane</h3><p class="small">A Bitcoin note bound to Ethereum can be spent there directly. Either way it is the same secp256k1 Pedersen commitment on both chains. <a class="link" href="#/bridge">Open the bridge</a></p></div>
+    </div>
+  </div>
+</div>
