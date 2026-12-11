@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tacit: private finance on Bitcoin</title>
+<meta name="description" content="Issue, send, trade and borrow on Bitcoin with the amounts hidden by zero-knowledge proofs. The same note moves to Ethereum and back with no custodian, multisig or federation.">
+<meta property="og:title" content="Tacit: private finance on Bitcoin">
+<meta property="og:description" content="Amounts hidden by zero-knowledge proofs, checked by everyone. One tacit1 ID for Bitcoin and Ethereum.">
+<meta name="theme-color" content="#F2F3F5">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/sections.css">
+</head>
+<body>
+<header class="nav" data-tone="paper">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="./" aria-label="Tacit home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#actions">Product</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#assets">TAC</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/src-company/tacit" rel="noopener">Source</a>
+    </nav>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a class="btn btn-signal btn-sm" href="app/">Open app</a>
+  </div>
+</header>
+<main>
+<!-- section: hero -->
+<section class="sec" id="hero" data-section="hero" data-label="Hero">
+
+  <!-- v1: the note -->
+  <div class="v" data-v="1" data-tone="paper">
+    <div class="wrap hn">
+      <div class="hx-top">
+        <h1 class="d1">Private finance on Bitcoin</h1>
+        <p class="lead">Send, trade and borrow on Bitcoin with the amounts sealed. Everyone can check the books, only your key can read them.</p>
+        <div class="ctas"><a class="btn btn-signal btn-lg" href="app/">Open app</a><a class="btn btn-line btn-lg" href="docs/">Read the docs</a></div>
+      </div>
+
+      <figure class="hn-note" aria-label="A Tacit note, as anyone sees it">
+        <div class="hn-body">
+          <div class="hn-frame">
+            <div class="hn-head">
+              <span class="hn-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit note</span>
+              <span class="hn-asset"><img src="assets/tokens/tac.svg" alt="" width="24" height="24">TAC</span>
+            </div>
+            <div class="hn-amount">
+              <span class="hn-k">Amount</span>
+              <button class="hn-seal" type="button" aria-label="Sealed amount" aria-describedby="hn-cap"><span class="seal live"></span></button>
+            </div>
+            <dl class="hn-fields">
+              <div><dt>Owner</dt><dd><span class="seal" style="--w:13ch"></span></dd></div>
+              <div><dt>Commitment</dt><dd class="mono">C = v·G + r·H</dd></div>
+              <div><dt>Range proof</dt><dd>Valid</dd></div>
+              <div><dt>Home</dt><dd>Bitcoin, reflected on Ethereum</dd></div>
+            </dl>
+          </div>
+          <div class="hn-micro" aria-hidden="true"></div>
+        </div>
+        <div class="hn-stub tint-field" aria-hidden="true">
+          <svg class="hn-wm" viewBox="0 0 32 32">
+            <path d="M1.5 15a12 12 0 0 1 24 0z" fill="#FFFFFF" stroke="#4A5D94" stroke-width=".14"/>
+            <path d="M6.5 17a12 12 0 0 0 24 0z" fill="#FFFFFF" stroke="#F7931A" stroke-width=".2"/>
+          </svg>
+        </div>
+      </figure>
+      <p class="hn-cap small" id="hn-cap" aria-live="polite"><span class="a">Anyone can check that this note balances. Point at the amount.</span><span class="b">Sealed. Only the owner's key opens it.</span></p>
+    </div>
+  </div>
+
+  <!-- v2: two chains -->
+  <div class="v" data-v="2" data-tone="night">
+    <div class="wrap hx-top hc-top">
+      <h1 class="d2 hc-t">Private finance on Bitcoin and Ethereum</h1>
+      <p class="lead">Send, trade and borrow with the amounts sealed. The same note crosses between the chains by proof, with nobody holding it in between.</p>
+      <div class="ctas"><a class="btn btn-signal btn-lg" href="app/">Open app</a><a class="btn btn-line btn-lg" href="docs/">Read the docs</a></div>
+    </div>
+    <div class="hc-band"><canvas class="hc-cv" aria-hidden="true"></canvas></div>
+    <div class="wrap hc-caps">
+      <p class="small"><span>Bitcoin:</span> sealed in Taproot envelopes</p>
+      <p class="small"><span>SP1 proofs,</span> both ways, no multisig</p>
+      <p class="small"><span>Ethereum:</span> private in an immutable pool</p>
+    </div>
+  </div>
+
+  <!-- v3: the card -->
+  <div class="v" data-v="3" data-tone="white">
+    <div class="wrap hx-top hk-top">
+      <h1 class="d2 hk-t">Send, swap and borrow without showing the amount</h1>
+      <p class="lead">One tacit1 ID for Bitcoin and Ethereum. Private inside the pool.</p>
+    </div>
+
+    <div class="hk-stage">
+      <div class="wrap hk-grid">
+        <div class="hk-side l">
+          <h2 class="h4">On Bitcoin</h2>
+          <p class="small">Assets issued and moved in Taproot envelopes.</p>
+          <p class="small">Confidential amounts, proven to balance.</p>
+          <p class="small">A native AMM, with routes over up to four pools.</p>
+          <p class="small">BTC locked at your own address for cBTC.</p>
+        </div>
+
+        <div class="hk-card" role="group" aria-label="The Tacit card">
+          <div class="hk-tabs" role="tablist" aria-label="Card mode">
+            <button type="button" role="tab" aria-selected="true" data-m="shield" id="hk-t-shield" aria-controls="hk-p-shield">Shield</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-m="swap" id="hk-t-swap" aria-controls="hk-p-swap">Swap</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-m="send" id="hk-t-send" aria-controls="hk-p-send">Send</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-m="earn" id="hk-t-earn" aria-controls="hk-p-earn">Earn</button>
+          </div>
+
+          <div class="hk-panel" data-m="shield" id="hk-p-shield" role="tabpanel" aria-labelledby="hk-t-shield">
+            <label class="hk-field">
+              <span class="hk-fl">You shield</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of ETH to shield"><span class="hk-tk"><img src="assets/tokens/eth.svg" alt="" width="22" height="22">ETH</span></span>
+            </label>
+            <div class="hk-field hk-to">
+              <span class="hk-fl">You hold privately, one for one</span>
+              <span class="hk-row"><output class="hk-out" data-mirror>0</output><span class="hk-tk"><img src="assets/tokens/teth.svg" alt="" width="22" height="22">tETH</span></span>
+            </div>
+          </div>
+
+          <div class="hk-panel" data-m="swap" id="hk-p-swap" role="tabpanel" aria-labelledby="hk-t-swap" hidden>
+            <label class="hk-field">
+              <span class="hk-fl">You pay</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of ETH to pay"><span class="hk-tk"><img src="assets/tokens/eth.svg" alt="" width="22" height="22">ETH</span></span>
+            </label>
+            <div class="hk-field hk-to">
+              <span class="hk-fl">You receive</span>
+              <span class="hk-row"><span class="hk-q">Quoted by the pool</span><span class="hk-tk"><img src="assets/tokens/tac.svg" alt="" width="22" height="22">TAC</span></span>
+            </div>
+          </div>
+
+          <div class="hk-panel" data-m="send" id="hk-p-send" role="tabpanel" aria-labelledby="hk-t-send" hidden>
+            <label class="hk-field">
+              <span class="hk-fl">To</span>
+              <span class="hk-row"><input class="hk-in hk-in-to" data-to autocomplete="off" spellcheck="false" placeholder="tacit1 ID or 0x address" aria-label="Recipient"></span>
+            </label>
+            <label class="hk-field">
+              <span class="hk-fl">Amount</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of TAC to send"><span class="hk-tk"><img src="assets/tokens/tac.svg" alt="" width="22" height="22">TAC</span></span>
+            </label>
+          </div>
+
+          <div class="hk-panel" data-m="earn" id="hk-p-earn" role="tabpanel" aria-labelledby="hk-t-earn" hidden>
+            <label class="hk-field">
+              <span class="hk-fl">You add to a farm</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of tETH to add"><span class="hk-tk"><img src="assets/tokens/teth.svg" alt="" width="22" height="22">tETH</span></span>
+            </label>
+            <div class="hk-field hk-to">
+              <span class="hk-fl">You earn</span>
+              <span class="hk-row"><span class="hk-q">Every second, withdraw any time</span><span class="hk-tk"><img src="assets/tokens/wtac.svg" alt="" width="22" height="22">wTAC</span></span>
+            </div>
+          </div>
+
+          <div class="hk-sum">
+            <p class="hk-sh">What this does</p>
+            <dl>
+              <div><dt>Asset</dt><dd data-s="asset">ETH into tETH</dd></div>
+              <div><dt>Amount</dt><dd data-s="amount">Enter an amount</dd></div>
+              <div><dt>Destination</dt><dd data-s="dest">Your tacit1 ID, in the private pool</dd></div>
+              <div><dt>Fee</dt><dd data-s="fee">Relayer fee paid inside the proof</dd></div>
+            </dl>
+          </div>
+          <a class="btn btn-signal btn-lg hk-go" href="app/#/shield">Open app to continue</a>
+        </div>
+
+        <div class="hk-side r">
+          <h2 class="h4">On Ethereum</h2>
+          <p class="small">An immutable pool, with no proxy and no pause switch.</p>
+          <p class="small">Any operation relayed without gas.</p>
+          <p class="small">cUSD borrowed against cBTC.</p>
+          <p class="small">Stealth payments that come back if unclaimed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <ul class="hk-facts small">
+        <li>Live on Ethereum mainnet since 18 September 2026</li>
+        <li>21,000,000 TAC, fixed at issue</li>
+        <li>No custodian, multisig or federation</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- section: actions -->
+<section class="sec" id="actions" data-section="actions" data-label="Product">
+
+  <!-- v1: places -->
+  <div class="v" data-v="1" data-tone="white">
+    <div class="wrap pad">
+      <div class="sh">
+        <h2 class="h2">What you can do</h2>
+        <p class="lead">One ID works on Bitcoin, in the private pool on Ethereum and on the Tacit chain.</p>
+      </div>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="ap-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="4" fill="#4A5D94" fill-opacity=".6"/></pattern>
+        </defs>
+      </svg>
+
+      <div class="ap-tabs" role="tablist" aria-label="Where">
+        <button type="button" role="tab" id="ap-t-btc" aria-controls="ap-p-btc" aria-selected="true">Bitcoin</button>
+        <button type="button" role="tab" id="ap-t-pool" aria-controls="ap-p-pool" aria-selected="false" tabindex="-1">Private pool</button>
+        <button type="button" role="tab" id="ap-t-chain" aria-controls="ap-p-chain" aria-selected="false" tabindex="-1">Tacit chain</button>
+        <button type="button" role="tab" id="ap-t-x" aria-controls="ap-p-x" aria-selected="false" tabindex="-1">Between chains</button>
+      </div>
+
+      <div class="ap-panel" id="ap-p-btc" role="tabpanel" aria-labelledby="ap-t-btc">
+        <ul class="ap-list">
+          <li><h3 class="h4">Issue assets</h3><p class="small">Hidden or fair-launch supply. An issuer can publish its supply opening for anyone to audit.</p></li>
+          <li><h3 class="h4">Transfer</h3><p class="small">Amounts hidden, conservation proven by a kernel signature. Recipients recover credits from their key alone.</p></li>
+          <li><h3 class="h4">Atomic offers</h3><p class="small">Sell an asset for BTC in one transaction. A maker lists a lot, any taker completes it.</p></li>
+          <li><h3 class="h4">A native AMM</h3><p class="small">Swaps, routes over up to four pools, and batch clearing at a uniform price.</p></li>
+          <li><h3 class="h4">Lock BTC for cBTC</h3><p class="small">A self-custody lock at your own address backs cBTC in the pool.</p></li>
+        </ul>
+        <figure class="ap-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+            <rect x="104" y="42" width="196" height="128" rx="7" fill="#FFFFFF"/>
+            <path d="M104 46l98 66 98-66"/>
+            <rect x="82" y="72" width="196" height="128" rx="7" fill="#FFFFFF"/>
+            <path d="M82 76l98 66 98-66"/>
+            <rect x="60" y="102" width="196" height="128" rx="7" fill="#FFFFFF"/>
+            <path d="M60 106l98 66 98-66"/>
+            <rect x="84" y="196" width="92" height="12" rx="2" fill="url(#ap-hatch)" stroke="none"/>
+            <g transform="translate(158 172) scale(.92) translate(-16 -16)" stroke="none">
+              <path d="M1.5 15a12 12 0 0 1 24 0z" fill="#0D1424"/>
+              <path d="M6.5 17a12 12 0 0 0 24 0z" fill="#F7931A"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="ap-panel" id="ap-p-pool" role="tabpanel" aria-labelledby="ap-t-pool" hidden>
+        <ul class="ap-list">
+          <li><h3 class="h4">Wrap and unwrap</h3><p class="small">ETH or ERC-20s become notes. Unwrap to any address.</p></li>
+          <li><h3 class="h4">A confidential AMM</h3><p class="small">Swaps, routes, uniform-price batches and liquidity on one set of reserves.</p></li>
+          <li><h3 class="h4">Pay by stealth</h3><p class="small">The recipient gets a one-time key. The sender can refund it if it stays unclaimed.</p></li>
+          <li><h3 class="h4">Borrow cUSD</h3><p class="small">Against cBTC, at 150% to mint and 130% to liquidate.</p></li>
+          <li><h3 class="h4">Gasless relays</h3><p class="small">Any operation relayed without gas, the relayer's fee bound inside the proof. Anyone can also prove and settle their own.</p></li>
+        </ul>
+        <figure class="ap-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" fill="none" stroke="currentColor" stroke-width="1.25">
+            <path d="M180 44L110 104M180 44L250 104M110 104L75 164M110 104L145 164M250 104L215 164M250 104L285 164M75 164L57 222M75 164L92 222M145 164L127 222M215 164L197 222M215 164L232 222M285 164L267 222M285 164L302 222"/>
+            <path d="M180 44L110 104L145 164L162 222" stroke="#F7931A" stroke-width="1.75"/>
+            <rect x="175" y="39" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="105" y="99" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#F7931A"/>
+            <rect x="245" y="99" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="70" y="159" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="140" y="159" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#F7931A"/>
+            <rect x="210" y="159" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <rect x="280" y="159" width="10" height="10" rx="2" fill="#FFFFFF"/>
+            <g stroke="none" fill="#B9BFCC">
+              <g transform="translate(57 224) scale(.5) translate(-16 -16)"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></g>
+              <g transform="translate(92 224) scale(.5) translate(-16 -16)"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></g>
+              <g transform="translate(127 224) scale(.5) translate(-16 -16)"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></g>
+              <g transform="translate(197 224) scale(.5) translate(-16 -16)"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></g>
+              <g transform="translate(232 224) scale(.5) translate(-16 -16)"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></g>
+              <g transform="translate(267 224) scale(.5) translate(-16 -16)"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></g>
+              <g transform="translate(302 224) scale(.5) translate(-16 -16)"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></g>
+            </g>
+            <g transform="translate(162 224) scale(.66) translate(-16 -16)" stroke="none"><path d="M1.5 15a12 12 0 0 1 24 0z" fill="#0D1424"/><path d="M6.5 17a12 12 0 0 0 24 0z" fill="#F7931A"/></g>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="ap-panel" id="ap-p-chain" role="tabpanel" aria-labelledby="ap-t-chain" hidden>
+        <ul class="ap-list">
+          <li><h3 class="h4">Private TAC payments</h3><p class="small">Each payment is proved on the payer's device. About a cent of TAC, landing in about a minute.</p></li>
+          <li><h3 class="h4">One proof per block</h3><p class="small">Each block is one SP1 proof checked on Ethereum, which keeps the block's data.</p></li>
+          <li><h3 class="h4">No ETH needed</h3><p class="small">Shield TAC from an Ethereum wallet with one signed permit.</p></li>
+          <li><h3 class="h4">Leaders and a forced queue</h3><p class="small">Leaders lock 1,000 TAC for a seat and take turns. A queue on Ethereum takes any spend no leader takes.</p></li>
+        </ul>
+        <figure class="ap-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M66 92h20M130 92h20M194 92h20M258 92h20"/>
+            <path d="M44 114v86M108 114v86M172 114v86M236 114v86"/>
+            <path d="M300 114v86" stroke="#F7931A"/>
+            <rect x="22" y="70" width="44" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="86" y="70" width="44" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="150" y="70" width="44" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="214" y="70" width="44" height="44" rx="6" fill="#FFFFFF"/>
+            <rect x="278" y="70" width="44" height="44" rx="6" fill="#FFFFFF" stroke="#F7931A"/>
+            <path d="M33 84h22M33 92h22M33 100h14M97 84h22M97 92h14M161 84h22M161 92h22M161 100h22M225 84h22M225 92h18M289 84h22M289 92h22M289 100h12" stroke-width="1"/>
+            <rect x="22" y="200" width="300" height="24" rx="6" fill="#FFFFFF"/>
+            <path d="M34 212h48" stroke-width="1"/>
+            <path d="M291 205l4 7 9-10" stroke="#F7931A" stroke-width="1.5"/>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="ap-panel" id="ap-p-x" role="tabpanel" aria-labelledby="ap-t-x" hidden>
+        <ul class="ap-list">
+          <li><h3 class="h4">Bitcoin to Ethereum</h3><p class="small">A full proof-of-work header relay feeds an SP1 guest. Roots land after 24 confirmations.</p></li>
+          <li><h3 class="h4">Bridge burn</h3><p class="small">Burn a note on Bitcoin paying only BTC. The pool mints it once on Ethereum.</p></li>
+          <li><h3 class="h4">Fast lane</h3><p class="small">A bound Bitcoin note is spent directly on Ethereum, and can never be spent twice.</p></li>
+          <li><h3 class="h4">Ethereum to Bitcoin</h3><p class="small">An SP1 light-client proof of pool storage, verified recursively on the Bitcoin side.</p></li>
+        </ul>
+        <figure class="ap-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+            <path d="M20 76h320M20 204h320"/>
+            <rect x="34" y="63" width="26" height="26" rx="4" fill="#FFFFFF"/>
+            <rect x="76" y="63" width="26" height="26" rx="4" fill="#FFFFFF"/>
+            <rect x="118" y="63" width="26" height="26" rx="4" fill="#FFFFFF"/>
+            <rect x="160" y="63" width="26" height="26" rx="4" fill="#FFFFFF"/>
+            <rect x="202" y="63" width="26" height="26" rx="4" fill="#FFFFFF"/>
+            <rect x="244" y="63" width="26" height="26" rx="4" fill="#FFFFFF"/>
+            <rect x="286" y="63" width="26" height="26" rx="4" fill="#FFFFFF"/>
+            <g fill="#FFFFFF">
+              <rect x="30" y="197" width="14" height="14" rx="3"/><rect x="56" y="197" width="14" height="14" rx="3"/><rect x="82" y="197" width="14" height="14" rx="3"/><rect x="108" y="197" width="14" height="14" rx="3"/><rect x="134" y="197" width="14" height="14" rx="3"/><rect x="160" y="197" width="14" height="14" rx="3"/><rect x="186" y="197" width="14" height="14" rx="3"/><rect x="212" y="197" width="14" height="14" rx="3"/><rect x="238" y="197" width="14" height="14" rx="3"/><rect x="264" y="197" width="14" height="14" rx="3"/><rect x="290" y="197" width="14" height="14" rx="3"/><rect x="316" y="197" width="14" height="14" rx="3"/>
+            </g>
+            <path d="M131 89C131 150 245 140 245 197" stroke="#F7931A" stroke-width="1.6"/>
+            <path d="M297 197C297 150 215 140 215 89" stroke-opacity=".45"/>
+            <g transform="translate(188 143) scale(.62) translate(-16 -16)" stroke="none"><path d="M1.5 15a12 12 0 0 1 24 0z" fill="#0D1424"/><path d="M6.5 17a12 12 0 0 0 24 0z" fill="#F7931A"/></g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- v2: verbs -->
+  <div class="v" data-v="2" data-tone="paper">
+    <div class="wrap pad">
+      <div class="sh">
+        <h2 class="h2">What you can do</h2>
+        <p class="lead">Every action opens the same card in the app, and the card shows what it will do before you sign.</p>
+      </div>
+      <ul class="vb">
+        <li><a class="vb-row" href="app/#/shield">
+          <span class="vb-verb">Shield</span>
+          <span class="vb-line">Move ETH or tokens into the private pool, one for one.</span>
+          <span class="vb-frag" aria-hidden="true"><img src="assets/tokens/eth.svg" alt="">ETH<span class="vb-to">to</span><img src="assets/tokens/teth.svg" alt="">tETH</span>
+          <span class="vb-open">Open</span>
+        </a></li>
+        <li><a class="vb-row" href="app/#/swap">
+          <span class="vb-verb">Swap</span>
+          <span class="vb-line">Trade inside the pool. Reserves are public, your size is not.</span>
+          <span class="vb-frag" aria-hidden="true"><img src="assets/tokens/eth.svg" alt="">ETH<span class="vb-to">to</span><img src="assets/tokens/tac.svg" alt="">TAC<span class="seal" style="--w:5ch"></span></span>
+          <span class="vb-open">Open</span>
+        </a></li>
+        <li><a class="vb-row" href="app/#/send">
+          <span class="vb-verb">Send</span>
+          <span class="vb-line">Pay a tacit1 ID or a one-time stealth key. Unclaimed payments come back.</span>
+          <span class="vb-frag" aria-hidden="true"><img src="assets/tokens/tac.svg" alt=""><span class="seal" style="--w:5ch"></span><span class="vb-to">to</span><span class="mono">tacit1</span></span>
+          <span class="vb-open">Open</span>
+        </a></li>
+        <li><a class="vb-row" href="app/#/earn">
+          <span class="vb-verb">Earn</span>
+          <span class="vb-line">Farm LP positions and earn wTAC every second.</span>
+          <span class="vb-frag" aria-hidden="true"><img src="assets/tokens/wtac.svg" alt="">wTAC<span class="vb-to">every second</span></span>
+          <span class="vb-open">Open</span>
+        </a></li>
+        <li><a class="vb-row" href="app/#/bridge">
+          <span class="vb-verb">Bridge</span>
+          <span class="vb-line">Move notes between Bitcoin and Ethereum by proof.</span>
+          <span class="vb-frag" aria-hidden="true"><img src="assets/tokens/btc.svg" alt="">Bitcoin<span class="vb-to">and</span><img src="assets/tokens/eth.svg" alt="">Ethereum</span>
+          <span class="vb-open">Open</span>
+        </a></li>
+        <li><a class="vb-row" href="app/#/borrow">
+          <span class="vb-verb">Borrow</span>
+          <span class="vb-line">Lock BTC at your own address for cBTC, borrow cUSD against it.</span>
+          <span class="vb-frag" aria-hidden="true"><img src="assets/tokens/cbtc.svg" alt="">cBTC<span class="vb-to">backs</span><img src="assets/tokens/cusd.svg" alt="">cUSD</span>
+          <span class="vb-open">Open</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- v3: lanes -->
+  <div class="v" data-v="3" data-tone="night">
+    <div class="wrap pad">
+      <div class="sh">
+        <h2 class="h2">What you can do</h2>
+        <p class="lead">Sealed on Bitcoin, proven across, private on Ethereum.</p>
+      </div>
+      <div class="al">
+        <div class="al-head">
+          <span class="al-ch"><img class="tk" src="assets/tokens/btc.svg" alt="">Bitcoin</span>
+          <span class="al-key">
+            <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>
+            <span><b><span class="mono">tacit1</span> ID</b><small>from your wallet or a passkey</small></span>
+          </span>
+          <span class="al-ch r">Ethereum<img class="tk" src="assets/tokens/eth.svg" alt=""></span>
+        </div>
+        <ol class="al-lanes">
+          <li class="al-lane">
+            <a class="al-end" href="app/#/tac"><img class="tk" src="assets/tokens/tac.svg" alt=""><span><b>TAC</b><small>shielded, sells for sats</small></span></a>
+            <div class="al-wire both" style="--d:6.2s;--o:0s" aria-hidden="true"><i class="al-note"></i><span>bridge</span></div>
+            <a class="al-end r" href="app/#/swap"><span><b>TAC</b><small>private, swaps and farms</small></span><img class="tk" src="assets/tokens/tac.svg" alt=""></a>
+          </li>
+          <li class="al-lane">
+            <a class="al-end" href="app/#/borrow"><img class="tk" src="assets/tokens/btc.svg" alt=""><span><b>BTC</b><small>locked at your own address</small></span></a>
+            <div class="al-wire one" style="--d:4.4s;--o:-1.2s" aria-hidden="true"><i class="al-note"></i><span>mints</span></div>
+            <a class="al-end r" href="app/#/borrow"><span><b>cBTC, cUSD</b><small>private BTC, borrow dollars</small></span><span class="al-pair"><img class="tk" src="assets/tokens/cbtc.svg" alt=""><img class="tk" src="assets/tokens/cusd.svg" alt=""></span></a>
+          </li>
+          <li class="al-lane">
+            <a class="al-end" href="app/#/bridge"><img class="tk" src="assets/tokens/teth.svg" alt=""><span><b>tETH</b><small>your ETH, on Bitcoin</small></span></a>
+            <div class="al-wire both" style="--d:7s;--o:-2.6s" aria-hidden="true"><i class="al-note"></i><span>bridge</span></div>
+            <a class="al-end r" href="app/#/shield"><span><b>tETH</b><small>private ETH, one for one</small></span><img class="tk" src="assets/tokens/teth.svg" alt=""></a>
+          </li>
+          <li class="al-lane">
+            <a class="al-end" href="app/#/bridge"><img class="tk" src="assets/tokens/usdt.svg" alt=""><span><b>USDT</b><small>your dollars, on Bitcoin</small></span></a>
+            <div class="al-wire both" style="--d:5.4s;--o:-4.1s" aria-hidden="true"><i class="al-note"></i><span>bridge</span></div>
+            <a class="al-end r" href="app/#/pay"><span><b>USDT</b><small>private dollars, one for one</small></span><img class="tk" src="assets/tokens/usdt.svg" alt=""></a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- section: privacy -->
+<section class="sec" id="privacy" data-section="privacy" data-label="Privacy">
+
+  <!-- v1: split -->
+  <div class="v" data-v="1" data-tone="white">
+    <div class="pv1">
+      <div class="wrap sh">
+        <h2 class="h2">What stays private</h2>
+        <p class="lead">Tacit hides what you hold and what you move. It does not hide that you use it.</p>
+      </div>
+      <div class="pv1-split">
+        <div class="pv1-half pv1-hid">
+          <h3 class="h3">Hidden</h3>
+          <p class="body">Sealed by commitments and proofs. Your key opens them, nothing else does.</p>
+          <ul class="pv1-list">
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Amounts</b><small>Pedersen commitments and range proofs.</small></span></li>
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Which of your notes a spend consumes</b><small>The pool sees a nullifier, never the note.</small></span></li>
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Stealth recipients</b><small>Each payment goes to a one-time key.</small></span></li>
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Trade sizes in prover-blind batches</b><small>Hidden even from the prover.</small></span></li>
+          </ul>
+        </div>
+        <div class="pv1-half pv1-pub" data-tone="night">
+          <h3 class="h3">Public</h3>
+          <p class="body">Anyone can read these, the same way anyone reads Bitcoin.</p>
+          <ul class="pv1-list">
+            <li><span class="pv-open"></span><span><b>Bitcoin addresses and the transaction graph</b></span></li>
+            <li><span class="pv-open"></span><span><b>Asset ids on Bitcoin</b></span></li>
+            <li><span class="pv-open"></span><span><b>Deposits into and withdrawals out of the pool</b></span></li>
+            <li><span class="pv-open"></span><span><b>AMM reserves and their changes</b></span></li>
+            <li><span class="pv-open"></span><span><b>CDP position amounts</b><small>The owner stays unlinkable.</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="wrap pv1-foot body">Every balance recovers from your key and the chain data alone.</p>
+    </div>
+  </div>
+
+  <!-- v2: lens -->
+  <div class="v" data-v="2" data-tone="white">
+    <div class="wrap pad">
+      <div class="sh">
+        <h2 class="h2">What stays private</h2>
+        <p class="lead">One private swap, as the chain shows it and as you see it.</p>
+      </div>
+      <div class="pl" data-view="chain">
+        <div class="pl-switch" role="group" aria-label="View">
+          <button type="button" data-view="chain" aria-pressed="true">What the chain shows</button>
+          <button type="button" data-view="you" aria-pressed="false">What you see</button>
+        </div>
+        <dl class="pl-doc">
+          <div><dt>Type</dt><dd>Private swap</dd></div>
+          <div><dt>From</dt><dd><span class="pl-c">A note in the pool</span><span class="pl-y">Your tacit1 ID</span></dd></div>
+          <div><dt>Pays</dt><dd><span class="pl-c"><span class="seal live" style="--w:7ch"></span></span><span class="pl-y">the amount you paid</span></dd></div>
+          <div><dt>Receives</dt><dd><span class="pl-c"><span class="seal live" style="--w:7ch"></span></span><span class="pl-y">the amount you received</span></dd></div>
+          <div><dt>Note spent</dt><dd><span class="pl-c"><span class="seal" style="--w:11ch"></span></span><span class="pl-y">which of your notes paid</span></dd></div>
+          <div><dt>Recipient</dt><dd><span class="pl-c"><span class="seal" style="--w:11ch"></span></span><span class="pl-y">your one-time key</span></dd></div>
+          <div><dt>Reserves</dt><dd><span class="pl-c pl-p">Reserve change, public</span><span class="pl-y pl-p">Reserve change, public to everyone</span></dd></div>
+          <div><dt>Assets</dt><dd><span class="pl-c pl-p">Asset id, public</span><span class="pl-y pl-p">Asset id, public to everyone</span></dd></div>
+          <div><dt>Fee</dt><dd><span class="pl-c">Relayer fee, bound inside the proof</span><span class="pl-y">the relayer fee, taken from your note</span></dd></div>
+          <div><dt>Proof</dt><dd>Valid</dd></div>
+        </dl>
+        <p class="pl-note small"><span class="pl-c">Anyone can check the proof. Nobody can read the sealed lines.</span><span class="pl-y">Your key opens your own lines, and nobody else's.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- v3: table -->
+  <div class="v" data-v="3" data-tone="paper">
+    <div class="wrap pad">
+      <div class="sh">
+        <h2 class="h2">What stays private</h2>
+        <p class="lead">Who can read each part of a Tacit transaction.</p>
+      </div>
+      <div class="pt-box">
+        <table class="pt">
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">On the chain</th><th scope="col">Who can read it</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Amounts</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Only your key</td></tr>
+            <tr><th scope="row">Which note a spend consumes</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Only your key</td></tr>
+            <tr><th scope="row">Stealth recipients</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Sender and recipient</td></tr>
+            <tr><th scope="row">Trade sizes in blind batches</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Nobody, not even the prover</td></tr>
+            <tr class="pt-pub"><th scope="row">Bitcoin addresses and the transaction graph</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">Asset ids on Bitcoin</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">Pool deposits and withdrawals</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">AMM reserves</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">CDP amounts</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone, with the owner unlinkable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- section: assets -->
+<section class="sec" id="assets" data-section="assets" data-label="Assets">
+
+  <!-- v1: tabs -->
+  <div class="v" data-v="1" data-tone="paper">
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Four assets, one ID</h2>
+        <p class="lead">Each is held as a sealed note. The amount is yours to read, on Bitcoin and on Ethereum.</p>
+      </header>
+
+      <div class="as1-tabs" role="tablist" aria-label="Tacit assets">
+        <button type="button" role="tab" id="as1-t-tac" aria-controls="as1-p-tac" aria-selected="true">TAC</button>
+        <button type="button" role="tab" id="as1-t-teth" aria-controls="as1-p-teth" aria-selected="false" tabindex="-1">tETH</button>
+        <button type="button" role="tab" id="as1-t-cbtc" aria-controls="as1-p-cbtc" aria-selected="false" tabindex="-1">cBTC</button>
+        <button type="button" role="tab" id="as1-t-cusd" aria-controls="as1-p-cusd" aria-selected="false" tabindex="-1">cUSD</button>
+      </div>
+
+      <div class="as1-stage">
+        <div class="as1-panel" role="tabpanel" id="as1-p-tac" aria-labelledby="as1-t-tac" tabindex="0">
+          <img class="as1-mark" src="assets/tokens/tac.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">TAC is private money, born on Bitcoin.</h3>
+          <dl class="as1-facts">
+            <div><dt>fixed supply</dt><dd class="num">21,000,000</dd></div>
+            <div><dt>wallets airdropped, both chains</dt><dd class="num">14,000+</dd></div>
+            <div><dt>sale or VC</dt><dd>None</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/#/tac">Buy TAC</a>
+            <a class="link small" href="https://tacit.finance/verify.html" rel="noopener">Verify the supply</a>
+          </div>
+        </div>
+
+        <div class="as1-panel" role="tabpanel" id="as1-p-teth" aria-labelledby="as1-t-teth" tabindex="0" hidden>
+          <img class="as1-mark" src="assets/tokens/teth.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">tETH is ETH that earns privately, on either chain.</h3>
+          <dl class="as1-facts">
+            <div><dt>with ETH, in and out</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>chains it earns on</dt><dd class="num">2</dd></div>
+            <div><dt>custodian</dt><dd>None</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/">Shield ETH</a>
+            <a class="link small" href="docs/">How tETH works</a>
+          </div>
+        </div>
+
+        <div class="as1-panel" role="tabpanel" id="as1-p-cbtc" aria-labelledby="as1-t-cbtc" tabindex="0" hidden>
+          <img class="as1-mark" src="assets/tokens/cbtc.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">cBTC is your bitcoin, private on Ethereum.</h3>
+          <dl class="as1-facts">
+            <div><dt>with the BTC you lock</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>the only key to that bitcoin</dt><dd>Yours</dd></div>
+            <div><dt>custodian</dt><dd>None</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/#/borrow">Lock BTC</a>
+            <a class="link small" href="docs/">How the backing works</a>
+          </div>
+        </div>
+
+        <div class="as1-panel" role="tabpanel" id="as1-p-cusd" aria-labelledby="as1-t-cusd" tabindex="0" hidden>
+          <img class="as1-mark" src="assets/tokens/cusd.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">cUSD is a dollar, backed by bitcoin.</h3>
+          <dl class="as1-facts">
+            <div><dt>bitcoin you sell to borrow</dt><dd>None</dd></div>
+            <div><dt>who can tie the loan to you</dt><dd>Nobody</dd></div>
+            <div><dt>repay and take it back</dt><dd>Any time</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/#/borrow">Borrow cUSD</a>
+            <a class="link small" href="docs/">Read the thresholds</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v2: rows -->
+  <div class="v" data-v="2" data-tone="white" hidden>
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Four assets, one ID</h2>
+        <p class="lead">Each is held as a sealed note. Shield, swap, send or borrow with any of them from the same key.</p>
+      </header>
+
+      <ul class="as2-list">
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/tac.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">TAC</h3>
+            <p class="small">Private money, born on Bitcoin.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>Fixed supply</dt><dd class="num">21,000,000</dd></div>
+            <div><dt>Airdropped, both chains</dt><dd class="num">14,000+ wallets</dd></div>
+            <div><dt>Sale or VC</dt><dd>None</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/#/tac">Buy TAC</a>
+        </li>
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/teth.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">tETH</h3>
+            <p class="small">ETH that earns privately, on either chain.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>With ETH, in and out</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>Chains it earns on</dt><dd class="num">2</dd></div>
+            <div><dt>Custodian</dt><dd>None</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/">Shield ETH</a>
+        </li>
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/cbtc.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">cBTC</h3>
+            <p class="small">Your bitcoin, private on Ethereum.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>With the BTC you lock</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>Key to that bitcoin</dt><dd>Yours</dd></div>
+            <div><dt>Custodian</dt><dd>None</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/#/borrow">Lock BTC</a>
+        </li>
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/cusd.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">cUSD</h3>
+            <p class="small">A dollar, backed by bitcoin.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>Bitcoin sold to borrow</dt><dd>None</dd></div>
+            <div><dt>Who can tie the loan to you</dt><dd>Nobody</dd></div>
+            <div><dt>Repay</dt><dd>Any time</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/#/borrow">Borrow cUSD</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- v3: TAC first -->
+  <div class="v" data-v="3" data-tone="night" hidden>
+    <div class="wrap pad">
+      <div class="as3-top">
+        <div class="as3-water" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <defs>
+              <pattern id="as3-hatch-a" width="1.3" height="1.3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M.65 0V1.3M0 .65H1.3" stroke="#6F84C4" stroke-width=".13" stroke-opacity=".75"/>
+              </pattern>
+              <pattern id="as3-hatch-b" width="1.3" height="1.3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M.65 0V1.3M0 .65H1.3" stroke="#F7931A" stroke-width=".13" stroke-opacity=".85"/>
+              </pattern>
+            </defs>
+            <path d="M1.5 15a12 12 0 0 1 24 0z" fill="url(#as3-hatch-a)"/>
+            <path d="M6.5 17a12 12 0 0 0 24 0z" fill="url(#as3-hatch-b)"/>
+          </svg>
+        </div>
+        <p class="as3-num num" aria-label="21,000,000 TAC">21,000,000</p>
+        <p class="as3-cap lead">TAC, fixed at issue on Bitcoin on 7 May 2026, with zero mint authority.</p>
+        <div class="ctas">
+          <a class="btn btn-signal" href="app/#/tac">Buy TAC</a>
+          <a class="btn btn-line" href="https://tacit.finance/verify.html" rel="noopener">Verify the supply</a>
+        </div>
+      </div>
+
+      <div class="as3-does">
+        <h3 class="h3">What TAC does</h3>
+        <ul class="as3-rows">
+          <li><b>Private payments</b><p>On the Tacit chain a payment costs about a cent of TAC and lands in about a minute. You shield TAC from an Ethereum wallet with no ETH needed.</p></li>
+          <li><b>Pays for gas</b><p>A public swap or pool entry can be paid in TAC instead of ETH.</p></li>
+          <li><b>Pays for proofs</b><p>Anyone with a computer can prove for the network and earn TAC.</p></li>
+          <li><b>Collateral</b><p>Borrow against TAC and keep the TAC.</p></li>
+          <li><b>Cheaper exits</b><p>The private exit fee drops from 0.30% to 0.25%, 0.20% and 0.15% at 100, 1,000 and 10,000 TAC.</p></li>
+          <li><b>A vote</b><p>Holders vote on proposals and the ops multisig carries them out.</p></li>
+          <li><b>Buyback</b><p>A tenth of the relay's fee income funds TacBuyback, which buys TAC on the open market for the reserve.</p></li>
+        </ul>
+      </div>
+
+      <ul class="as3-others">
+        <li><img src="assets/tokens/teth.svg" alt="" width="32" height="32"><div><b>tETH</b><span>ETH one for one, earning privately on either chain.</span></div></li>
+        <li><img src="assets/tokens/cbtc.svg" alt="" width="32" height="32"><div><b>cBTC</b><span>Your bitcoin, private on Ethereum, locked at your own address.</span></div></li>
+        <li><img src="assets/tokens/cusd.svg" alt="" width="32" height="32"><div><b>cUSD</b><span>A dollar borrowed against cBTC, repaid any time.</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- section: how -->
+<section class="sec" id="how" data-section="how" data-label="How it works">
+
+  <!-- v1: diagram -->
+  <div class="v" data-v="1" data-tone="white">
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">How it is built</h2>
+        <p class="lead">Two full ledgers, one on each chain, kept in step by zero-knowledge proofs in both directions.</p>
+      </header>
+
+      <div class="hw1-dia">
+        <div class="hw1-side">
+          <div class="hw1-head"><img src="assets/tokens/btc.svg" alt="" width="28" height="28"><h3 class="h4">Bitcoin L1</h3></div>
+          <ul>
+            <li><b>Taproot envelopes</b><span>issue, transfer, trade</span></li>
+            <li><b>AMM, farms, cBTC locks</b><span>native, on Bitcoin</span></li>
+            <li><b>Bridge burns and calls</b><span>paid in BTC only</span></li>
+            <li><b>Indexers</b><span>derive state from the chain alone</span></li>
+          </ul>
+        </div>
+
+        <div class="hw1-links">
+          <div class="hw1-link">
+            <p class="hw1-l"><span class="micro">Bitcoin to Ethereum</span><b>Headers and an SP1 proof</b></p>
+            <div class="hw1-line" data-dir="r"><i class="hw1-note" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></svg></i></div>
+          </div>
+          <div class="hw1-link">
+            <div class="hw1-line" data-dir="l"><i class="hw1-note" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M1.5 15a12 12 0 0 1 24 0z"/><path d="M6.5 17a12 12 0 0 0 24 0z"/></svg></i></div>
+            <p class="hw1-l"><b>SP1 light-client proof</b><span class="micro">Ethereum to Bitcoin</span></p>
+          </div>
+        </div>
+
+        <div class="hw1-side">
+          <div class="hw1-head"><img src="assets/tokens/eth.svg" alt="" width="28" height="28"><h3 class="h4">Ethereum L1</h3></div>
+          <ul>
+            <li><b>BitcoinLightRelay</b><span>full proof of work</span></li>
+            <li><b>ConfidentialPool</b><span>immutable: note tree, nullifiers</span></li>
+            <li><b>Settle</b><span>with an SP1 proof</span></li>
+            <li><b>AMM, CDP, farms, stealth</b><span>on the same notes</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="hw1-prim small">secp256k1 Pedersen commitments, Bulletproofs+ range proofs, Schnorr kernels, keccak trees</p>
+
+      <div class="hw1-progs">
+        <div class="hw1-ph">
+          <h3 class="h3">Four SP1 programs</h3>
+          <p class="body">Each is pinned by ELF hash to an immutable verifying key, and each rebuilds byte for byte.</p>
+        </div>
+        <ul>
+          <li><b>Settle guest</b><span>Proves pool ops.</span></li>
+          <li><b>Bitcoin reflection guest</b><span>Proves Bitcoin blocks and folds Tacit envelopes into roots the pool accepts.</span></li>
+          <li><b>Ethereum reflection guest</b><span>Proves pool storage via sp1-helios, so crossed-out notes can be re-minted on Bitcoin.</span></li>
+          <li><b>Block program</b><span>Checks a whole Tacit chain block of payers' spend proofs in one run.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- v2: journey -->
+  <div class="v" data-v="2" data-tone="paper" hidden>
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">One note, two chains</h2>
+        <p class="lead">The note is the same secp256k1 Pedersen commitment on both sides, so its value moves by proof, never by custody.</p>
+      </header>
+
+      <div class="hw2-stage" aria-hidden="true">
+        <div class="hw2-zone hw2-btc"></div>
+        <div class="hw2-zone hw2-eth"></div>
+        <div class="hw2-lane hw2-up"></div>
+        <div class="hw2-lane hw2-down"></div>
+        <span class="hw2-ll hw2-ll-up micro">Headers and an SP1 proof</span>
+        <span class="hw2-ll hw2-ll-down micro">SP1 light-client proof</span>
+        <i class="hw2-note"><svg viewBox="0 0 32 32"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg></i>
+      </div>
+      <div class="hw2-names" aria-hidden="true"><span>Bitcoin</span><span>Ethereum</span></div>
+
+      <div class="hw2-steps" role="tablist" aria-label="The journey of a note">
+        <button type="button" role="tab" aria-selected="true" data-step="0">Sealed on Bitcoin</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-step="1">Proven across</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-step="2">Private on Ethereum</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-step="3">Back to Bitcoin</button>
+      </div>
+
+      <div class="hw2-text" aria-live="polite">
+        <div class="hw2-t" data-step="0"><h3 class="h3">Sealed on Bitcoin</h3><p class="body">A note is issued or received in a Taproot envelope. Its amount is a Pedersen commitment with a range proof, so anyone can check that it balances and nobody can read it.</p></div>
+        <div class="hw2-t" data-step="1" hidden><h3 class="h3">Proven across</h3><p class="body">A full proof-of-work header relay feeds an SP1 guest. The guest folds Tacit envelopes into roots that the pool accepts after 24 confirmations.</p></div>
+        <div class="hw2-t" data-step="2" hidden><h3 class="h3">Private on Ethereum</h3><p class="body">The same commitment is spent in the immutable pool to swap, lend against, farm or pay. Any op can be relayed without gas, with the relayer's fee bound inside the proof.</p></div>
+        <div class="hw2-t" data-step="3" hidden><h3 class="h3">Back to Bitcoin</h3><p class="body">An SP1 light-client proof of the pool's storage is verified recursively on the Bitcoin side, and crossed-out notes are re-minted there. A note can never be spent on both chains.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v3: layers -->
+  <div class="v" data-v="3" data-tone="night" hidden>
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Three layers, not two</h2>
+        <p class="lead">The Bitcoin metaprotocol and the Ethereum pool are each a full ledger. Reflection is the zero-knowledge layer that reconciles them.</p>
+      </header>
+
+      <ol class="hw3-slabs">
+        <li class="hw3-slab">
+          <h3 class="h3">Bitcoin metaprotocol</h3>
+          <p class="body">Assets issued and moved in Taproot envelopes. A full ledger that any indexer running the spec derives from the chain alone.</p>
+          <span class="small">On Bitcoin L1</span>
+        </li>
+        <li class="hw3-slab">
+          <h3 class="h3">Reflection</h3>
+          <p class="body">The zero-knowledge layer that carries state between the chains in both directions. It is not a custody bridge: no multisig, federation or attestor set signs its messages.</p>
+          <span class="small">Bitcoin and Ethereum reflection guests</span>
+        </li>
+        <li class="hw3-slab">
+          <h3 class="h3">Confidential pool</h3>
+          <p class="body">An immutable pool on Ethereum. Notes, nullifiers, swaps, loans, farms and stealth payments, settled with SP1 proofs.</p>
+          <span class="small">Settle guest</span>
+        </li>
+        <li class="hw3-slab hw3-fourth">
+          <h3 class="h4">The Tacit chain adds a fourth</h3>
+          <p class="small">Blocks of private TAC payments, each checked on Ethereum as one SP1 proof. Leaders lock 1,000 TAC for a seat and take turns, and a forced queue on Ethereum takes any spend no leader takes.</p>
+          <span class="small">Block program</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+</section>
+
+<!-- section: verify -->
+<section class="sec" id="verify" data-section="verify" data-label="Verify">
+
+  <!-- v1: trust -->
+  <div class="v" data-v="1" data-tone="paper">
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">What you trust</h2>
+        <p class="lead">You rely on the chains and the proofs, not on the people running the servers.</p>
+      </header>
+
+      <div class="vf1-board">
+        <div class="vf1-col">
+          <h3 class="h4">You trust</h3>
+          <ul>
+            <li><b>Bitcoin and Ethereum consensus</b></li>
+            <li><b>SP1 and Groth16 soundness</b></li>
+            <li><b>The sp1-helios sync committee</b></li>
+            <li><b>The ceremonies</b><span>only for the circuits that use them</span></li>
+            <li><b>Price feeds</b><span>for cUSD and the cBTC escrow</span></li>
+          </ul>
+        </div>
+        <div class="vf1-col vf1-not">
+          <h3 class="h4">You don't trust</h3>
+          <ul>
+            <li><b>Relayers</b><span>they post your op, and their fee is bound inside your proof</span></li>
+            <li><b>The hosted API</b><span>every balance recovers from your key plus chain data</span></li>
+            <li><b>IPFS gateways</b><span>the app is static files you can pin and serve yourself</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="vf1-notes">
+        <p class="body">Liveness only depends on someone proving, and anyone can. If nobody does, reflected state pauses rather than going wrong.</p>
+        <p class="small">The periphery (CollateralEngine, FarmManager) is run by a 2-of-5 ops multisig with a one-hour delay, inside on-chain bounds.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- v2: checks -->
+  <div class="v" data-v="2" data-tone="white" hidden>
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Check it yourself</h2>
+        <p class="lead">Each of these points to something you can read or run, without asking anyone.</p>
+      </header>
+
+      <ul class="vf2-list">
+        <li class="vf2-row">
+          <div class="vf2-t"><h3 class="h4">Contracts and verifying keys</h3><p class="small">Every mainnet address and key, deployed at deterministic CREATE3 addresses.</p></div>
+          <div class="vf2-s"><span class="addr"><span>0x000000000Ed1eabD231Be41d93b7190</span><span>56F7febFC</span></span></div>
+          <a class="vf2-go link" href="https://github.com/src-company/tacit/blob/main/docs/DEPLOYMENTS.md" rel="noopener">Check</a>
+        </li>
+        <li class="vf2-row">
+          <div class="vf2-t"><h3 class="h4">Byte-for-byte builds</h3><p class="small">Each SP1 program is pinned by ELF hash and rebuilds byte for byte from the repository.</p></div>
+          <div class="vf2-s"></div>
+          <a class="vf2-go link" href="https://github.com/src-company/tacit/blob/main/docs/REPRODUCIBLE-BUILDS.md" rel="noopener">Check</a>
+        </li>
+        <li class="vf2-row">
+          <div class="vf2-t"><h3 class="h4">The ceremony</h3><p class="small">176 contributions from 120 keys on 26 and 27 September 2026, sealed with Bitcoin block 968,840.</p></div>
+          <div class="vf2-s"></div>
+          <a class="vf2-go link" href="https://github.com/src-company/tacit/blob/main/docs/CEREMONY.md" rel="noopener">Check</a>
+        </li>
+        <li class="vf2-row">
+          <div class="vf2-t"><h3 class="h4">TAC supply</h3><p class="small">The page reads Bitcoin, IPFS and Ethereum in your browser and recomputes the supply, with no server asked.</p></div>
+          <div class="vf2-s"><code class="mono">tacit.finance/verify.html</code></div>
+          <a class="vf2-go link" href="https://tacit.finance/verify.html" rel="noopener">Check</a>
+        </li>
+        <li class="vf2-row">
+          <div class="vf2-t"><h3 class="h4">The live deployment</h3><p class="small">Compares what runs on mainnet with the code in the repository.</p></div>
+          <div class="vf2-s"><code class="mono">node tools/verify-live.mjs</code></div>
+          <a class="vf2-go link" href="https://github.com/src-company/tacit/blob/main/docs/VERIFY-LIVE.md" rel="noopener">Check</a>
+        </li>
+        <li class="vf2-row">
+          <div class="vf2-t"><h3 class="h4">Audits</h3><p class="small">The full history of security reviews, in one index.</p></div>
+          <div class="vf2-s"></div>
+          <a class="vf2-go link" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Check</a>
+        </li>
+        <li class="vf2-row">
+          <div class="vf2-t"><h3 class="h4">Bug bounty</h3><p class="small">How to report an issue, and the list of production contracts it covers.</p></div>
+          <div class="vf2-s"></div>
+          <a class="vf2-go link" href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Check</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- v3: statement -->
+  <div class="v" data-v="3" data-tone="night" hidden>
+    <div class="wrap pad">
+      <div class="vf3">
+        <svg class="mark vf3-mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>
+        <h2 class="d2 vf3-h">No multisig, federation or attestor set signs a bridge message.</h2>
+        <ul class="vf3-facts">
+          <li>The pool, router and guests are immutable: no proxy, no upgrade, no pause switch.</li>
+          <li>Every SP1 program rebuilds byte for byte.</li>
+          <li>Every balance recovers from your key and chain data.</li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-line" href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Read the security policy</a>
+          <a class="btn btn-line" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">See the audits</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- section: build -->
+<section class="sec" id="build" data-section="build" data-label="Build">
+
+  <!-- v1: Paths. Hairline rows, each a document in the repository. -->
+  <div class="v" data-v="1" data-tone="white">
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Build on Tacit</h2>
+        <p class="lead">Every path is documented, and every contract it touches is immutable.</p>
+      </header>
+      <ul class="bd-rows" role="list">
+        <li><a href="https://github.com/src-company/tacit/blob/main/docs/BUILD-A-TACIT-DAPP.md" rel="noopener">
+          <span class="bd-t"><b>A confidential dapp</b><span>Swaps, farms and the Bitcoin bridge on the confidential pool.</span></span>
+          <code class="bd-p">docs/BUILD-A-TACIT-DAPP.md</code>
+        </a></li>
+        <li><a href="https://github.com/src-company/tacit/blob/main/docs/EVM-POOL.md" rel="noopener">
+          <span class="bd-t"><b>Private ETH on any chain</b><span>The EVM pool on Ethereum, Base and Robinhood Chain, at the same addresses.</span></span>
+          <code class="bd-p">docs/EVM-POOL.md</code>
+        </a></li>
+        <li><a href="https://github.com/src-company/tacit/blob/main/docs/RUN-A-RELAY.md" rel="noopener">
+          <span class="bd-t"><b>Run a relay</b><span>Settle ops for others and take the fee bound inside each proof.</span></span>
+          <code class="bd-p">docs/RUN-A-RELAY.md</code>
+        </a></li>
+        <li><a href="https://github.com/src-company/tacit/blob/main/docs/OPEN-RELAYER.md" rel="noopener">
+          <span class="bd-t"><b>Open relayer</b><span>Anyone can relay, and anyone can prove and settle their own ops.</span></span>
+          <code class="bd-p">docs/OPEN-RELAYER.md</code>
+        </a></li>
+        <li><a href="https://github.com/src-company/tacit/blob/main/docs/INTEGRATOR-PLAYBOOK.md" rel="noopener">
+          <span class="bd-t"><b>Integrator playbook</b><span>The user's key is the whole account, and your interface adds no trust.</span></span>
+          <code class="bd-p">docs/INTEGRATOR-PLAYBOOK.md</code>
+        </a></li>
+        <li><a href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">
+          <span class="bd-t"><b>The spec</b><span>The normative protocol. Any indexer running it reaches the same state from the chain alone.</span></span>
+          <code class="bd-p">SPEC.md</code>
+        </a></li>
+      </ul>
+      <p class="bd-foot small">Start from the template in <a class="link" href="https://github.com/src-company/tacit/tree/main/docs/dapp-template" rel="noopener">docs/dapp-template</a>, or read the whole map in the <a class="link" href="docs/">docs</a>.</p>
+    </div>
+  </div>
+
+  <!-- v2: Integrations. Large names in rows, a press line, an invitation band. -->
+  <div class="v" data-v="2" data-tone="paper" hidden>
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Built with Tacit</h2>
+        <p class="lead">Projects that already work with your tacit1 ID.</p>
+      </header>
+      <ul class="bi-rows" role="list">
+        <li><a href="https://zswap.wei.limo" rel="noopener">
+          <b class="bi-n">zFi</b>
+          <span class="bi-d">Extensions for the private pool.</span>
+          <span class="bi-u">zswap.wei.limo</span>
+        </a></li>
+        <li><a href="https://wei.domains" rel="noopener">
+          <b class="bi-n">WNS</b>
+          <span class="bi-d">A .wei name for your tacit1 ID.</span>
+          <span class="bi-u">wei.domains</span>
+        </a></li>
+        <li><a href="https://nani.ooo/" rel="noopener">
+          <b class="bi-n">nani</b>
+          <span class="bi-d">An agentic wallet.</span>
+          <span class="bi-u">nani.ooo</span>
+        </a></li>
+      </ul>
+      <p class="bi-press small">In the press: <a class="link" href="https://www.bankless.com/read/tacit-a-new-take-on-confidential-bitcoin-defi" rel="noopener noreferrer">Bankless, “Tacit: A New Take on Confidential Bitcoin DeFi”</a></p>
+      <div class="bi-band">
+        <div class="bi-band-t">
+          <h3 class="h4">Bring Tacit into your product</h3>
+          <p class="small">Connecting a key brings back every balance and position, and anything a user does through your interface they can verify and finish without you.</p>
+        </div>
+        <a class="btn btn-ink" href="docs/">Read the integration docs</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- v3: Papers. Four documents drawn as sheets, captions underneath. -->
+  <div class="v" data-v="3" data-tone="night" hidden>
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Read the papers</h2>
+        <p class="lead">The design, the protocol and every review, in the open.</p>
+      </header>
+      <ul class="bp-row" role="list">
+        <li>
+          <a class="bp-doc" href="https://tacit.finance/tacit-v1" rel="noopener" aria-label="Whitepaper">
+            <span class="bp-sheet bp-wp" aria-hidden="true">
+              <span class="bp-head"><svg class="bp-mk" viewBox="0 0 32 32"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</span>
+              <span class="bp-title">Tacit v1</span>
+              <span class="bp-abs"><i style="--w:100%"></i><i style="--w:96%"></i><i style="--w:88%"></i><i style="--w:62%"></i></span>
+              <span class="bp-cols"><span><i style="--w:100%"></i><i style="--w:92%"></i><i style="--w:97%"></i><i style="--w:70%"></i><i style="--w:100%"></i><i style="--w:84%"></i></span><span><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:78%"></i><i style="--w:100%"></i><i style="--w:90%"></i><i style="--w:55%"></i></span></span>
+            </span>
+          </a>
+          <p class="bp-cap"><b>Whitepaper</b><span>Design and rationale.</span><a class="link" href="https://tacit.finance/tacit-v1" rel="noopener">Read the whitepaper</a></p>
+        </li>
+        <li>
+          <a class="bp-doc" href="https://tacit.finance/secret-sats" rel="noopener" aria-label="Secret Sats paper">
+            <span class="bp-sheet bp-ss" aria-hidden="true">
+              <span class="bp-head"><svg class="bp-mk" viewBox="0 0 32 32"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</span>
+              <span class="bp-title">Secret Sats</span>
+              <span class="bp-abs"><i style="--w:100%"></i><i style="--w:90%"></i><i style="--w:74%"></i></span>
+              <span class="bp-seal"><span>Paid</span><i class="seal" style="--w:58%"></i></span>
+              <span class="bp-abs"><i style="--w:100%"></i><i style="--w:94%"></i><i style="--w:100%"></i><i style="--w:80%"></i><i style="--w:97%"></i><i style="--w:46%"></i></span>
+            </span>
+          </a>
+          <p class="bp-cap"><b>Secret Sats</b><span>Private payments on Bitcoin itself.</span><a class="link" href="https://tacit.finance/secret-sats" rel="noopener">Read the paper</a></p>
+        </li>
+        <li>
+          <a class="bp-doc" href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener" aria-label="Specification">
+            <span class="bp-sheet bp-sp" aria-hidden="true">
+              <span class="bp-head"><svg class="bp-mk" viewBox="0 0 32 32"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</span>
+              <span class="bp-title">Specification</span>
+              <span class="bp-sec"><b style="--w:44%"></b><i style="--w:100%"></i><i style="--w:86%"></i></span>
+              <span class="bp-sec"><b style="--w:36%"></b><i style="--w:96%"></i><i style="--w:100%"></i><i style="--w:64%"></i></span>
+              <span class="bp-code"><i style="--w:70%"></i><i style="--w:52%"></i><i style="--w:61%"></i></span>
+              <span class="bp-sec"><b style="--w:50%"></b><i style="--w:92%"></i></span>
+            </span>
+          </a>
+          <p class="bp-cap"><b>Specification</b><span>The normative protocol.</span><a class="link" href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Read SPEC.md</a></p>
+        </li>
+        <li>
+          <a class="bp-doc" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener" aria-label="Audits">
+            <span class="bp-sheet bp-au" aria-hidden="true">
+              <span class="bp-head"><svg class="bp-mk" viewBox="0 0 32 32"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</span>
+              <span class="bp-title">Audits</span>
+              <span class="bp-tab"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="bp-abs"><i style="--w:100%"></i><i style="--w:72%"></i></span>
+            </span>
+          </a>
+          <p class="bp-cap"><b>Audits</b><span>The full review history.</span><a class="link" href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Read the audits</a></p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- section: footer -->
+<section class="sec" id="footer" data-section="footer" data-label="Footer">
+
+  <!-- v1: Call. A closing statement, then the map. -->
+  <div class="v" data-v="1" data-tone="night">
+    <footer class="wrap">
+      <div class="f1-call">
+        <h2 class="d2">Your key is the whole account</h2>
+        <p class="lead">Sign in with an Ethereum wallet, a Bitcoin wallet or a passkey. Nothing to install.</p>
+        <div class="ctas"><a class="btn btn-signal btn-lg" href="app/">Open app</a><a class="btn btn-line btn-lg" href="docs/">Read the docs</a></div>
+      </div>
+      <div class="f1-map">
+        <div class="f1-brand"><a class="wordmark" href="./" aria-label="Tacit home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</a><p class="small">Private finance on Bitcoin, with a zero-knowledge bridge to Ethereum.</p></div>
+        <nav class="ft-cols" aria-label="Footer">
+          <div><h3>Product</h3><ul role="list"><li><a href="app/">Open app</a></li><li><a href="app/#/portfolio">Portfolio</a></li><li><a href="app/#/bridge">Bridge</a></li><li><a href="app/#/borrow">Borrow</a></li><li><a href="app/#/rewards">Rewards</a></li></ul></div>
+          <div><h3>Learn</h3><ul role="list"><li><a href="docs/">Docs</a></li><li><a href="https://tacit.finance/tacit-v1" rel="noopener">Whitepaper</a></li><li><a href="https://tacit.finance/secret-sats" rel="noopener">Secret Sats paper</a></li><li><a href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Specification</a></li><li><a href="brand/">Brand</a></li></ul></div>
+          <div><h3>Build</h3><ul role="list"><li><a href="https://github.com/src-company/tacit" rel="noopener">Source</a></li><li><a href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Security</a></li><li><a href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Audits</a></li><li><a href="https://tacit.finance/weld/stats/" rel="noopener">Stats</a></li><li><a href="https://tacit.finance/nodes/" rel="noopener">Nodes</a></li><li><a href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Pool contract</a></li></ul></div>
+          <div><h3>Community</h3><ul role="list"><li><a href="https://x.com/tacitfi" rel="noopener">X</a></li><li><a href="https://discord.gg/VxYx9XSBrM" rel="noopener">Discord</a></li><li><a href="https://defillama.com/protocol/tacit" rel="noopener">DefiLlama</a></li><li><a href="https://ethbeat.org/privacy/projects/tacit-pay" rel="noopener">ETHBeat</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="f1-bottom"><p class="ft-line micro">tacit.finance, Ethereum mainnet since 18 September 2026. Open source, MIT.</p></div>
+    </footer>
+  </div>
+
+  <!-- v2: Compact. One closing row, one dense band. -->
+  <div class="v" data-v="2" data-tone="paper" hidden>
+    <footer class="wrap">
+      <div class="f2-close">
+        <p class="h4">One signature gives you a tacit1 ID that works on Bitcoin and Ethereum.</p>
+        <a class="btn btn-ink" href="app/">Open app</a>
+      </div>
+      <div class="f2-band">
+        <a class="wordmark" href="./" aria-label="Tacit home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</a>
+        <nav class="ft-cols f2-cols" aria-label="Footer">
+          <div><h3>Product</h3><ul role="list"><li><a href="app/">Open app</a></li><li><a href="app/#/portfolio">Portfolio</a></li><li><a href="app/#/bridge">Bridge</a></li><li><a href="app/#/borrow">Borrow</a></li><li><a href="app/#/rewards">Rewards</a></li></ul></div>
+          <div><h3>Learn</h3><ul role="list"><li><a href="docs/">Docs</a></li><li><a href="https://tacit.finance/tacit-v1" rel="noopener">Whitepaper</a></li><li><a href="https://tacit.finance/secret-sats" rel="noopener">Secret Sats paper</a></li><li><a href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Specification</a></li><li><a href="brand/">Brand</a></li></ul></div>
+          <div><h3>Build</h3><ul role="list"><li><a href="https://github.com/src-company/tacit" rel="noopener">Source</a></li><li><a href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Security</a></li><li><a href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Audits</a></li><li><a href="https://tacit.finance/weld/stats/" rel="noopener">Stats</a></li><li><a href="https://tacit.finance/nodes/" rel="noopener">Nodes</a></li><li><a href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Pool contract</a></li></ul></div>
+          <div><h3>Community</h3><ul role="list"><li><a href="https://x.com/tacitfi" rel="noopener">X</a></li><li><a href="https://discord.gg/VxYx9XSBrM" rel="noopener">Discord</a></li><li><a href="https://defillama.com/protocol/tacit" rel="noopener">DefiLlama</a></li><li><a href="https://ethbeat.org/privacy/projects/tacit-pay" rel="noopener">ETHBeat</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="f2-bottom"><p class="ft-line micro">tacit.finance, Ethereum mainnet since 18 September 2026. Open source, MIT.</p></div>
+    </footer>
+  </div>
+
+  <!-- v3: Watermark. The map, then the mark printed in security tint, cropped by the page edge. -->
+  <div class="v" data-v="3" data-tone="white" hidden>
+    <footer class="wrap">
+      <div class="f3-map">
+        <div class="f3-brand"><a class="wordmark" href="./" aria-label="Tacit home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit</a><p class="small">Everyone can check the books. Only your key can read them.</p><a class="btn btn-signal" href="app/">Open app</a></div>
+        <nav class="ft-cols" aria-label="Footer">
+          <div><h3>Product</h3><ul role="list"><li><a href="app/">Open app</a></li><li><a href="app/#/portfolio">Portfolio</a></li><li><a href="app/#/bridge">Bridge</a></li><li><a href="app/#/borrow">Borrow</a></li><li><a href="app/#/rewards">Rewards</a></li></ul></div>
+          <div><h3>Learn</h3><ul role="list"><li><a href="docs/">Docs</a></li><li><a href="https://tacit.finance/tacit-v1" rel="noopener">Whitepaper</a></li><li><a href="https://tacit.finance/secret-sats" rel="noopener">Secret Sats paper</a></li><li><a href="https://github.com/src-company/tacit/blob/main/SPEC.md" rel="noopener">Specification</a></li><li><a href="brand/">Brand</a></li></ul></div>
+          <div><h3>Build</h3><ul role="list"><li><a href="https://github.com/src-company/tacit" rel="noopener">Source</a></li><li><a href="https://github.com/src-company/tacit/blob/main/SECURITY.md" rel="noopener">Security</a></li><li><a href="https://github.com/src-company/tacit/blob/main/audit/AUDITS.md" rel="noopener">Audits</a></li><li><a href="https://tacit.finance/weld/stats/" rel="noopener">Stats</a></li><li><a href="https://tacit.finance/nodes/" rel="noopener">Nodes</a></li><li><a href="https://etherscan.io/address/0x000000000Ed1eabD231Be41d93b719056F7febFC" rel="noopener">Pool contract</a></li></ul></div>
+          <div><h3>Community</h3><ul role="list"><li><a href="https://x.com/tacitfi" rel="noopener">X</a></li><li><a href="https://discord.gg/VxYx9XSBrM" rel="noopener">Discord</a></li><li><a href="https://defillama.com/protocol/tacit" rel="noopener">DefiLlama</a></li><li><a href="https://ethbeat.org/privacy/projects/tacit-pay" rel="noopener">ETHBeat</a></li></ul></div>
+        </nav>
+      </div>
+      <div class="f3-bottom"><p class="ft-line micro">tacit.finance, Ethereum mainnet since 18 September 2026. Open source, MIT.</p></div>
+    </footer>
+    <div class="f3-wm" aria-hidden="true">
+      <div class="f3-mark"><i class="f3-a"></i><i class="f3-b"></i></div>
+    </div>
+  </div>
+
+</section>
+</main>
+<script src="assets/sections.js"></script>
+<script src="assets/switcher.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

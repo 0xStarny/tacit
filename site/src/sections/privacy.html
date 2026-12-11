@@ -1,0 +1,94 @@
+<section class="sec" id="privacy" data-section="privacy" data-label="Privacy">
+
+  <!-- v1: split -->
+  <div class="v" data-v="1" data-tone="white">
+    <div class="pv1">
+      <div class="wrap sh">
+        <h2 class="h2">What stays private</h2>
+        <p class="lead">Tacit hides what you hold and what you move. It does not hide that you use it.</p>
+      </div>
+      <div class="pv1-split">
+        <div class="pv1-half pv1-hid">
+          <h3 class="h3">Hidden</h3>
+          <p class="body">Sealed by commitments and proofs. Your key opens them, nothing else does.</p>
+          <ul class="pv1-list">
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Amounts</b><small>Pedersen commitments and range proofs.</small></span></li>
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Which of your notes a spend consumes</b><small>The pool sees a nullifier, never the note.</small></span></li>
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Stealth recipients</b><small>Each payment goes to a one-time key.</small></span></li>
+            <li><span class="seal" style="--w:4.5ch"></span><span><b>Trade sizes in prover-blind batches</b><small>Hidden even from the prover.</small></span></li>
+          </ul>
+        </div>
+        <div class="pv1-half pv1-pub" data-tone="night">
+          <h3 class="h3">Public</h3>
+          <p class="body">Anyone can read these, the same way anyone reads Bitcoin.</p>
+          <ul class="pv1-list">
+            <li><span class="pv-open"></span><span><b>Bitcoin addresses and the transaction graph</b></span></li>
+            <li><span class="pv-open"></span><span><b>Asset ids on Bitcoin</b></span></li>
+            <li><span class="pv-open"></span><span><b>Deposits into and withdrawals out of the pool</b></span></li>
+            <li><span class="pv-open"></span><span><b>AMM reserves and their changes</b></span></li>
+            <li><span class="pv-open"></span><span><b>CDP position amounts</b><small>The owner stays unlinkable.</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="wrap pv1-foot body">Every balance recovers from your key and the chain data alone.</p>
+    </div>
+  </div>
+
+  <!-- v2: lens -->
+  <div class="v" data-v="2" data-tone="white">
+    <div class="wrap pad">
+      <div class="sh">
+        <h2 class="h2">What stays private</h2>
+        <p class="lead">One private swap, as the chain shows it and as you see it.</p>
+      </div>
+      <div class="pl" data-view="chain">
+        <div class="pl-switch" role="group" aria-label="View">
+          <button type="button" data-view="chain" aria-pressed="true">What the chain shows</button>
+          <button type="button" data-view="you" aria-pressed="false">What you see</button>
+        </div>
+        <dl class="pl-doc">
+          <div><dt>Type</dt><dd>Private swap</dd></div>
+          <div><dt>From</dt><dd><span class="pl-c">A note in the pool</span><span class="pl-y">Your tacit1 ID</span></dd></div>
+          <div><dt>Pays</dt><dd><span class="pl-c"><span class="seal live" style="--w:7ch"></span></span><span class="pl-y">the amount you paid</span></dd></div>
+          <div><dt>Receives</dt><dd><span class="pl-c"><span class="seal live" style="--w:7ch"></span></span><span class="pl-y">the amount you received</span></dd></div>
+          <div><dt>Note spent</dt><dd><span class="pl-c"><span class="seal" style="--w:11ch"></span></span><span class="pl-y">which of your notes paid</span></dd></div>
+          <div><dt>Recipient</dt><dd><span class="pl-c"><span class="seal" style="--w:11ch"></span></span><span class="pl-y">your one-time key</span></dd></div>
+          <div><dt>Reserves</dt><dd><span class="pl-c pl-p">Reserve change, public</span><span class="pl-y pl-p">Reserve change, public to everyone</span></dd></div>
+          <div><dt>Assets</dt><dd><span class="pl-c pl-p">Asset id, public</span><span class="pl-y pl-p">Asset id, public to everyone</span></dd></div>
+          <div><dt>Fee</dt><dd><span class="pl-c">Relayer fee, bound inside the proof</span><span class="pl-y">the relayer fee, taken from your note</span></dd></div>
+          <div><dt>Proof</dt><dd>Valid</dd></div>
+        </dl>
+        <p class="pl-note small"><span class="pl-c">Anyone can check the proof. Nobody can read the sealed lines.</span><span class="pl-y">Your key opens your own lines, and nobody else's.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- v3: table -->
+  <div class="v" data-v="3" data-tone="paper">
+    <div class="wrap pad">
+      <div class="sh">
+        <h2 class="h2">What stays private</h2>
+        <p class="lead">Who can read each part of a Tacit transaction.</p>
+      </div>
+      <div class="pt-box">
+        <table class="pt">
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">On the chain</th><th scope="col">Who can read it</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Amounts</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Only your key</td></tr>
+            <tr><th scope="row">Which note a spend consumes</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Only your key</td></tr>
+            <tr><th scope="row">Stealth recipients</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Sender and recipient</td></tr>
+            <tr><th scope="row">Trade sizes in blind batches</th><td data-l="On the chain"><span class="pt-s"><span class="seal" style="--w:4ch"></span>Hidden</span></td><td data-l="Who can read it">Nobody, not even the prover</td></tr>
+            <tr class="pt-pub"><th scope="row">Bitcoin addresses and the transaction graph</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">Asset ids on Bitcoin</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">Pool deposits and withdrawals</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">AMM reserves</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone</td></tr>
+            <tr class="pt-pub"><th scope="row">CDP amounts</th><td data-l="On the chain"><span class="pt-s"><span class="pv-open"></span>Public</span></td><td data-l="Who can read it">Anyone, with the owner unlinkable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</section>

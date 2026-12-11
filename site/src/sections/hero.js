@@ -1,0 +1,310 @@
+(() => {
+  const sec = document.getElementById('hero');
+  if (!sec) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- v1: the note ---------- */
+  const v1 = sec.querySelector('[data-v="1"] .hn');
+  if (v1) {
+    const micro = v1.querySelector('.hn-micro');
+    if (micro) micro.textContent = 'tacit '.repeat(220);
+    const seal = v1.querySelector('.hn-seal');
+    const open = (o) => v1.classList.toggle('open', o);
+    if (seal) {
+      seal.addEventListener('pointerenter', () => open(true));
+      seal.addEventListener('pointerleave', () => open(false));
+      seal.addEventListener('focus', () => open(true));
+      seal.addEventListener('blur', () => open(false));
+      seal.addEventListener('click', () => open(!v1.classList.contains('open')));
+    }
+  }
+
+  /* ---------- v2: two chains on a canvas ---------- */
+  const cv = sec.querySelector('[data-v="2"] .hc-cv');
+  const chains = cv ? makeChains(cv) : null;
+
+  function makeChains(canvas) {
+    const ctx = canvas.getContext('2d');
+    const C = {
+      block: '#17244A', edge: '#2A3A68', fresh: '#5468A3', rail: '#22305A', seam: '#273459',
+      ink: '#EEF1F7', sig: '#F7931A', path: '#33467A', tx: '#4A5D94', rest: '#7884A3',
+    };
+    let W = 0, H = 0, dpr = 1, cx = 0, railY = 0, bx0 = 0, ex0 = 0;
+    let B, E;
+    let t = 0, last = 0, raf = 0, wanted = false, onScreen = true, ready = false;
+    let btc = [], eth = [], notes = [], pulses = [];
+    let nextB = 0, nextE = 0;
+
+    function sizes() {
+      const small = W < 640;
+      B = { size: small ? 20 : 30, gap: small ? 11 : 16, T: 4.2, r: 4 };
+      E = { size: small ? 11 : 16, gap: small ? 6 : 9, T: 1.05, r: 3 };
+      cx = W / 2; railY = H * 0.5;
+      bx0 = cx - (small ? 40 : 72);
+      ex0 = cx + (small ? 36 : 64);
+    }
+    const stepB = () => B.size + B.gap;
+    const stepE = () => E.size + E.gap;
+    const leftB = (b) => bx0 - B.size - ((t - b.born) / B.T) * stepB();
+    const leftE = (b) => ex0 + ((t - b.born) / E.T) * stepE();
+    const centerOf = (side, b) => side === 'btc'
+      ? { x: leftB(b) + B.size / 2, y: railY }
+      : { x: leftE(b) + E.size / 2, y: railY };
+
+    function spawnB(born, prefill) {
+      const b = { born, id: Math.random() };
+      btc.push(b);
+      if (Math.random() < 0.55) {
+        notes.push({ state: 'ride', side: 'btc', blk: b, launchAt: prefill ? born + 2 + Math.random() * 3 : born + 2.4 + Math.random() * 2.2 });
+      }
+    }
+    function spawnE(born) {
+      const b = { born, id: Math.random() };
+      eth.push(b);
+      if (Math.random() < 0.06) notes.push({ state: 'ride', side: 'eth', blk: b, launchAt: born + 1.4 + Math.random() * 1.5 });
+    }
+    function prefill() {
+      btc = []; eth = []; notes = []; pulses = [];
+      const nb = Math.ceil(bx0 / stepB()) + 2;
+      for (let k = nb; k >= 0; k--) spawnB(t - k * B.T, true);
+      const ne = Math.ceil((W - ex0) / stepE()) + 2;
+      for (let k = ne; k >= 0; k--) spawnE(t - k * E.T);
+      // older Bitcoin notes have already crossed: leave them resting
+      notes.forEach((n) => { if (n.launchAt < t) { n.state = 'rest'; n.launchAt = Infinity; } });
+      nextB = t + B.T; nextE = t + E.T;
+      ready = true;
+    }
+
+    function launch(n) {
+      const from = centerOf(n.side, n.blk);
+      const toSide = n.side === 'btc' ? 'eth' : 'btc';
+      const list = toSide === 'eth' ? eth : btc;
+      const target = list[list.length - 1];
+      if (!target) return;
+      n.state = 'fly'; n.from = from; n.toSide = toSide; n.target = target; n.t0 = t;
+      n.dur = 1.9 + Math.random() * 0.4;
+      n.cy = toSide === 'eth' ? railY - H * 0.38 : railY + H * 0.38;
+      n.px = from.x;
+    }
+
+    const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+    function bez(n, u) {
+      const to = centerOf(n.toSide, n.target);
+      const ctrl = { x: (n.from.x + to.x) / 2, y: n.cy };
+      const a = 1 - u;
+      return { x: a * a * n.from.x + 2 * a * u * ctrl.x + u * u * to.x, y: a * a * n.from.y + 2 * a * u * ctrl.y + u * u * to.y };
+    }
+
+    function update() {
+      while (t >= nextB) { spawnB(nextB, false); nextB += B.T; }
+      while (t >= nextE) { spawnE(nextE); nextE += E.T; }
+      btc = btc.filter((b) => leftB(b) + B.size > -40);
+      eth = eth.filter((b) => leftE(b) < W + 40);
+      const alive = new Set([...btc, ...eth]);
+      notes = notes.filter((n) => n.state === 'fly' ? alive.has(n.target) || (t - n.t0) < n.dur : alive.has(n.blk));
+      for (const n of notes) {
+        if (n.state === 'ride' && t >= n.launchAt) launch(n);
+        if (n.state === 'fly') {
+          const u = Math.min(1, (t - n.t0) / n.dur);
+          const p = bez(n, ease(u));
+          if ((n.px - cx) * (p.x - cx) <= 0 && n.px !== p.x) pulses.push({ y: p.y, t0: t });
+          n.px = p.x;
+          if (u >= 1) { n.state = 'rest'; n.side = n.toSide; n.blk = n.target; n.launchAt = Infinity; }
+        }
+      }
+      pulses = pulses.filter((p) => t - p.t0 < 1.1);
+    }
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function note(x, y, r, muted) {
+      const o = r * 0.22, g = r * 0.09;
+      ctx.fillStyle = muted ? C.rest : C.ink;
+      ctx.beginPath(); ctx.arc(x - o, y - g, r, Math.PI, 0); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = muted ? C.path : C.sig;
+      ctx.beginPath(); ctx.arc(x + o, y + g, r, 0, Math.PI); ctx.closePath(); ctx.fill();
+    }
+    function block(left, size, r, born, T, isBtc) {
+      const age = t - born;
+      const k = Math.min(1, age / 0.45);
+      const s = size * (0.7 + 0.3 * k);
+      const x = left + (size - s) / 2, y = railY - s / 2;
+      ctx.globalAlpha = 0.35 + 0.65 * k;
+      roundRect(x, y, s, s, r);
+      ctx.fillStyle = C.block; ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = age < T ? C.fresh : C.edge; ctx.stroke();
+      if (isBtc && s > 18) {
+        ctx.strokeStyle = C.tx; ctx.globalAlpha *= 0.55;
+        ctx.beginPath();
+        for (let i = 0; i < 3; i++) { const yy = y + s * (0.32 + i * 0.18); ctx.moveTo(x + s * 0.24, yy); ctx.lineTo(x + s * (i === 2 ? 0.52 : 0.76), yy); }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      // rails
+      ctx.strokeStyle = C.rail; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, railY + 0.5); ctx.lineTo(bx0, railY + 0.5); ctx.moveTo(ex0, railY + 0.5); ctx.lineTo(W, railY + 0.5); ctx.stroke();
+      // seam
+      const top = railY - H * 0.42, bot = railY + H * 0.42;
+      ctx.strokeStyle = C.seam;
+      ctx.beginPath(); ctx.moveTo(cx + 0.5, top); ctx.lineTo(cx + 0.5, bot); ctx.stroke();
+      for (const p of pulses) {
+        const a = 1 - (t - p.t0) / 1.1;
+        const len = 18 + (1 - a) * 70;
+        ctx.globalAlpha = Math.max(0, a);
+        ctx.strokeStyle = C.sig; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx + 0.5, Math.max(top, p.y - len)); ctx.lineTo(cx + 0.5, Math.min(bot, p.y + len)); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.lineWidth = 1;
+      }
+      // blocks
+      for (const b of btc) block(leftB(b), B.size, B.r, b.born, B.T, true);
+      for (const b of eth) block(leftE(b), E.size, E.r, b.born, E.T, false);
+      // notes
+      for (const n of notes) {
+        if (n.state === 'fly') {
+          const u = Math.min(1, (t - n.t0) / n.dur);
+          const eu = ease(u);
+          // the proof path, faint, then a short trail
+          ctx.strokeStyle = C.path; ctx.lineWidth = 1; ctx.globalAlpha = 0.5;
+          ctx.beginPath();
+          for (let i = 0; i <= 28; i++) { const q = bez(n, i / 28); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = C.sig; ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          const from = Math.max(0, eu - 0.16);
+          for (let i = 0; i <= 10; i++) { const q = bez(n, from + (eu - from) * (i / 10)); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
+          ctx.stroke(); ctx.lineWidth = 1;
+          const p = bez(n, eu);
+          note(p.x, p.y, W < 640 ? 5 : 6.5, false);
+        } else {
+          const c = centerOf(n.side, n.blk);
+          const big = n.side === 'btc' ? B.size : E.size;
+          note(c.x, c.y, Math.max(3, big * (n.side === 'btc' ? 0.24 : 0.3)), n.state === 'rest');
+        }
+      }
+    }
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width) return false;
+      dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sizes();
+      return true;
+    }
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000 || 0);
+      last = now; t += dt;
+      update(); draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function run() {
+      if (raf || !wanted || !onScreen) return;
+      if (!resize()) return;
+      if (!ready) prefill();
+      if (reduce) {
+        // one still frame with a note halfway across
+        const n = notes.find((x) => x.state === 'ride' && x.side === 'btc') || null;
+        if (n) { launch(n); n.t0 = t - n.dur * 0.5; }
+        update(); draw();
+        return;
+      }
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    function halt() { cancelAnimationFrame(raf); raf = 0; }
+
+    new ResizeObserver(() => { if (!wanted) return; const was = raf; halt(); if (resize()) { if (!ready) prefill(); draw(); } if (was || reduce) run(); }).observe(canvas);
+    new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; onScreen ? run() : halt(); }).observe(canvas);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else run(); });
+
+    return {
+      start() { wanted = true; requestAnimationFrame(run); },
+      stop() { wanted = false; halt(); },
+    };
+  }
+
+  /* ---------- v3: the card ---------- */
+  const card = sec.querySelector('[data-v="3"] .hk-card');
+  if (card) {
+    const tabs = [...card.querySelectorAll('[role="tab"]')];
+    const panels = [...card.querySelectorAll('.hk-panel')];
+    const go = card.querySelector('.hk-go');
+    const out = (k) => card.querySelector(`[data-s="${k}"]`);
+    const FEE = 'Relayer fee paid inside the proof';
+    const M = {
+      shield: { asset: 'ETH into tETH', tk: 'ETH', dest: 'Your tacit1 ID, in the private pool', fee: FEE },
+      swap: { asset: 'ETH for TAC, inside the pool', tk: 'ETH', dest: 'Your tacit1 ID', fee: FEE },
+      send: { asset: 'TAC, sent privately', tk: 'TAC', dest: null, fee: FEE },
+      earn: { asset: 'tETH into a farm, rewards in wTAC', tk: 'tETH', dest: 'A farm in the private pool', fee: FEE },
+    };
+    let mode = 'shield';
+
+    const clean = (v) => {
+      v = v.replace(/,/g, '.').replace(/[^\d.]/g, '');
+      const i = v.indexOf('.');
+      if (i !== -1) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '');
+      return v.slice(0, 18);
+    };
+    function paint() {
+      const m = M[mode];
+      const panel = panels.find((p) => p.dataset.m === mode);
+      const amt = panel.querySelector('[data-amt]')?.value || '';
+      const to = panel.querySelector('[data-to]')?.value.trim() || '';
+      out('asset').textContent = m.asset;
+      const a = out('amount');
+      a.textContent = amt && +amt > 0 ? `${amt} ${m.tk}` : 'Enter an amount';
+      a.classList.toggle('empty', !(amt && +amt > 0));
+      const d = out('dest');
+      const dest = m.dest || to || 'Enter a recipient';
+      d.textContent = dest;
+      d.classList.toggle('empty', !m.dest && !to);
+      d.classList.toggle('mono', !m.dest && !!to);
+      out('fee').textContent = m.fee;
+      const mir = panel.querySelector('[data-mirror]');
+      if (mir) mir.textContent = amt && +amt > 0 ? amt : '0';
+      go.setAttribute('href', `app/#/${mode}`);
+    }
+    function select(tab, focus) {
+      mode = tab.dataset.m;
+      tabs.forEach((b) => { const on = b === tab; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+      panels.forEach((p) => { p.hidden = p.dataset.m !== mode; });
+      if (focus) tab.focus();
+      paint();
+    }
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => select(b));
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    card.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.matches('[data-amt]')) { const c = clean(el.value); if (c !== el.value) el.value = c; }
+      paint();
+    });
+    paint();
+  }
+
+  /* ---------- lifecycle ---------- */
+  document.addEventListener('tacit:show', (e) => {
+    if (!e.detail || e.detail.section !== 'hero' || !chains) return;
+    if (e.detail.v === 2) chains.start(); else chains.stop();
+  });
+})();

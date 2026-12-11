@@ -1,0 +1,158 @@
+<section class="sec" id="hero" data-section="hero" data-label="Hero">
+
+  <!-- v1: the note -->
+  <div class="v" data-v="1" data-tone="paper">
+    <div class="wrap hn">
+      <div class="hx-top">
+        <h1 class="d1">Private finance on Bitcoin</h1>
+        <p class="lead">Send, trade and borrow on Bitcoin with the amounts sealed. Everyone can check the books, only your key can read them.</p>
+        <div class="ctas"><a class="btn btn-signal btn-lg" href="app/">Open app</a><a class="btn btn-line btn-lg" href="docs/">Read the docs</a></div>
+      </div>
+
+      <figure class="hn-note" aria-label="A Tacit note, as anyone sees it">
+        <div class="hn-body">
+          <div class="hn-frame">
+            <div class="hn-head">
+              <span class="hn-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M1.5 15a12 12 0 0 1 24 0z"/><path class="m-b" d="M6.5 17a12 12 0 0 0 24 0z"/></svg>tacit note</span>
+              <span class="hn-asset"><img src="assets/tokens/tac.svg" alt="" width="24" height="24">TAC</span>
+            </div>
+            <div class="hn-amount">
+              <span class="hn-k">Amount</span>
+              <button class="hn-seal" type="button" aria-label="Sealed amount" aria-describedby="hn-cap"><span class="seal live"></span></button>
+            </div>
+            <dl class="hn-fields">
+              <div><dt>Owner</dt><dd><span class="seal" style="--w:13ch"></span></dd></div>
+              <div><dt>Commitment</dt><dd class="mono">C = v·G + r·H</dd></div>
+              <div><dt>Range proof</dt><dd>Valid</dd></div>
+              <div><dt>Home</dt><dd>Bitcoin, reflected on Ethereum</dd></div>
+            </dl>
+          </div>
+          <div class="hn-micro" aria-hidden="true"></div>
+        </div>
+        <div class="hn-stub tint-field" aria-hidden="true">
+          <svg class="hn-wm" viewBox="0 0 32 32">
+            <path d="M1.5 15a12 12 0 0 1 24 0z" fill="#FFFFFF" stroke="#4A5D94" stroke-width=".14"/>
+            <path d="M6.5 17a12 12 0 0 0 24 0z" fill="#FFFFFF" stroke="#F7931A" stroke-width=".2"/>
+          </svg>
+        </div>
+      </figure>
+      <p class="hn-cap small" id="hn-cap" aria-live="polite"><span class="a">Anyone can check that this note balances. Point at the amount.</span><span class="b">Sealed. Only the owner's key opens it.</span></p>
+    </div>
+  </div>
+
+  <!-- v2: two chains -->
+  <div class="v" data-v="2" data-tone="night">
+    <div class="wrap hx-top hc-top">
+      <h1 class="d2 hc-t">Private finance on Bitcoin and Ethereum</h1>
+      <p class="lead">Send, trade and borrow with the amounts sealed. The same note crosses between the chains by proof, with nobody holding it in between.</p>
+      <div class="ctas"><a class="btn btn-signal btn-lg" href="app/">Open app</a><a class="btn btn-line btn-lg" href="docs/">Read the docs</a></div>
+    </div>
+    <div class="hc-band"><canvas class="hc-cv" aria-hidden="true"></canvas></div>
+    <div class="wrap hc-caps">
+      <p class="small"><span>Bitcoin:</span> sealed in Taproot envelopes</p>
+      <p class="small"><span>SP1 proofs,</span> both ways, no multisig</p>
+      <p class="small"><span>Ethereum:</span> private in an immutable pool</p>
+    </div>
+  </div>
+
+  <!-- v3: the card -->
+  <div class="v" data-v="3" data-tone="white">
+    <div class="wrap hx-top hk-top">
+      <h1 class="d2 hk-t">Send, swap and borrow without showing the amount</h1>
+      <p class="lead">One tacit1 ID for Bitcoin and Ethereum. Private inside the pool.</p>
+    </div>
+
+    <div class="hk-stage">
+      <div class="wrap hk-grid">
+        <div class="hk-side l">
+          <h2 class="h4">On Bitcoin</h2>
+          <p class="small">Assets issued and moved in Taproot envelopes.</p>
+          <p class="small">Confidential amounts, proven to balance.</p>
+          <p class="small">A native AMM, with routes over up to four pools.</p>
+          <p class="small">BTC locked at your own address for cBTC.</p>
+        </div>
+
+        <div class="hk-card" role="group" aria-label="The Tacit card">
+          <div class="hk-tabs" role="tablist" aria-label="Card mode">
+            <button type="button" role="tab" aria-selected="true" data-m="shield" id="hk-t-shield" aria-controls="hk-p-shield">Shield</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-m="swap" id="hk-t-swap" aria-controls="hk-p-swap">Swap</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-m="send" id="hk-t-send" aria-controls="hk-p-send">Send</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-m="earn" id="hk-t-earn" aria-controls="hk-p-earn">Earn</button>
+          </div>
+
+          <div class="hk-panel" data-m="shield" id="hk-p-shield" role="tabpanel" aria-labelledby="hk-t-shield">
+            <label class="hk-field">
+              <span class="hk-fl">You shield</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of ETH to shield"><span class="hk-tk"><img src="assets/tokens/eth.svg" alt="" width="22" height="22">ETH</span></span>
+            </label>
+            <div class="hk-field hk-to">
+              <span class="hk-fl">You hold privately, one for one</span>
+              <span class="hk-row"><output class="hk-out" data-mirror>0</output><span class="hk-tk"><img src="assets/tokens/teth.svg" alt="" width="22" height="22">tETH</span></span>
+            </div>
+          </div>
+
+          <div class="hk-panel" data-m="swap" id="hk-p-swap" role="tabpanel" aria-labelledby="hk-t-swap" hidden>
+            <label class="hk-field">
+              <span class="hk-fl">You pay</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of ETH to pay"><span class="hk-tk"><img src="assets/tokens/eth.svg" alt="" width="22" height="22">ETH</span></span>
+            </label>
+            <div class="hk-field hk-to">
+              <span class="hk-fl">You receive</span>
+              <span class="hk-row"><span class="hk-q">Quoted by the pool</span><span class="hk-tk"><img src="assets/tokens/tac.svg" alt="" width="22" height="22">TAC</span></span>
+            </div>
+          </div>
+
+          <div class="hk-panel" data-m="send" id="hk-p-send" role="tabpanel" aria-labelledby="hk-t-send" hidden>
+            <label class="hk-field">
+              <span class="hk-fl">To</span>
+              <span class="hk-row"><input class="hk-in hk-in-to" data-to autocomplete="off" spellcheck="false" placeholder="tacit1 ID or 0x address" aria-label="Recipient"></span>
+            </label>
+            <label class="hk-field">
+              <span class="hk-fl">Amount</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of TAC to send"><span class="hk-tk"><img src="assets/tokens/tac.svg" alt="" width="22" height="22">TAC</span></span>
+            </label>
+          </div>
+
+          <div class="hk-panel" data-m="earn" id="hk-p-earn" role="tabpanel" aria-labelledby="hk-t-earn" hidden>
+            <label class="hk-field">
+              <span class="hk-fl">You add to a farm</span>
+              <span class="hk-row"><input class="hk-in" data-amt inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Amount of tETH to add"><span class="hk-tk"><img src="assets/tokens/teth.svg" alt="" width="22" height="22">tETH</span></span>
+            </label>
+            <div class="hk-field hk-to">
+              <span class="hk-fl">You earn</span>
+              <span class="hk-row"><span class="hk-q">Every second, withdraw any time</span><span class="hk-tk"><img src="assets/tokens/wtac.svg" alt="" width="22" height="22">wTAC</span></span>
+            </div>
+          </div>
+
+          <div class="hk-sum">
+            <p class="hk-sh">What this does</p>
+            <dl>
+              <div><dt>Asset</dt><dd data-s="asset">ETH into tETH</dd></div>
+              <div><dt>Amount</dt><dd data-s="amount">Enter an amount</dd></div>
+              <div><dt>Destination</dt><dd data-s="dest">Your tacit1 ID, in the private pool</dd></div>
+              <div><dt>Fee</dt><dd data-s="fee">Relayer fee paid inside the proof</dd></div>
+            </dl>
+          </div>
+          <a class="btn btn-signal btn-lg hk-go" href="app/#/shield">Open app to continue</a>
+        </div>
+
+        <div class="hk-side r">
+          <h2 class="h4">On Ethereum</h2>
+          <p class="small">An immutable pool, with no proxy and no pause switch.</p>
+          <p class="small">Any operation relayed without gas.</p>
+          <p class="small">cUSD borrowed against cBTC.</p>
+          <p class="small">Stealth payments that come back if unclaimed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <ul class="hk-facts small">
+        <li>Live on Ethereum mainnet since 18 September 2026</li>
+        <li>21,000,000 TAC, fixed at issue</li>
+        <li>No custodian, multisig or federation</li>
+      </ul>
+    </div>
+  </div>
+
+</section>

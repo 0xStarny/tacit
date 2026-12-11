@@ -1,0 +1,190 @@
+<section class="sec" id="assets" data-section="assets" data-label="Assets">
+
+  <!-- v1: tabs -->
+  <div class="v" data-v="1" data-tone="paper">
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Four assets, one ID</h2>
+        <p class="lead">Each is held as a sealed note. The amount is yours to read, on Bitcoin and on Ethereum.</p>
+      </header>
+
+      <div class="as1-tabs" role="tablist" aria-label="Tacit assets">
+        <button type="button" role="tab" id="as1-t-tac" aria-controls="as1-p-tac" aria-selected="true">TAC</button>
+        <button type="button" role="tab" id="as1-t-teth" aria-controls="as1-p-teth" aria-selected="false" tabindex="-1">tETH</button>
+        <button type="button" role="tab" id="as1-t-cbtc" aria-controls="as1-p-cbtc" aria-selected="false" tabindex="-1">cBTC</button>
+        <button type="button" role="tab" id="as1-t-cusd" aria-controls="as1-p-cusd" aria-selected="false" tabindex="-1">cUSD</button>
+      </div>
+
+      <div class="as1-stage">
+        <div class="as1-panel" role="tabpanel" id="as1-p-tac" aria-labelledby="as1-t-tac" tabindex="0">
+          <img class="as1-mark" src="assets/tokens/tac.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">TAC is private money, born on Bitcoin.</h3>
+          <dl class="as1-facts">
+            <div><dt>fixed supply</dt><dd class="num">21,000,000</dd></div>
+            <div><dt>wallets airdropped, both chains</dt><dd class="num">14,000+</dd></div>
+            <div><dt>sale or VC</dt><dd>None</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/#/tac">Buy TAC</a>
+            <a class="link small" href="https://tacit.finance/verify.html" rel="noopener">Verify the supply</a>
+          </div>
+        </div>
+
+        <div class="as1-panel" role="tabpanel" id="as1-p-teth" aria-labelledby="as1-t-teth" tabindex="0" hidden>
+          <img class="as1-mark" src="assets/tokens/teth.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">tETH is ETH that earns privately, on either chain.</h3>
+          <dl class="as1-facts">
+            <div><dt>with ETH, in and out</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>chains it earns on</dt><dd class="num">2</dd></div>
+            <div><dt>custodian</dt><dd>None</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/">Shield ETH</a>
+            <a class="link small" href="docs/">How tETH works</a>
+          </div>
+        </div>
+
+        <div class="as1-panel" role="tabpanel" id="as1-p-cbtc" aria-labelledby="as1-t-cbtc" tabindex="0" hidden>
+          <img class="as1-mark" src="assets/tokens/cbtc.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">cBTC is your bitcoin, private on Ethereum.</h3>
+          <dl class="as1-facts">
+            <div><dt>with the BTC you lock</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>the only key to that bitcoin</dt><dd>Yours</dd></div>
+            <div><dt>custodian</dt><dd>None</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/#/borrow">Lock BTC</a>
+            <a class="link small" href="docs/">How the backing works</a>
+          </div>
+        </div>
+
+        <div class="as1-panel" role="tabpanel" id="as1-p-cusd" aria-labelledby="as1-t-cusd" tabindex="0" hidden>
+          <img class="as1-mark" src="assets/tokens/cusd.svg" alt="" width="112" height="112">
+          <h3 class="as1-h">cUSD is a dollar, backed by bitcoin.</h3>
+          <dl class="as1-facts">
+            <div><dt>bitcoin you sell to borrow</dt><dd>None</dd></div>
+            <div><dt>who can tie the loan to you</dt><dd>Nobody</dd></div>
+            <div><dt>repay and take it back</dt><dd>Any time</dd></div>
+          </dl>
+          <div class="ctas">
+            <a class="btn btn-ink" href="app/#/borrow">Borrow cUSD</a>
+            <a class="link small" href="docs/">Read the thresholds</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v2: rows -->
+  <div class="v" data-v="2" data-tone="white" hidden>
+    <div class="wrap pad">
+      <header class="sh">
+        <h2 class="h2">Four assets, one ID</h2>
+        <p class="lead">Each is held as a sealed note. Shield, swap, send or borrow with any of them from the same key.</p>
+      </header>
+
+      <ul class="as2-list">
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/tac.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">TAC</h3>
+            <p class="small">Private money, born on Bitcoin.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>Fixed supply</dt><dd class="num">21,000,000</dd></div>
+            <div><dt>Airdropped, both chains</dt><dd class="num">14,000+ wallets</dd></div>
+            <div><dt>Sale or VC</dt><dd>None</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/#/tac">Buy TAC</a>
+        </li>
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/teth.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">tETH</h3>
+            <p class="small">ETH that earns privately, on either chain.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>With ETH, in and out</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>Chains it earns on</dt><dd class="num">2</dd></div>
+            <div><dt>Custodian</dt><dd>None</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/">Shield ETH</a>
+        </li>
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/cbtc.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">cBTC</h3>
+            <p class="small">Your bitcoin, private on Ethereum.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>With the BTC you lock</dt><dd class="num">1 : 1</dd></div>
+            <div><dt>Key to that bitcoin</dt><dd>Yours</dd></div>
+            <div><dt>Custodian</dt><dd>None</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/#/borrow">Lock BTC</a>
+        </li>
+        <li class="as2-row">
+          <img class="as2-mark" src="assets/tokens/cusd.svg" alt="" width="44" height="44">
+          <div class="as2-name">
+            <h3 class="h4">cUSD</h3>
+            <p class="small">A dollar, backed by bitcoin.</p>
+          </div>
+          <dl class="as2-facts">
+            <div><dt>Bitcoin sold to borrow</dt><dd>None</dd></div>
+            <div><dt>Who can tie the loan to you</dt><dd>Nobody</dd></div>
+            <div><dt>Repay</dt><dd>Any time</dd></div>
+          </dl>
+          <a class="as2-go link" href="app/#/borrow">Borrow cUSD</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- v3: TAC first -->
+  <div class="v" data-v="3" data-tone="night" hidden>
+    <div class="wrap pad">
+      <div class="as3-top">
+        <div class="as3-water" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <defs>
+              <pattern id="as3-hatch-a" width="1.3" height="1.3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M.65 0V1.3M0 .65H1.3" stroke="#6F84C4" stroke-width=".13" stroke-opacity=".75"/>
+              </pattern>
+              <pattern id="as3-hatch-b" width="1.3" height="1.3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M.65 0V1.3M0 .65H1.3" stroke="#F7931A" stroke-width=".13" stroke-opacity=".85"/>
+              </pattern>
+            </defs>
+            <path d="M1.5 15a12 12 0 0 1 24 0z" fill="url(#as3-hatch-a)"/>
+            <path d="M6.5 17a12 12 0 0 0 24 0z" fill="url(#as3-hatch-b)"/>
+          </svg>
+        </div>
+        <p class="as3-num num" aria-label="21,000,000 TAC">21,000,000</p>
+        <p class="as3-cap lead">TAC, fixed at issue on Bitcoin on 7 May 2026, with zero mint authority.</p>
+        <div class="ctas">
+          <a class="btn btn-signal" href="app/#/tac">Buy TAC</a>
+          <a class="btn btn-line" href="https://tacit.finance/verify.html" rel="noopener">Verify the supply</a>
+        </div>
+      </div>
+
+      <div class="as3-does">
+        <h3 class="h3">What TAC does</h3>
+        <ul class="as3-rows">
+          <li><b>Private payments</b><p>On the Tacit chain a payment costs about a cent of TAC and lands in about a minute. You shield TAC from an Ethereum wallet with no ETH needed.</p></li>
+          <li><b>Pays for gas</b><p>A public swap or pool entry can be paid in TAC instead of ETH.</p></li>
+          <li><b>Pays for proofs</b><p>Anyone with a computer can prove for the network and earn TAC.</p></li>
+          <li><b>Collateral</b><p>Borrow against TAC and keep the TAC.</p></li>
+          <li><b>Cheaper exits</b><p>The private exit fee drops from 0.30% to 0.25%, 0.20% and 0.15% at 100, 1,000 and 10,000 TAC.</p></li>
+          <li><b>A vote</b><p>Holders vote on proposals and the ops multisig carries them out.</p></li>
+          <li><b>Buyback</b><p>A tenth of the relay's fee income funds TacBuyback, which buys TAC on the open market for the reserve.</p></li>
+        </ul>
+      </div>
+
+      <ul class="as3-others">
+        <li><img src="assets/tokens/teth.svg" alt="" width="32" height="32"><div><b>tETH</b><span>ETH one for one, earning privately on either chain.</span></div></li>
+        <li><img src="assets/tokens/cbtc.svg" alt="" width="32" height="32"><div><b>cBTC</b><span>Your bitcoin, private on Ethereum, locked at your own address.</span></div></li>
+        <li><img src="assets/tokens/cusd.svg" alt="" width="32" height="32"><div><b>cUSD</b><span>A dollar borrowed against cBTC, repaid any time.</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+</section>
