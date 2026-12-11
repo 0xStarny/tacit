@@ -1,0 +1,67 @@
+/* How it works v11: a left-aligned header (title left, sentence right), then the bridge as four small boxes in a row:
+   Bitcoin, Proof, Ethereum, Back. Each holds a tiny drawing in the app's own parts, its name above and one line under.
+   Hairlines join the boxes; one orange proof mark runs along them in turn, after the confirmations have filled. */
+#how > .v[data-v="11"] {
+  --h11-gap: clamp(36px, 3.6vw, 64px);
+  padding-block: var(--sec);
+
+  .h11-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; gap: 24px 64px; margin-bottom: clamp(56px, 7vw, 104px); }
+  .h11-head .h2 { text-wrap: balance; }
+  .h11-head .lead { font-size: var(--t-17); line-height: 1.5; padding-bottom: 6px; }
+
+  .h11-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--h11-gap); }
+  .h11-step { display: grid; grid-template-rows: auto auto auto; align-content: start; gap: 16px; min-width: 0; }
+  .h11-n { display: flex; align-items: center; gap: 9px; padding: 0 2px; font: 600 var(--t-17)/1.2 var(--sans); letter-spacing: -0.015em; }
+  .h11-n img, .h11-n svg { flex: none; width: 18px; height: 18px; color: var(--ink-2); }
+  .h11-p { padding: 0 2px; font-size: var(--t-15); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; max-width: 17rem; }
+
+  .h11-bw { position: relative; }
+  .h11-box { display: grid; align-content: space-between; gap: 10px; height: 100%; min-height: 176px; padding: 12px; border-radius: 16px; }
+
+  .h11-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; }
+  .h11-seal { --w: 100%; --seal-fs: 15px; height: 20px; border-radius: 4px; max-width: 8rem; }
+  .h11-ab { height: 28px; padding: 0 9px 0 4px; gap: 6px; border-radius: 9px; font-size: 12.5px; }
+  .h11-ab .tk { width: 20px; height: 20px; }
+  .h11-ab b { font-size: 12.5px; }
+
+  .h11-rows { padding: 0 2px; }
+  .h11-rows > div { min-height: 26px; font-size: 12.5px; }
+  .h11-rows dd:not(.n) { font-variant-numeric: normal; }
+
+  /* 24 confirmations, one stroke each */
+  .h11-conf { display: flex; justify-content: space-between; height: 24px; padding: 6px 10px; border-radius: 8px; background: var(--field); }
+  .h11-conf i { display: block; width: 2px; border-radius: 1px; background: var(--line-3); transition: background-color .6s var(--ease); }
+  .h11-conf i.on { background: var(--ink-2); }
+
+  /* the proof: a small block of its bytes, printed in the seal's characters */
+  .h11-proof { height: 62px; padding: 8px 10px; border-radius: 10px; background: var(--field); overflow: hidden; }
+  .h11-bytes { --w: 100%; --seal-fs: 11px; display: block; height: 100%; border-radius: 3px; background: none; }
+
+  /* the way home */
+  .h11-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 62px; padding: 0 4px; }
+  .h11-chain { display: inline-flex; align-items: center; gap: 7px; font: 500 var(--t-13)/1 var(--sans); }
+  .h11-chain img { width: 16px; height: 16px; }
+  .h11-line { height: 1px; background: var(--line-3); }
+
+  /* the hairline to the next box, across the gap */
+  .h11-link { position: absolute; left: 100%; top: 50%; width: var(--h11-gap); height: 1px; background: var(--line-3); }
+  .h11-mark { position: absolute; left: 0; top: -1px; width: 22px; height: 3px; border-radius: 2px; background: var(--signal); opacity: 0; will-change: transform; }
+
+  @media (min-width: 1800px) { .h11 { zoom: 1.16; } }
+  @media (min-width: 2200px) { .h11 { zoom: 1.34; } }
+
+  /* narrow: the boxes stack, the hairlines run down between them */
+  @media (max-width: 1100px) {
+    --h11-gap: 56px;
+    .h11-head { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 16px; }
+    .h11-head .lead { max-width: 30rem; font-size: var(--t-17); text-wrap: balance; }
+    .h11-flow { grid-template-columns: minmax(0, 1fr); max-width: 400px; margin: 0 auto; row-gap: var(--h11-gap); }
+    .h11-step { gap: 10px; }
+    .h11-p { order: 1; max-width: none; margin-bottom: 6px; }
+    .h11-bw { order: 2; }
+    .h11-box { min-height: 0; }
+    .h11-link { left: 11px; top: calc(100% - 1px); width: 1px; height: var(--h11-gap); }
+    .h11-mark { left: -1px; top: 0; width: 3px; height: 22px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { #how > .v[data-v="11"] .h11-conf i { transition: none; } }

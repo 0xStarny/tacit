@@ -182,6 +182,110 @@
   }
 }
 
+/* ---- hero v10 ---- */
+/* Hero v10: the product is the picture. The copy on the left, and on the right one app box (the Portfolio, every
+   amount sealed) resting on a field of envelope tint drawn in characters. The field never reaches the copy; the only
+   things that move are the total's seal, which shimmers, the slow drift of the tint and a breath of the box. */
+#hero > .v[data-v="10"] {
+  --h10-px: max(var(--gut), calc((100% - max(var(--wrap), 74vw)) / 2));
+  --h10-g: clamp(32px, 5vw, 120px);
+  --h10-s: 1;
+  padding-top: var(--nav-h);
+  overflow: clip;
+
+  .h10 {
+    position: relative; isolation: isolate;
+    height: calc(100svh - var(--nav-h)); min-height: 460px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    column-gap: var(--h10-g); padding-inline: var(--h10-px);
+  }
+
+  .h10-copy { align-self: center; container-type: inline-size; display: grid; justify-items: start; gap: clamp(18px, 3svh, 34px); min-width: 0; padding-bottom: 2svh; }
+  .h10-t { width: 100%; font-size: min(14.6cqi, 15svh); line-height: .98; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; }
+  .h10-lead { max-width: 30em; font-size: clamp(17px, min(1.45vw, 2.6svh), 26px); }
+  .h10-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(0px, 1svh, 10px); }
+
+  /* the tint owns the right half, out to the screen's edge; its left side thins to nothing (h10.js) */
+  .h10-stage { display: grid; place-items: center; min-width: 0; min-height: 0; }
+  .h10-art { position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; left: calc(50% + var(--h10-g) / 2 - 2vw); pointer-events: none; }
+  .h10-art canvas { display: block; width: 100%; height: 100%; }
+
+  .h10-box { width: clamp(330px, 29vw, 450px); scale: var(--h10-s); }
+  .h10.is-on .h10-box { animation: h10-breath 7s ease-in-out infinite alternate; }
+  .h10-top { display: grid; gap: 6px; padding: 18px 20px 10px; }
+  .h10-l { font-size: var(--t-13); color: var(--ink-2); }
+  .h10-total { display: flex; align-items: center; gap: .14em; font: 400 clamp(40px, 3.4vw, 50px)/1.15 var(--mono); letter-spacing: -0.04em; color: var(--ink); }
+  .h10-seal { display: block; width: 7.4ch; height: .84em; border-radius: 6px; background: color-mix(in srgb, var(--tint) 13%, transparent); }
+  .h10-rows { padding: 6px 20px 10px; }
+  .h10-rows > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
+  .h10-who { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-15); font-weight: 500; }
+  .h10-who img { width: 22px; height: 22px; }
+  .h10-rows .seal { font-size: 15px; }
+
+  @media (min-width: 1800px) { --h10-s: 1.16; }
+  @media (min-width: 2200px) { --h10-s: 1.34; }
+
+  @media (max-width: 860px) and (min-width: 761px) {
+    .h10 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .h10-box { width: min(100%, 340px); }
+  }
+
+  /* phones: the words first, then the box on its patch of tint; still one screen */
+  @media (max-width: 760px) {
+    .h10 { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 560px; }
+    .h10-copy { align-self: start; padding: clamp(24px, 5svh, 44px) 0 0; gap: 16px; }
+    .h10-t { font-size: min(14.4cqi, 54px); }
+    .h10-lead { font-size: var(--t-17); }
+    .h10-ctas { margin-top: 4px; }
+    .h10-stage { position: relative; padding: 24px 0; }
+    .h10-art { left: calc(-1 * var(--gut)); right: calc(-1 * var(--gut)); top: 12px; bottom: 0; }
+    .h10-box { width: min(100%, 360px); }
+  }
+}
+@keyframes h10-breath { from { translate: 0 4px; } to { translate: 0 -4px; } }
+
+/* ---- hero v11 ---- */
+/* Hero v11: no panel, no box. A band of words across the top (the headline on the left, the line and the buttons
+   on the right, on one baseline), then the rest of the first screen is a quiet field of characters, edge to edge:
+   the Bitcoin mark on one side, the Ethereum mark on the other, and one sealed note drifting between them. The words
+   never sit on the field. */
+#hero > .v[data-v="11"] {
+  --h11-px: max(var(--gut), calc((100% - max(var(--wrap), 84vw)) / 2));
+  padding-top: var(--nav-h);
+  overflow: clip;
+
+  .h11 {
+    height: calc(100svh - var(--nav-h)); min-height: 460px;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+  }
+  .h11-top {
+    display: grid; grid-template-columns: auto minmax(0, clamp(300px, 26vw, 520px)); justify-content: space-between; align-items: end;
+    column-gap: clamp(32px, 4vw, 96px); row-gap: 20px;
+    padding: clamp(28px, 8svh, 120px) var(--h11-px) clamp(8px, 2svh, 28px);
+  }
+  .h11-t { font-size: min(8vw, 15svh, 210px); line-height: .9; font-weight: 600; letter-spacing: -0.05em; white-space: nowrap; margin-bottom: -.06em; }
+  .h11-side { display: grid; gap: clamp(16px, 2.4svh, 26px); justify-items: start; }
+  .h11-lead { font-size: clamp(17px, min(1.3vw, 2.5svh), 24px); }
+  .h11-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .h11-art { position: relative; min-height: 0; }
+  .h11-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  @media (max-width: 960px) and (min-width: 761px) {
+    .h11-top { grid-template-columns: minmax(0, 1fr); }
+    .h11-t { font-size: min(11vw, 13svh); }
+    .h11-side { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 32px; }
+  }
+  /* phones: the words stacked, the field below */
+  @media (max-width: 760px) {
+    .h11 { min-height: 560px; }
+    .h11-top { grid-template-columns: minmax(0, 1fr); container-type: inline-size; padding-top: clamp(24px, 5svh, 44px); row-gap: 16px; }
+    .h11-t { font-size: min(14.6cqi, 56px); line-height: .98; margin: 0; }
+    .h11-side { gap: 20px; }
+    .h11-lead { font-size: var(--t-17); }
+  }
+}
+
 /* ---- actions v6 ---- */
 /* Product, direction 6: every action shown at once, as long rows that alternate sides. A dark panel with the action's
    glyph in characters on one side, open words on the other, wide air between rows. */
@@ -244,6 +348,156 @@
     .z7a-row.is-flip .z7a-media { order: 0; }
     .z7a-media { aspect-ratio: auto; height: 132px; }
     .z7a-text { padding: 0 6px; }
+  }
+}
+
+/* ---- actions v10 ---- */
+/* Product v10: a tight index. The six verbs set large, each with its line beside it, hairlines between rows.
+   On hover or focus the line darkens and the app's glyph draws itself at the end of the row. */
+#actions > .v[data-v="10"] {
+  padding-block: var(--sec);
+
+  .a10 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .a10-head { display: grid; gap: 18px; position: sticky; top: calc(var(--nav-h, 64px) + 32px); }
+  .a10-head .lead { max-width: 22rem; text-wrap: balance; }
+
+  .a10-list { border-top: 1px solid var(--line); }
+  .a10-list li { border-bottom: 1px solid var(--line); }
+  .a10-row {
+    display: grid; grid-template-columns: clamp(150px, 15vw, 240px) minmax(0, 1fr) 28px; align-items: center;
+    gap: clamp(16px, 2.4vw, 40px); padding-block: clamp(14px, 1.5vw, 22px); color: var(--ink);
+  }
+  .a10-v {
+    font-size: clamp(36px, 3.6vw, 56px); line-height: 1; font-weight: 600; letter-spacing: -0.04em;
+    transition: transform .45s var(--ease);
+  }
+  .a10-l { font-size: var(--t-17); line-height: 1.4; color: var(--ink-2); text-wrap: pretty; transition: color .3s var(--ease); }
+  .a10-g { width: 28px; height: 28px; color: var(--ink-3); }
+  .a10-g svg {
+    width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .a10-g svg > * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s var(--ease); }
+
+  .a10-row:hover, .a10-row:focus-visible {
+    .a10-v { transform: translateX(6px); }
+    .a10-l { color: var(--ink); }
+    .a10-g { color: var(--signal); }
+    .a10-g svg > * { stroke-dashoffset: 0; }
+  }
+  .a10-row:focus-visible { outline-offset: 0; }
+
+  @media (max-width: 1000px) {
+    .a10 { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .a10-head { position: static; }
+  }
+  @media (max-width: 620px) {
+    .a10-row { grid-template-columns: minmax(0, 1fr) 24px; row-gap: 8px; }
+    .a10-v { grid-column: 1; font-size: 36px; }
+    .a10-g { grid-column: 2; grid-row: 1; width: 24px; height: 24px; }
+    .a10-l { grid-column: 1 / -1; font-size: var(--t-15); }
+    /* no hover on touch: the glyph stays drawn, quiet */
+    .a10-g svg > * { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .a10-v, .a10-l, .a10-g svg > * { transition: none; }
+    .a10-row:hover .a10-v, .a10-row:focus-visible .a10-v { transform: none; }
+  }
+}
+
+/* ---- actions v11 ---- */
+/* Product v11: six small square tiles in the app's box style, sized like app icons: glyph on top, name and line below.
+   One strip of six on wide screens, three by two in between, two by three on phones. Hover lifts a tile the way the
+   app's main button lifts, with the orange offset under it. */
+#actions > .v[data-v="11"] {
+  padding-block: var(--sec);
+
+  .a11 { display: grid; justify-items: center; gap: clamp(40px, 5vw, 72px); }
+  .a11-head { display: grid; gap: 18px; justify-items: center; text-align: center; }
+
+  .a11-grid { --t: clamp(150px, 13vw, 184px); display: grid; grid-template-columns: repeat(6, var(--t)); gap: 12px; }
+  .a11-t {
+    display: grid; align-content: start; gap: 6px;
+    min-height: var(--t); padding: 16px 16px 14px; border-radius: 18px;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .a11-g { width: 26px; height: 26px; color: var(--ink-2); transition: color .25s var(--ease); }
+  .a11-g svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .a11-n { margin-top: 26px; font-size: var(--t-17); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+  .a11-l { font-size: 13.5px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+
+  .a11-t:hover, .a11-t:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 0 0 0 1px var(--line), 3px 3px 0 var(--signal);
+    .a11-g { color: var(--signal); }
+  }
+  .a11-t:focus-visible { outline: none; }
+
+  @media (max-width: 1180px) { .a11-grid { --t: 184px; grid-template-columns: repeat(3, var(--t)); } }
+  @media (max-width: 640px) {
+    .a11-grid { width: 100%; max-width: 400px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .a11-t { min-height: 0; padding: 14px; }
+    .a11-n { margin-top: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .a11-t { transition: none; }
+    .a11-t:hover, .a11-t:focus-visible { transform: none; }
+  }
+}
+
+/* ---- actions v12 ---- */
+/* Product v12: the app's own action bar, shown large. Six buttons like Portfolio's Send / Receive / Swap, the picked
+   one in ink; an ink plate slides to the action under the pointer or focus, and its line is written under the bar. */
+#actions > .v[data-v="12"] {
+  padding-block: var(--sec);
+
+  .a12 { display: grid; justify-items: center; gap: clamp(40px, 5vw, 72px); }
+  .a12-head { display: grid; gap: 18px; justify-items: center; text-align: center; }
+
+  .a12-box { width: fit-content; max-width: 100%; padding: 12px; border-radius: 24px; }
+  .a12-acts { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(6, clamp(104px, 9vw, 128px)); gap: 8px; }
+  .a12-a {
+    position: relative; display: grid; justify-items: center; align-content: center; gap: 12px;
+    height: clamp(96px, 8vw, 116px); border-radius: 16px; background: var(--field);
+    font: 500 var(--t-15)/1 var(--sans); letter-spacing: -0.01em; color: var(--ink);
+    transition: background-color .2s, color .3s var(--ease);
+  }
+  .a12-a:hover { background: var(--raise); }
+  .a12-a[aria-current] { background: var(--ink); color: var(--white); }
+  .a12-ic { display: block; width: 30px; height: 30px; }
+  .a12-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .a12-d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* with the script: the fields sit at the back, the ink plate slides over them, the words stay on top */
+  .a12-ind { display: none; }
+  .a12-acts.is-live {
+    .a12-ind {
+      display: block; position: absolute; left: 0; top: 0; z-index: 1; border-radius: 16px; background: var(--ink); pointer-events: none;
+      transition: transform .45s var(--ease), width .45s var(--ease), height .45s var(--ease);
+    }
+    .a12-a, .a12-a:hover, .a12-a[aria-current] { background: transparent; }
+    .a12-a::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 16px; background: var(--field); transition: background-color .2s; }
+    .a12-a:hover::before { background: var(--raise); }
+    .a12-ic, .a12-n { position: relative; z-index: 2; }
+  }
+
+  .a12-line {
+    display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 16px;
+    min-height: 1.45em; margin: 18px 8px 6px; text-align: center;
+    font-size: var(--t-17); line-height: 1.45; color: var(--ink-2);
+  }
+  .a12-txt { transition: opacity .18s var(--ease); }
+  .a12-line.is-swap .a12-txt { opacity: 0; }
+  .a12-go { display: none; color: var(--ink); }
+
+  @media (hover: none) { .a12-go { display: inline; } }
+  @media (max-width: 860px) {
+    .a12-box { width: 100%; max-width: 460px; }
+    .a12-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .a12-a { height: 92px; }
+    .a12-line { min-height: 2.9em; align-items: center; align-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .a12-acts.is-live .a12-ind, .a12-txt { transition: none; }
   }
 }
 
@@ -344,189 +598,217 @@
   }
 }
 
-/* ---- how v6 ---- */
-/* How it works v6: a centred header, then one dark panel split in two grounds, Bitcoin on the left and Ethereum on the
-   right. A single note sits across the seam, half on each: the same note on both chains. Under it one hairline joins the
-   two names, and a short orange proof mark crosses it slowly. */
-#how > .v[data-v="6"] {
-  padding: var(--d6-open) 0 clamp(20px, 3vw, 40px);
+/* ---- how v10 ---- */
+/* How it works v10: a vertical line down the centre with the four steps on it. Each step: its name and one sentence on
+   the left, a small drawing of the note's state on the right (the app's box, sealed field and rows, at small size).
+   One orange proof mark travels slowly down the line; the confirmations fill as it passes Bitcoin. Nothing else moves. */
+#how > .v[data-v="10"] {
+  --h10-art: clamp(300px, 26vw, 360px);
+  --h10-mid: 64px;
+  padding-block: var(--sec);
 
-  .h6-head { margin-bottom: clamp(56px, 7vw, 96px); }
-  .h6-panel { display: grid; grid-template-rows: 1fr auto; justify-items: center; min-height: clamp(420px, 40vw, 540px); }
-  .h6-half { position: absolute; top: 0; bottom: 0; width: 50%; z-index: -1; }
-  .h6-btc { left: 0; }
-  .h6-eth { right: 0; background: #15161A; box-shadow: inset 1px 0 0 var(--line); }
+  .h10-head { display: grid; justify-items: center; gap: 18px; text-align: center; margin: 0 auto clamp(64px, 8vw, 112px); max-width: 52rem; }
+  .h10-head .lead { max-width: 38rem; text-wrap: balance; }
 
-  .h6-note { align-self: center; display: grid; gap: 14px; width: min(100% - 40px, 440px); padding: 18px; margin-top: clamp(40px, 5vw, 64px); }
-  .h6-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 24px 16px; }
-  .h6-seal { --w: 100%; --seal-fs: 26px; height: 34px; border-radius: 6px; max-width: 12rem; }
-  .h6-ab { height: 40px; }
-  .h6-ab .tk { width: 28px; height: 28px; }
-  .h6-rows { padding: 0 4px; }
-  .h6-rows dd { color: var(--ink); }
+  .h10-steps { position: relative; display: grid; gap: clamp(48px, 5vw, 72px); max-width: calc(2 * var(--h10-art) + var(--h10-mid) + 2 * clamp(120px, 14vw, 260px)); margin: 0 auto; }
 
-  .h6-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 2vw, 28px); width: 100%; padding: clamp(28px, 3.4vw, 44px) clamp(24px, 4vw, 48px); }
-  .h6-chain { display: inline-flex; align-items: center; gap: 10px; font: 600 var(--t-17)/1 var(--sans); letter-spacing: -0.015em; }
-  .h6-chain img { width: 20px; height: 20px; }
-  .h6-line { position: relative; display: block; height: 1px; background: var(--line-3); container-type: inline-size; }
-  .h6-mark { position: absolute; left: 0; top: -1px; width: 28px; height: 3px; border-radius: 2px; background: var(--signal); opacity: 0; transform: translateX(calc(50cqw - 14px)); }
-  &.h6-on .h6-mark { animation: h6-cross 18s cubic-bezier(.45, 0, .55, 1) infinite; }
+  /* the line: from the first step's middle to the last one's */
+  .h10-spine { position: absolute; left: 50%; top: 40px; bottom: 40px; width: 1px; margin-left: -0.5px; background: var(--line-3); }
+  .h10-mark { position: absolute; left: -1px; top: 0; width: 3px; height: 28px; border-radius: 2px; background: var(--signal); opacity: 0; will-change: transform; }
 
-  @media (max-width: 560px) {
-    .h6-panel { min-height: 400px; }
-    .h6-fld { padding: 20px 14px; }
-    .h6-seal { --seal-fs: 22px; height: 30px; }
-    .h6-foot { padding: 24px 20px; gap: 14px; }
-    .h6-chain { font-size: var(--t-15); }
+  .h10-step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--h10-mid) minmax(0, 1fr); align-items: center; }
+  .h10-txt { justify-self: end; text-align: right; display: grid; gap: 8px; max-width: 19rem; }
+  .h10-n { font: 600 var(--t-21)/1.2 var(--sans); letter-spacing: -0.02em; }
+  .h10-p { font-size: var(--t-17); line-height: 1.45; color: var(--ink-2); text-wrap: balance; }
+  .h10-knot { justify-self: center; width: 13px; height: 1px; background: var(--ink-3); }
+
+  .h10-art { justify-self: start; width: var(--h10-art); display: grid; gap: 10px; padding: 12px; border-radius: 16px; }
+  .h10-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px; border-radius: 11px; }
+  .h10-seal { --w: 100%; --seal-fs: 17px; height: 22px; border-radius: 4px; max-width: 9rem; }
+  .h10-ab { height: 30px; padding: 0 10px 0 4px; gap: 6px; border-radius: 10px; font-size: 13px; }
+  .h10-ab .tk { width: 22px; height: 22px; }
+  .h10-ab b { font-size: 13px; }
+  .h10-rows { padding: 0 4px; }
+  .h10-rows > div { min-height: 28px; font-size: 12.5px; }
+  .h10-rows dd:not(.n) { font-variant-numeric: normal; }
+
+  .h10-chain { display: inline-flex; align-items: center; gap: 8px; padding: 2px 4px; font: 600 var(--t-15)/1 var(--sans); letter-spacing: -0.01em; }
+  .h10-chain img { width: 18px; height: 18px; }
+
+  /* 24 confirmations, one stroke each */
+  .h10-conf { display: flex; justify-content: space-between; height: 34px; padding: 9px 14px; border-radius: 10px; background: var(--field); }
+  .h10-conf i { display: block; width: 2px; border-radius: 1px; background: var(--line-3); transition: background-color .6s var(--ease); }
+  .h10-conf i.on { background: var(--ink-2); }
+
+  /* the way home, drawn as one hairline between the two names */
+  .h10-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 4px 6px; }
+  .h10-line { height: 1px; background: var(--line-3); }
+
+  @media (min-width: 1800px) { .h10-steps { zoom: 1.14; } }
+  @media (min-width: 2200px) { .h10-steps { zoom: 1.4; } .h10-head { zoom: 1.2; } }
+
+  /* narrow: the line moves to the left edge, the drawing goes under its sentence */
+  @media (max-width: 820px) {
+    .h10-steps { gap: 44px; max-width: 460px; }
+    .h10-spine { left: 6px; top: 12px; bottom: 60px; }
+    .h10-step { grid-template-columns: 13px minmax(0, 1fr); grid-template-areas: "k t" ". a"; column-gap: 20px; row-gap: 16px; align-items: start; }
+    .h10-knot { grid-area: k; justify-self: start; margin-top: 13px; }
+    .h10-txt { grid-area: t; justify-self: start; text-align: left; max-width: none; gap: 6px; }
+    .h10-art { grid-area: a; width: 100%; }
+    .h10-p { font-size: var(--t-15); }
   }
 }
-@media (prefers-reduced-motion: reduce) { #how > .v[data-v="6"] .h6-mark { opacity: 1; } }
-@keyframes h6-cross {
-  0% { transform: translateX(0); opacity: 0; }
-  4% { opacity: 1; }
-  36% { opacity: 1; }
-  40% { transform: translateX(calc(100cqw - 28px)); opacity: 0; }
-  50% { transform: translateX(calc(100cqw - 28px)); opacity: 0; }
-  54% { opacity: 1; }
-  86% { opacity: 1; }
-  90%, 100% { transform: translateX(0); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #how > .v[data-v="10"] .h10-conf i { transition: none; } }
+
+/* ---- how v11 ---- */
+/* How it works v11: a left-aligned header (title left, sentence right), then the bridge as four small boxes in a row:
+   Bitcoin, Proof, Ethereum, Back. Each holds a tiny drawing in the app's own parts, its name above and one line under.
+   Hairlines join the boxes; one orange proof mark runs along them in turn, after the confirmations have filled. */
+#how > .v[data-v="11"] {
+  --h11-gap: clamp(36px, 3.6vw, 64px);
+  padding-block: var(--sec);
+
+  .h11-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; gap: 24px 64px; margin-bottom: clamp(56px, 7vw, 104px); }
+  .h11-head .h2 { text-wrap: balance; }
+  .h11-head .lead { font-size: var(--t-17); line-height: 1.5; padding-bottom: 6px; }
+
+  .h11-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--h11-gap); }
+  .h11-step { display: grid; grid-template-rows: auto auto auto; align-content: start; gap: 16px; min-width: 0; }
+  .h11-n { display: flex; align-items: center; gap: 9px; padding: 0 2px; font: 600 var(--t-17)/1.2 var(--sans); letter-spacing: -0.015em; }
+  .h11-n img, .h11-n svg { flex: none; width: 18px; height: 18px; color: var(--ink-2); }
+  .h11-p { padding: 0 2px; font-size: var(--t-15); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; max-width: 17rem; }
+
+  .h11-bw { position: relative; }
+  .h11-box { display: grid; align-content: space-between; gap: 10px; height: 100%; min-height: 176px; padding: 12px; border-radius: 16px; }
+
+  .h11-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; }
+  .h11-seal { --w: 100%; --seal-fs: 15px; height: 20px; border-radius: 4px; max-width: 8rem; }
+  .h11-ab { height: 28px; padding: 0 9px 0 4px; gap: 6px; border-radius: 9px; font-size: 12.5px; }
+  .h11-ab .tk { width: 20px; height: 20px; }
+  .h11-ab b { font-size: 12.5px; }
+
+  .h11-rows { padding: 0 2px; }
+  .h11-rows > div { min-height: 26px; font-size: 12.5px; }
+  .h11-rows dd:not(.n) { font-variant-numeric: normal; }
+
+  /* 24 confirmations, one stroke each */
+  .h11-conf { display: flex; justify-content: space-between; height: 24px; padding: 6px 10px; border-radius: 8px; background: var(--field); }
+  .h11-conf i { display: block; width: 2px; border-radius: 1px; background: var(--line-3); transition: background-color .6s var(--ease); }
+  .h11-conf i.on { background: var(--ink-2); }
+
+  /* the proof: a small block of its bytes, printed in the seal's characters */
+  .h11-proof { height: 62px; padding: 8px 10px; border-radius: 10px; background: var(--field); overflow: hidden; }
+  .h11-bytes { --w: 100%; --seal-fs: 11px; display: block; height: 100%; border-radius: 3px; background: none; }
+
+  /* the way home */
+  .h11-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 62px; padding: 0 4px; }
+  .h11-chain { display: inline-flex; align-items: center; gap: 7px; font: 500 var(--t-13)/1 var(--sans); }
+  .h11-chain img { width: 16px; height: 16px; }
+  .h11-line { height: 1px; background: var(--line-3); }
+
+  /* the hairline to the next box, across the gap */
+  .h11-link { position: absolute; left: 100%; top: 50%; width: var(--h11-gap); height: 1px; background: var(--line-3); }
+  .h11-mark { position: absolute; left: 0; top: -1px; width: 22px; height: 3px; border-radius: 2px; background: var(--signal); opacity: 0; will-change: transform; }
+
+  @media (min-width: 1800px) { .h11 { zoom: 1.16; } }
+  @media (min-width: 2200px) { .h11 { zoom: 1.34; } }
+
+  /* narrow: the boxes stack, the hairlines run down between them */
+  @media (max-width: 1100px) {
+    --h11-gap: 56px;
+    .h11-head { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 16px; }
+    .h11-head .lead { max-width: 30rem; font-size: var(--t-17); text-wrap: balance; }
+    .h11-flow { grid-template-columns: minmax(0, 1fr); max-width: 400px; margin: 0 auto; row-gap: var(--h11-gap); }
+    .h11-step { gap: 10px; }
+    .h11-p { order: 1; max-width: none; margin-bottom: 6px; }
+    .h11-bw { order: 2; }
+    .h11-box { min-height: 0; }
+    .h11-link { left: 11px; top: calc(100% - 1px); width: 1px; height: var(--h11-gap); }
+    .h11-mark { left: -1px; top: 0; width: 3px; height: 22px; }
+  }
 }
+@media (prefers-reduced-motion: reduce) { #how > .v[data-v="11"] .h11-conf i { transition: none; } }
 
-/* ---- how v7 ---- */
-/* How it works v7: two of the app's boxes, Bitcoin and Ethereum, holding the same sealed note (the same commitment under
-   both). Between them one hairline, where a short orange proof mark crosses slowly; nothing else moves. */
-#how > .v[data-v="7"] {
-  --ascii-clear: calc(var(--z-wm) / 2 + var(--z-gap));
-  --h7-box: clamp(300px, 27vw, 460px);
+/* ---- verify v10 ---- */
+/* Verify v10: one small contract page, as the app would show it. The pool's name and network, a printed seal (a
+   guilloché rosette around the orange t) that turns very slowly, the address with Copy and Etherscan, and three rows
+   that read None. Centred and narrow, so it sits quietly between How it works and the papers. */
+#verify > .v[data-v="10"] {
+  .c10 { width: 100%; padding: var(--sec) var(--gut, 20px) clamp(48px, 6vw, 88px); }
+  .c10-head { display: grid; justify-items: center; gap: 16px; max-width: 46rem; margin: 0 auto clamp(40px, 4.6vw, 64px); text-align: center; }
+  .c10-head .h2, .c10-head .lead { text-wrap: balance; }
 
-  .h7-sh { margin-bottom: clamp(56px, 7vw, 112px); }
-  .h7-sh .lead { text-wrap: balance; }
+  .c10-card { width: 100%; max-width: 440px; margin-inline: auto; padding: 22px 24px 10px; }
+  .c10-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .c10-name { min-width: 0; display: grid; gap: 2px; }
+  .c10-t { font-size: var(--t-21); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+  .c10-net { font-size: var(--t-13); color: var(--ink-3); }
 
-  .h7-fig { display: grid; grid-template-columns: var(--h7-box) minmax(150px, 1fr) var(--h7-box); align-items: center; max-width: calc(2 * var(--h7-box) + clamp(200px, 22vw, 420px)); margin: 0 auto; }
+  .c10-seal { flex: none; width: 56px; height: 56px; overflow: visible; }
+  .c10-seal * { fill: none; vector-effect: non-scaling-stroke; }
+  .c10-o { stroke: var(--line-3); stroke-width: 1; }
+  .c10-o + .c10-o { stroke: var(--line); }
+  .c10-rose { stroke: color-mix(in srgb, var(--ink-3) 55%, transparent); stroke-width: .6; transform-origin: 0 0; transform-box: view-box; }
+  .c10-hole { fill: var(--card-top); stroke: var(--line-3); stroke-width: 1; }
+  .c10-tt path { stroke: var(--signal); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .c10-tt path + path { stroke-width: 1.3; }
+  &.c10-on .c10-rose { animation: c10-turn 120s linear infinite; }
 
-  .h7-box { display: grid; gap: 14px; padding: clamp(16px, 1.4vw, 22px); }
-  .h7-chain { display: flex; align-items: center; gap: 10px; padding: 2px 4px; font: 600 var(--t-17)/1 var(--sans); letter-spacing: -0.015em; }
-  .h7-chain img { width: 22px; height: 22px; }
-  .h7-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: clamp(18px, 1.6vw, 26px) 16px; }
-  .h7-seal { --w: 100%; --seal-fs: 26px; height: 34px; border-radius: 6px; max-width: 12rem; }
-  .h7-ab { height: 40px; }
-  .h7-ab .tk { width: 28px; height: 28px; }
-  .h7-rows { padding: 0 4px; }
-  .h7-rows dd { color: var(--ink); }
+  .c10-addr { display: grid; gap: 8px; margin-top: 20px; padding: 14px 0 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .c10-hex { font: 400 13px/1.5 var(--mono); letter-spacing: 0; color: var(--ink); overflow-wrap: anywhere; }
+  .c10-acts { display: flex; gap: 18px; font-size: var(--t-13); }
+  .c10-a { color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: color .15s, text-decoration-color .15s; }
+  .c10-a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
-  /* the way between: a label, the hairline with its mark, a label */
-  .h7-way { display: grid; justify-items: center; gap: 16px; }
-  .h7-l { font-size: var(--t-13); line-height: 1.3; color: var(--ink-3); text-align: center; white-space: nowrap; }
-  .h7-line { position: relative; display: block; width: 100%; height: 1px; background: var(--line-3); container-type: inline-size; }
-  .h7-mark { position: absolute; left: 0; top: -1px; width: 28px; height: 3px; border-radius: 2px; background: var(--signal); opacity: 0; transform: translateX(calc(50cqw - 14px)); }
-  &.h7-on .h7-mark { animation: h7-cross 18s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .c10-rows { padding: 4px 0 0; }
+  .c10-rows > div { min-height: 42px; font-size: var(--t-15); }
+  .c10-rows > div + div { border-top: 1px solid var(--line); }
+  .c10-rows dd { color: var(--ink); }
 
-  @media (min-width: 1800px) { .h7-fig { zoom: 1.16; } }
-  @media (min-width: 2200px) { .h7-fig { zoom: 1.3; } }
-
-  @media (max-width: 860px) {
-    --h7-box: min(100%, 440px);
-    .h7-fig { grid-template-columns: minmax(0, 1fr); justify-items: center; max-width: 440px; }
-    .h7-box { width: 100%; }
-    .h7-way { grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: center; gap: 20px; width: 100%; height: 132px; padding: 0; }
-    .h7-way .h7-l:first-child { justify-self: end; text-align: right; }
-    .h7-way .h7-l:last-child { justify-self: start; text-align: left; }
-    .h7-line { width: 1px; height: 100%; container-type: size; }
-    .h7-mark { left: -1px; top: 0; width: 3px; height: 28px; transform: translateY(calc(50cqh - 14px)); }
-    &.h7-on .h7-mark { animation-name: h7-cross-v; }
+  @media (min-width: 2200px) {
+    .c10-card { max-width: 480px; }
   }
-  @media (max-width: 400px) { .h7-l { white-space: normal; } }
+  @media (max-width: 420px) {
+    .c10-card { padding: 20px 18px 8px; }
+    .c10-hex { font-size: 11.5px; letter-spacing: -0.01em; }
+  }
+  @media (prefers-reduced-motion: reduce) { &.c10-on .c10-rose { animation: none; } }
 }
-/* out to Ethereum, a long rest, then home to Bitcoin */
-@keyframes h7-cross {
-  0% { transform: translateX(0); opacity: 0; }
-  4% { opacity: 1; }
-  36% { opacity: 1; }
-  40% { transform: translateX(calc(100cqw - 28px)); opacity: 0; }
-  50% { transform: translateX(calc(100cqw - 28px)); opacity: 0; }
-  54% { opacity: 1; }
-  86% { opacity: 1; }
-  90%, 100% { transform: translateX(0); opacity: 0; }
-}
-@keyframes h7-cross-v {
-  0% { transform: translateY(0); opacity: 0; }
-  4% { opacity: 1; }
-  36% { opacity: 1; }
-  40% { transform: translateY(calc(100cqh - 28px)); opacity: 0; }
-  50% { transform: translateY(calc(100cqh - 28px)); opacity: 0; }
-  54% { opacity: 1; }
-  86% { opacity: 1; }
-  90%, 100% { transform: translateY(0); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { #how > .v[data-v="7"] .h7-mark { opacity: 1; } }
+@keyframes c10-turn { to { transform: rotate(360deg); } }
 
-/* ---- verify v6 ---- */
-/* Verify v6: a centred header over one inset dark panel holding only the pool's address, set very large in two lines,
-   with Copy and Etherscan under it. The address is the proof: anyone can read it. */
-#verify > .v[data-v="6"] {
-  padding: var(--d6-open) 0;
+/* ---- verify v11 ---- */
+/* Verify v11: one sentence set with care. A short title, then a single line whose three words are the places to check
+   each claim (the contract, the builds, the ceremony), signed underneath by the Tacit mark whose ring is drawn as
+   three fine guilloché lines that drift very slowly, like the tint of a printed seal. */
+#verify > .v[data-v="11"] {
+  .s11 { display: grid; justify-items: center; text-align: center; padding: var(--sec) var(--gut, 20px) clamp(48px, 6vw, 88px); }
+  .s11-t { max-width: 40rem; }
+  .s11-p {
+    max-width: 34rem; margin-top: 20px;
+    font-size: var(--t-21); line-height: 1.5; letter-spacing: -0.012em; color: var(--ink-2); text-wrap: balance;
+  }
+  .s11-p a {
+    color: var(--ink); font-weight: 500;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color .2s var(--ease), color .2s var(--ease);
+  }
+  .s11-p a:hover, .s11-p a:focus-visible { text-decoration-color: currentColor; }
 
-  .a6v-head { margin-bottom: clamp(56px, 7vw, 96px); }
-  .a6v-panel {
-    container-type: inline-size;
-    display: grid; justify-items: center; gap: clamp(36px, 5vw, 64px);
-    padding: clamp(56px, 9vw, 120px) clamp(20px, 4vw, 56px);
-  }
-  .a6v-hex {
-    display: grid; justify-items: center;
-    font: 500 min(88px, 7.6cqi)/1.08 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink);
-  }
-  .a6v-l { display: block; white-space: nowrap; }
-  .a6v-hex i { font-style: normal; color: var(--ink-3); }
-  .a6v-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-}
+  .s11-mark { width: 104px; height: 104px; margin-top: clamp(44px, 5vw, 64px); overflow: visible; }
+  .s11-mark * { fill: none; }
+  .s11-band path { stroke: color-mix(in srgb, var(--ink-3) 75%, transparent); stroke-width: .45; }
+  .s11-tt path { stroke: var(--signal); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .s11-tt path + path { stroke-width: 2.4; }
 
-/* ---- verify v7 ---- */
-/* Verify v7: a ledger of what does not exist, set very large on the page ground. Each value reads None, with a slow
-   sheen that passes over it now and then. Under it, one quiet line: the pool address, Copy, Etherscan. */
-#verify > .v[data-v="7"] {
-  .l7 { padding-block: clamp(96px, 12vw, 200px); }
-  .l7-sh { margin-bottom: clamp(64px, 8vw, 128px); }
-
-  .l7-led {
-    --fs: clamp(30px, 6vw, 120px);
-    margin: 0 auto; width: 100%; max-width: calc(var(--fs) * 12);
-    font: 600 var(--fs)/1 var(--sans); letter-spacing: -0.045em;
-    border-top: 1px solid var(--line);
+  @media (min-width: 2200px) {
+    .s11-p { max-width: 38rem; font-size: 24px; }
+    .s11-mark { width: 120px; height: 120px; }
   }
-  .l7-led > div {
-    display: flex; justify-content: space-between; align-items: baseline; gap: .5em;
-    padding: .34em 0 .3em; border-bottom: 1px solid var(--line);
+  @media (max-width: 520px) {
+    .s11-p { font-size: var(--t-17); }
+    .s11-mark { width: 88px; height: 88px; }
   }
-  .l7-led dt { color: var(--ink); white-space: nowrap; }
-  .l7-led dd { margin: 0; font-weight: 500; white-space: nowrap; }
-  .l7-led dd span {
-    --lo: var(--ink-3); --hi: color-mix(in srgb, var(--ink-3) 40%, var(--ink));
-    color: var(--lo);
-    background: linear-gradient(100deg, var(--lo) 0 42%, var(--hi) 50%, var(--lo) 58% 100%) 0% 0 / 300% 100% no-repeat;
-    -webkit-background-clip: text; background-clip: text;
-  }
-  &.l7-on .l7-led dd span { color: transparent; animation: l7-sheen 12s linear infinite; }
-  &.l7-on .l7-led > div:nth-child(2) dd span { animation-delay: 1.4s; }
-  &.l7-on .l7-led > div:nth-child(3) dd span { animation-delay: 2.8s; }
-
-  .l7-addr {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 10px 28px;
-    margin: clamp(48px, 5vw, 80px) auto 0; font-size: var(--t-15); color: var(--ink-2);
-  }
-  .l7-hex { font: 400 var(--t-15)/1.4 var(--mono); letter-spacing: 0; color: var(--ink-2); overflow-wrap: anywhere; }
-  .l7-acts { display: inline-flex; gap: 22px; }
-  .l7-copy { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); }
-  .l7-copy:hover { text-decoration-color: currentColor; }
-  .l7-acts .z7-link { color: var(--ink); }
-
-  @media (min-width: 2200px) { .l7-hex, .l7-addr { font-size: var(--t-17); } }
-  @media (max-width: 520px) { .l7-hex { font-size: 13px; } }
-  @media (prefers-reduced-motion: reduce) { &.l7-on .l7-led dd span { animation: none; color: var(--lo); } }
-}
-@keyframes l7-sheen {
-  0% { background-position: 0% 0; }
-  40%, 100% { background-position: 100% 0; }
 }
 
 /* ---- build v6 ---- */

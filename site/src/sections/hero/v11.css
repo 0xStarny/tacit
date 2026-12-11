@@ -1,0 +1,40 @@
+/* Hero v11: no panel, no box. A band of words across the top (the headline on the left, the line and the buttons
+   on the right, on one baseline), then the rest of the first screen is a quiet field of characters, edge to edge:
+   the Bitcoin mark on one side, the Ethereum mark on the other, and one sealed note drifting between them. The words
+   never sit on the field. */
+#hero > .v[data-v="11"] {
+  --h11-px: max(var(--gut), calc((100% - max(var(--wrap), 84vw)) / 2));
+  padding-top: var(--nav-h);
+  overflow: clip;
+
+  .h11 {
+    height: calc(100svh - var(--nav-h)); min-height: 460px;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+  }
+  .h11-top {
+    display: grid; grid-template-columns: auto minmax(0, clamp(300px, 26vw, 520px)); justify-content: space-between; align-items: end;
+    column-gap: clamp(32px, 4vw, 96px); row-gap: 20px;
+    padding: clamp(28px, 8svh, 120px) var(--h11-px) clamp(8px, 2svh, 28px);
+  }
+  .h11-t { font-size: min(8vw, 15svh, 210px); line-height: .9; font-weight: 600; letter-spacing: -0.05em; white-space: nowrap; margin-bottom: -.06em; }
+  .h11-side { display: grid; gap: clamp(16px, 2.4svh, 26px); justify-items: start; }
+  .h11-lead { font-size: clamp(17px, min(1.3vw, 2.5svh), 24px); }
+  .h11-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .h11-art { position: relative; min-height: 0; }
+  .h11-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  @media (max-width: 960px) and (min-width: 761px) {
+    .h11-top { grid-template-columns: minmax(0, 1fr); }
+    .h11-t { font-size: min(11vw, 13svh); }
+    .h11-side { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 32px; }
+  }
+  /* phones: the words stacked, the field below */
+  @media (max-width: 760px) {
+    .h11 { min-height: 560px; }
+    .h11-top { grid-template-columns: minmax(0, 1fr); container-type: inline-size; padding-top: clamp(24px, 5svh, 44px); row-gap: 16px; }
+    .h11-t { font-size: min(14.6cqi, 56px); line-height: .98; margin: 0; }
+    .h11-side { gap: 20px; }
+    .h11-lead { font-size: var(--t-17); }
+  }
+}

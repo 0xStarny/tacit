@@ -14,8 +14,10 @@ LABELS = {"hero": "Hero", "actions": "Product", "privacy": "Privacy", "assets": 
 DIRECTIONS = 9
 # the client keeps only these two (2026-12-11); the other proposals stay in the repo, out of the page
 KEEP = (6, 7)
+# sections that show other proposals than KEEP (new rounds asked by the client; older files stay in the repo)
+SHOW = {"hero": (6, 7, 10, 11), "actions": (6, 7, 10, 11, 12), "how": (10, 11), "verify": (10, 11)}
 # the proposal each section opens on (the client's picks)
-DEFAULTS = {"hero": 7, "actions": 7, "privacy": 6, "assets": 7, "how": 7, "verify": 7, "build": 6, "footer": 6}
+DEFAULTS = {"hero": 7, "actions": 7, "privacy": 6, "assets": 7, "how": 10, "verify": 10, "build": 6, "footer": 6}
 # directions shown by name in the switcher (layouts after these sites, in the app's own look)
 NAMES = {6: "Arcium", 7: "Zama"}
 # app pages, each one <section class="page" data-page="<key>"> in src/pages/<key>.html (+ optional .css and .js)
@@ -33,7 +35,7 @@ def main() -> None:
     for key in SECTIONS:
         folder = SRC / "sections" / key
         parts = []
-        for n in KEEP:
+        for n in SHOW.get(key, KEEP):
             h, c, j = folder / f"v{n}.html", folder / f"v{n}.css", folder / f"v{n}.js"
             if h.exists():
                 t = h.read_text(encoding="utf-8").strip()

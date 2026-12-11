@@ -1,0 +1,33 @@
+/* Verify v11: one sentence set with care. A short title, then a single line whose three words are the places to check
+   each claim (the contract, the builds, the ceremony), signed underneath by the Tacit mark whose ring is drawn as
+   three fine guilloché lines that drift very slowly, like the tint of a printed seal. */
+#verify > .v[data-v="11"] {
+  .s11 { display: grid; justify-items: center; text-align: center; padding: var(--sec) var(--gut, 20px) clamp(48px, 6vw, 88px); }
+  .s11-t { max-width: 40rem; }
+  .s11-p {
+    max-width: 34rem; margin-top: 20px;
+    font-size: var(--t-21); line-height: 1.5; letter-spacing: -0.012em; color: var(--ink-2); text-wrap: balance;
+  }
+  .s11-p a {
+    color: var(--ink); font-weight: 500;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color .2s var(--ease), color .2s var(--ease);
+  }
+  .s11-p a:hover, .s11-p a:focus-visible { text-decoration-color: currentColor; }
+
+  .s11-mark { width: 104px; height: 104px; margin-top: clamp(44px, 5vw, 64px); overflow: visible; }
+  .s11-mark * { fill: none; }
+  .s11-band path { stroke: color-mix(in srgb, var(--ink-3) 75%, transparent); stroke-width: .45; }
+  .s11-tt path { stroke: var(--signal); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .s11-tt path + path { stroke-width: 2.4; }
+
+  @media (min-width: 2200px) {
+    .s11-p { max-width: 38rem; font-size: 24px; }
+    .s11-mark { width: 120px; height: 120px; }
+  }
+  @media (max-width: 520px) {
+    .s11-p { font-size: var(--t-17); }
+    .s11-mark { width: 88px; height: 88px; }
+  }
+}

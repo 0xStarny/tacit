@@ -334,6 +334,353 @@
   });
 })();
 
+/* ---- hero v10 ---- */
+/* Hero v10: two quiet drawings in characters, both grey.
+   - the field: envelope security tint, two families of fine diagonal lines in "/" and "\" (an "x" where they cross),
+     gently warped so they bend like guilloche, drifting very slowly. It thins out toward the copy, the top and the bottom.
+   - the seal on the Portfolio total: two rows of seal glyphs marching sideways, a soft band of ink crossing
+     them every few seconds. That is the only lively thing on the screen.
+   Runs only while v10 is the shown hero and on screen; a still frame for reduced motion; pixel ratio capped at 2. */
+(() => {
+  const root = document.querySelector('#hero > .v[data-v="10"]');
+  if (!root) return;
+  const wrap = root.querySelector('.h10');
+  const art = root.querySelector('.h10-art canvas');
+  const seal = root.querySelector('.h10-seal');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FONT = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const SEAL = '#%x#%##x%#=+%#x';
+
+  let ink = '228,228,225', tint = '124,125,133';
+  function colours() {
+    const cs = getComputedStyle(root);
+    const rgb = (s) => (s.match(/\d+(\.\d+)?/g) || []).slice(0, 3).join(',');
+    ink = rgb(cs.color) || ink;
+    const probe = document.createElement('i'); probe.style.color = 'var(--tint)'; root.append(probe);
+    tint = rgb(getComputedStyle(probe).color) || tint; probe.remove();
+  }
+
+  /* ---------- the field ---------- */
+  const fx = art.getContext('2d');
+  let FW = 0, FH = 0, fdpr = 1, cw = 8, chh = 17, fsize = 13, phone = false;
+  function sizeField() {
+    const r = art.getBoundingClientRect();
+    FW = Math.round(r.width); FH = Math.round(r.height);
+    fdpr = Math.min(2, devicePixelRatio || 1);
+    art.width = Math.max(1, FW * fdpr); art.height = Math.max(1, FH * fdpr);
+    phone = innerWidth <= 760;
+    fsize = FW > 1100 ? 15 : FW > 600 ? 13 : 12;
+    fx.font = FONT(fsize);
+    cw = fx.measureText('M').width || fsize * 0.6; chh = Math.round(fsize * 1.32);
+  }
+  const bins = [[], [], [], [], [], []];
+  function drawField(t) {
+    fx.setTransform(fdpr, 0, 0, fdpr, 0, 0);
+    fx.clearRect(0, 0, FW, FH);
+    if (!FW || !FH) return;
+    fx.font = FONT(fsize); fx.textBaseline = 'middle'; fx.textAlign = 'center';
+    for (const b of bins) b.length = 0;
+    const cols = Math.ceil(FW / cw), rows = Math.ceil(FH / chh);
+    const P = Math.max(40, Math.min(70, FW / 18)), w = 0.11;
+    for (let r = 0; r < rows; r++) {
+      const py = (r + 0.5) * chh, y = py / FH;
+      const fy = phone ? smooth(0, .12, y) * (1 - smooth(.9, 1, y)) : smooth(0, .16, y) * (1 - smooth(.8, 1, y));
+      if (fy < 0.02) continue;
+      for (let c = 0; c < cols; c++) {
+        const px = (c + 0.5) * cw, x = px / FW;
+        const fxx = phone ? 1 : smooth(0, .3, x);
+        const k = fxx * fy;
+        if (k < 0.02) continue;
+        /* the warp: the lines bend slowly, like the guilloche of a cheque */
+        const wa = 16 * Math.sin(py * 0.0055 + t * 0.05) + 11 * Math.sin(px * 0.0042 - t * 0.037);
+        const wb = 14 * Math.sin(px * 0.005 + t * 0.043 + 1.7) + 9 * Math.sin(py * 0.0047 - t * 0.031);
+        let a = ((px + py + wa) / P + t * 0.018) % 1; if (a < 0) a += 1;
+        let b = ((px - py + wb) / (P * 1.07) - t * 0.014) % 1; if (b < 0) b += 1;
+        const da = Math.min(a, 1 - a), db = Math.min(b, 1 - b);
+        const onA = da < w, onB = db < w;
+        if (!onA && !onB) continue;
+        /* a large, slow swell of strength so the tint is never flat */
+        const swell = Math.pow(0.5 + 0.5 * Math.sin(px * 0.0021 + py * 0.0017 + t * 0.06), 1.4);
+        const v = k * (0.2 + 0.8 * swell) * (onA && onB ? 1 : 1 - Math.min(da, db) / w * 0.5);
+        const level = Math.min(5, Math.floor(v * 6));
+        if (level < 1) continue;
+        bins[level].push(px, py, onA && onB ? 'x' : onA ? '/' : '\\');
+      }
+    }
+    for (let l = 1; l < 6; l++) {
+      const arr = bins[l]; if (!arr.length) continue;
+      fx.fillStyle = `rgba(${ink},${(0.02 + l * 0.024).toFixed(3)})`;
+      for (let i = 0; i < arr.length; i += 3) fx.fillText(arr[i + 2], arr[i], arr[i + 1]);
+    }
+  }
+
+  /* ---------- the seal: two rows of the app's seal glyphs, marching sideways a character at a time (as the
+     app's .seal.live does), the rows in opposite directions, with a slow band of brighter ink crossing them ---------- */
+  const sx = seal.getContext('2d');
+  let SW = 0, SH = 0, sdpr = 1, ssize = 16, scw = 9.6, sch = 16, scols = 0, srows = 2;
+  function sizeSeal() {
+    SW = seal.clientWidth; SH = seal.clientHeight;
+    const scale = parseFloat(getComputedStyle(root).getPropertyValue('--h10-s')) || 1;
+    sdpr = Math.min(2, (devicePixelRatio || 1) * scale);
+    seal.width = Math.max(1, Math.round(SW * sdpr)); seal.height = Math.max(1, Math.round(SH * sdpr));
+    srows = SH >= 30 ? 2 : 1;
+    ssize = Math.max(10, Math.round((SH - 4) / srows / 1.02));
+    sx.font = FONT(ssize);
+    scw = sx.measureText('M').width || ssize * 0.6; sch = ssize * 1.02;
+    scols = Math.ceil((SW - 4) / scw);
+  }
+  function drawSeal(t) {
+    sx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+    sx.clearRect(0, 0, SW, SH);
+    if (!SW) return;
+    sx.font = FONT(ssize); sx.textBaseline = 'top'; sx.textAlign = 'left';
+    const step = reduce ? 0 : Math.floor(t * 1.6);
+    const band = ((t / 7) % 1) * 1.8 - 0.4;
+    const top = (SH - srows * sch) / 2 + 1;
+    const n = SEAL.length;
+    for (let r = 0; r < srows; r++) for (let c = 0; c < scols; c++) {
+      const k = (((r ? c - step : c + step) + r * 5) % n + n) % n;
+      const x = (c + 0.5) / scols;
+      const d = x - band;
+      const lift = reduce ? 0 : Math.exp(-(d * d) / 0.02);
+      sx.fillStyle = `rgba(${lift > 0.4 ? ink : tint},${(0.62 + 0.3 * lift).toFixed(3)})`;
+      sx.fillText(SEAL[k], 2 + c * scw, top + r * sch);
+    }
+  }
+
+  /* ---------- the loop ---------- */
+  let raf = 0, shown = false, seen = false, last = 0, t0 = performance.now(), sized = false;
+  const live = () => shown && seen && !document.hidden;
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (now - last < 1000 / 14) return;
+    last = now;
+    const t = (now - t0) / 1000;
+    drawField(t); drawSeal(t);
+  }
+  function still() { const t = 8; drawField(t); drawSeal(t); }
+  function resize() { sizeField(); sizeSeal(); sized = true; if (!raf) still(); }
+  function update() {
+    const on = live();
+    wrap.classList.toggle('is-on', on && !reduce);
+    if (on && !sized) resize();
+    if (on && !reduce && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    else if ((!on || reduce) && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (on && reduce) still();
+  }
+
+  document.addEventListener('tacit:show', (e) => {
+    const d = e.detail || {};
+    if (d.section === 'hero') { shown = d.el === root; if (shown) { sized = false; requestAnimationFrame(() => { resize(); update(); }); } else update(); }
+    else if (d.section === '*') { shown = !root.hidden; sized = false; update(); }
+  });
+  document.addEventListener('tacit:theme', () => { colours(); if (!raf && shown) still(); });
+  document.addEventListener('visibilitychange', update);
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; update(); }).observe(root);
+  new ResizeObserver(() => { if (shown) resize(); }).observe(wrap);
+  colours();
+  shown = !root.hidden;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (shown) { resize(); update(); } });
+})();
+
+/* ---- hero v11 ---- */
+/* Hero v11: one field of characters under the words, edge to edge. Faint contour lines drift across it; the Bitcoin
+   mark sits on the left and the Ethereum mark on the right, both drawn in grey glyphs from the protocol's own icons;
+   one sealed note (the only orange) leaves one mark, drifts along a low arc and settles into the other, which answers
+   with a brief, quiet brightening. Then it goes back. About 15 seconds a crossing.
+   Runs only while v11 is the shown hero and on screen; a still frame for reduced motion; pixel ratio capped at 2. */
+(() => {
+  const root = document.querySelector('#hero > .v[data-v="11"]');
+  if (!root) return;
+  const host = root.querySelector('.h11-art');
+  const cv = host.querySelector('canvas');
+  const x = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FONT = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  const smooth = (a, b, v) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+  const SEAL = '#%x#%##x%#';
+  const RAMP = '-=+x%#';
+  const ORANGE = '247,147,26';
+  const TRAVEL = 11, REST = 4;
+
+  /* the protocol's icons (assets/tokens/btc.svg, eth.svg), on their 32 grid, without the coloured disc */
+  const B_PATH = new Path2D('M12.4 9.6h5.1a3 3 0 0 1 0 6H12.4zM12.4 15.6h6.1a3.4 3.4 0 0 1 0 6.8h-6.1zM12.4 9.6v12.8M14.6 7.4v2.2M17.4 7.4v2.2M14.6 22.4v2.2M17.4 22.4v2.2');
+  const E_TOP = new Path2D('M16 5.8l-6.3 10.3 6.3 3.7 6.3-3.7z');
+  const E_BOT = new Path2D('M16 21.2l-6.3-3.7L16 26.3l6.3-8.8z');
+
+  let ink = '228,228,225';
+  const colours = () => { ink = (getComputedStyle(root).color.match(/\d+(\.\d+)?/g) || []).slice(0, 3).join(',') || ink; };
+
+  let W = 0, H = 0, dpr = 1, size = 13, cw = 8, ch = 17, cols = 0, rows = 0, phone = false;
+  let cov = null, marks = [], arc = null;
+  function layout() {
+    const r = host.getBoundingClientRect();
+    W = Math.round(r.width); H = Math.round(r.height);
+    dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.max(1, W * dpr); cv.height = Math.max(1, H * dpr);
+    phone = innerWidth <= 760;
+    size = W > 1700 ? 15 : W > 900 ? 13 : 11;
+    x.font = FONT(size);
+    cw = x.measureText('M').width || size * 0.6; ch = Math.round(size * 1.32);
+    cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
+    if (!W || !H) return;
+
+    /* the two marks: side by side on a wide band; on a phone, Bitcoin high on the left and Ethereum low on the right */
+    if (phone) {
+      const R = Math.min(W * 0.19, H * 0.16);
+      marks = [{ x: W * 0.3, y: H * 0.27, R, kind: 'btc' }, { x: W * 0.7, y: H * 0.7, R, kind: 'eth' }];
+      arc = { x0: marks[0].x, y0: marks[0].y, x1: marks[1].x, y1: marks[1].y, cx: W * 0.86, cy: H * 0.2 };
+    } else {
+      const R = Math.min(H * 0.33, W * 0.11), cy = H * 0.55;
+      marks = [{ x: W * 0.2, y: cy, R, kind: 'btc' }, { x: W * 0.8, y: cy, R, kind: 'eth' }];
+      arc = { x0: marks[0].x, y0: cy, x1: marks[1].x, y1: cy, cx: W / 2, cy: Math.max(H * 0.02, cy - R * 2.1) };
+    }
+    /* rasterise the marks at two samples per cell and keep each cell's coverage */
+    const S = 2, oc = document.createElement('canvas');
+    oc.width = cols * S; oc.height = rows * S;
+    const o = oc.getContext('2d', { willReadFrequently: true });
+    o.setTransform(S / cw, 0, 0, S / ch, 0, 0);
+    o.strokeStyle = '#fff'; o.fillStyle = '#fff'; o.lineCap = 'round'; o.lineJoin = 'round';
+    for (const m of marks) {
+      const k = m.R / 16;
+      o.save(); o.translate(m.x - 16 * k, m.y - 16 * k); o.scale(k, k);
+      o.lineWidth = Math.max(1.2, ch * 1.1 / k); o.globalAlpha = 0.55;
+      o.beginPath(); o.arc(16, 16, 15, 0, Math.PI * 2); o.stroke();
+      o.globalAlpha = 1;
+      if (m.kind === 'btc') { o.lineWidth = 2.6; o.stroke(B_PATH); }
+      else { o.fill(E_TOP); o.globalAlpha = 0.7; o.fill(E_BOT); o.globalAlpha = 1; }
+      o.restore();
+    }
+    const d = o.getImageData(0, 0, oc.width, oc.height).data;
+    cov = new Float32Array(cols * rows);
+    for (let r0 = 0; r0 < rows; r0++) for (let c0 = 0; c0 < cols; c0++) {
+      let a = 0;
+      for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) a += d[((r0 * S + yy) * oc.width + c0 * S + xx) * 4 + 3];
+      cov[r0 * cols + c0] = a / (S * S * 255);
+    }
+  }
+
+  const at = (u) => {
+    const a = arc, v = 1 - u;
+    return { x: v * v * a.x0 + 2 * v * u * a.cx + u * u * a.x1, y: v * v * a.y0 + 2 * v * u * a.cy + u * u * a.y1 };
+  };
+  const bins = Array.from({ length: 8 }, () => []);
+
+  function draw(t) {
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.clearRect(0, 0, W, H);
+    if (!W || !H || !cov) return;
+    x.font = FONT(size); x.textBaseline = 'middle'; x.textAlign = 'center';
+
+    /* where the note is: a crossing, a rest, then back the other way */
+    const leg = TRAVEL + REST, n = Math.floor(t / leg), lt = t - n * leg;
+    const dir = n % 2 === 0 ? 1 : -1;
+    const u0 = Math.min(1, lt / TRAVEL), e = ease(u0);
+    const u = dir > 0 ? e : 1 - e;
+    const moving = lt < TRAVEL;
+    const show = moving ? smooth(0, 0.07, u0) * (1 - smooth(0.9, 1, u0)) : 0;
+    /* the mark that just took the note brightens a little, then settles */
+    const since = moving ? (lt + REST) : lt - TRAVEL;
+    const pulse = (moving && n === 0) ? 0 : Math.exp(-since / 1.1) * 0.9;
+    const target = moving ? (dir > 0 ? 0 : 1) : (dir > 0 ? 1 : 0);
+
+    for (const b of bins) b.length = 0;
+    const markA = (i) => (i === target ? pulse : 0);
+    for (let r = 0; r < rows; r++) {
+      const py = (r + 0.5) * ch, y = py / H;
+      const fy = smooth(0, phone ? 0.16 : 0.22, y) * (1 - smooth(0.9, 1, y));
+      for (let c = 0; c < cols; c++) {
+        const px = (c + 0.5) * cw;
+        const k = cov[r * cols + c];
+        if (k > 0.08) {
+          const which = Math.hypot(px - marks[0].x, py - marks[0].y) < Math.hypot(px - marks[1].x, py - marks[1].y) ? 0 : 1;
+          const lv = Math.min(RAMP.length - 1, Math.floor(k * RAMP.length));
+          const a = 0.22 + 0.42 * k + 0.3 * markA(which) * k;
+          bins[Math.min(7, 2 + Math.round(a * 6))].push(px, py, RAMP[lv]);
+          continue;
+        }
+        if (fy < 0.02) continue;
+        /* the contours: thin crests of a slow, wide wave */
+        const f = Math.sin(py * 0.05 + 1.9 * Math.sin(px * 0.0026 + t * 0.035) + 1.1 * Math.sin(px * 0.0009 - py * 0.004 + t * 0.022));
+        if (f < 0.9) continue;
+        const v = (f - 0.9) / 0.1 * fy;
+        bins[v > 0.6 ? 1 : 0].push(px, py, v > 0.6 ? '~' : '-');
+      }
+    }
+    const alpha = [0.06, 0.1, 0.22, 0.3, 0.38, 0.48, 0.58, 0.7];
+    bins.forEach((arr, l) => {
+      if (!arr.length) return;
+      x.fillStyle = `rgba(${ink},${alpha[l]})`;
+      for (let i = 0; i < arr.length; i += 3) x.fillText(arr[i + 2], arr[i], arr[i + 1]);
+    });
+
+    /* the route, barely there */
+    x.fillStyle = `rgba(${ink},0.1)`;
+    const steps = Math.ceil((arc.x1 - arc.x0) / cw);
+    for (let i = 0; i <= steps; i++) {
+      const p = at(i / steps);
+      const cc = Math.floor(p.x / cw), rr = Math.floor(p.y / ch);
+      if (cov[rr * cols + cc] > 0.02) continue;
+      x.fillText('-', (cc + 0.5) * cw, (rr + 0.5) * ch);
+    }
+
+    /* the note: a small sealed block, marching its glyphs as the app's seal does; a grey wake behind it */
+    if (show > 0.01) {
+      const nc = Math.max(4, Math.min(14, Math.round(marks[0].R * 0.5 / cw))), nr = marks[0].R > 200 ? 3 : 2;
+      for (let i = 1; i <= 10; i++) {
+        const uu = u - dir * i * 0.012;
+        if (uu < 0 || uu > 1) break;
+        const p = at(uu);
+        x.fillStyle = `rgba(${ink},${(0.22 * (1 - i / 11) * show).toFixed(3)})`;
+        x.fillText('=', p.x, p.y);
+      }
+      const p = at(u), step = Math.floor(t * 1.6);
+      /* the note sits on its own cells: clear what lies under it */
+      if (show > 0.5) x.clearRect(p.x - (nc / 2 + 0.2) * cw, p.y - (nr / 2 + 0.1) * ch, (nc + 0.4) * cw, (nr + 0.2) * ch);
+      x.fillStyle = `rgba(${ORANGE},${(0.95 * show).toFixed(3)})`;
+      for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++) {
+        const k = (((r ? c - step : c + step) + r * 3) % SEAL.length + SEAL.length) % SEAL.length;
+        x.fillText(SEAL[k], p.x + (c - (nc - 1) / 2) * cw, p.y + (r - (nr - 1) / 2) * ch);
+      }
+    }
+  }
+
+  /* the loop */
+  let raf = 0, shown = false, seen = false, last = 0, t0 = performance.now(), ready = false;
+  const live = () => shown && seen && !document.hidden;
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (now - last < 1000 / 20) return;
+    last = now;
+    draw((now - t0) / 1000);
+  }
+  /* reduced motion: the note halfway across */
+  const still = () => draw(TRAVEL * 0.5);
+  function resize() { layout(); ready = true; if (!raf) still(); }
+  function update() {
+    const on = live();
+    if (on && !ready) resize();
+    if (on && !reduce && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+    else if ((!on || reduce) && raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (on && reduce) still();
+  }
+
+  document.addEventListener('tacit:show', (e) => {
+    const d = e.detail || {};
+    if (d.section === 'hero') { shown = d.el === root; if (shown) { ready = false; requestAnimationFrame(() => { resize(); update(); }); } else update(); }
+    else if (d.section === '*') { shown = !root.hidden; ready = false; update(); }
+  });
+  document.addEventListener('tacit:theme', () => { colours(); if (!raf && shown && ready) still(); });
+  document.addEventListener('visibilitychange', update);
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; update(); }).observe(root);
+  new ResizeObserver(() => { if (shown) resize(); }).observe(host);
+  colours();
+  shown = !root.hidden;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (shown) { resize(); update(); } });
+})();
+
 /* ---- actions v6 ---- */
 /* Product, direction 6: every action shown at once. Each dark tile traces the app's menu glyph in characters once,
    slowly, the first time its row comes into view; afterwards only a very slow, faint light crosses it. */
@@ -469,6 +816,87 @@
   });
 })();
 
+/* ---- actions v10 ---- */
+/* Product v10: puts the app's own glyph at the end of each row; CSS draws it on hover or focus. */
+(() => {
+  const root = document.querySelector('#actions > .v[data-v="10"]');
+  if (!root || !window.Tacit?.svg) return;
+  root.querySelectorAll('.a10-g[data-g]').forEach((el) => {
+    el.innerHTML = Tacit.svg(el.dataset.g);
+    el.querySelectorAll('svg > *').forEach((n) => n.setAttribute('pathLength', '1'));
+  });
+})();
+
+/* ---- actions v11 ---- */
+/* Product v11: fills each tile with the app's own glyph. */
+(() => {
+  const root = document.querySelector('#actions > .v[data-v="11"]');
+  if (!root || !window.Tacit?.svg) return;
+  root.querySelectorAll('.a11-g[data-g]').forEach((el) => { el.innerHTML = Tacit.svg(el.dataset.g); });
+})();
+
+/* ---- actions v12 ---- */
+/* Product v12: the action bar. Pointer or focus picks an action: the ink plate slides to it and its line is written
+   under the bar. Nothing changes by itself. On touch screens the first tap picks, the link under the bar opens. */
+(() => {
+  const root = document.querySelector('#actions > .v[data-v="12"]');
+  if (!root) return;
+  const nav = root.querySelector('.a12-acts');
+  const ind = root.querySelector('.a12-ind');
+  const line = root.querySelector('.a12-line');
+  const txt = root.querySelector('.a12-txt');
+  const go = root.querySelector('.a12-go');
+  const acts = [...root.querySelectorAll('.a12-a')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)');
+  if (window.Tacit?.svg) root.querySelectorAll('.a12-ic[data-g]').forEach((el) => { el.innerHTML = Tacit.svg(el.dataset.g); });
+
+  let cur = 0, timer = 0, placed = false;
+
+  function place(instant) {
+    const a = acts[cur];
+    if (!a.offsetWidth) return;
+    if (instant) ind.style.transition = 'none';
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.height = a.offsetHeight + 'px';
+    ind.style.transform = `translate(${a.offsetLeft}px, ${a.offsetTop}px)`;
+    if (instant) { ind.offsetWidth; ind.style.transition = ''; }
+    placed = true;
+  }
+
+  function pick(i) {
+    if (i === cur && placed) return;
+    acts[cur].removeAttribute('aria-current');
+    cur = i;
+    acts[cur].setAttribute('aria-current', 'true');
+    place(false);
+    const a = acts[cur];
+    const write = () => {
+      txt.textContent = a.querySelector('.a12-d').textContent;
+      go.href = a.getAttribute('href');
+      go.textContent = 'Open ' + a.querySelector('.a12-n').textContent;
+      line.classList.remove('is-swap');
+    };
+    clearTimeout(timer);
+    if (reduce) write();
+    else { line.classList.add('is-swap'); timer = setTimeout(write, 180); }
+  }
+
+  acts.forEach((a, i) => {
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(i); });
+    a.addEventListener('focus', () => pick(i));
+    a.addEventListener('click', (e) => { if (touch.matches && i !== cur) { e.preventDefault(); pick(i); } });
+  });
+
+  nav.classList.add('is-live');
+  place(true);
+  new ResizeObserver(() => place(true)).observe(nav);
+  document.addEventListener('tacit:show', (e) => {
+    const d = e.detail || {};
+    if (d.section === '*' || (d.section === 'actions' && +d.v === 12)) requestAnimationFrame(() => place(true));
+  });
+})();
+
 /* ---- privacy v7 ---- */
 /* Privacy v7: one quiet drawing in characters: the envelope tint, with one note sealed in the middle, its outline
    dashed like a private field (the only orange). Slow and sparse. */
@@ -586,61 +1014,200 @@
   });
 })();
 
-/* ---- how v6 ---- */
-/* How it works v6: the proof mark crosses only while this variant is on screen; a still frame for reduced motion. */
+/* ---- how v10 ---- */
+/* How it works v10: the line runs from the first step to the last; one proof mark travels down it slowly, and the
+   24 confirmations fill while it passes Bitcoin. Runs only while this variant is on screen; a still frame for reduced motion. */
 (() => {
-  const root = document.querySelector('#how > .v[data-v="6"]');
+  const root = document.querySelector('#how > .v[data-v="10"]');
   if (!root) return;
+  const list = root.querySelector('.h10-steps');
+  const spine = root.querySelector('.h10-spine');
+  const mark = root.querySelector('.h10-mark');
+  const knots = [...root.querySelectorAll('.h10-knot')];
+  const ticks = [...root.querySelectorAll('.h10-conf i')];
+  const count = root.querySelector('.h10-count');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false;
-  const sync = () => root.classList.toggle('h6-on', seen && !reduce && !root.hidden);
+  const RUN = 15000, CYCLE = 24000, M = 28;
+  let ys = [], len = 0, seen = false, raf = 0, t0 = 0, shown = -1;
+
+  // place the line from the first knot to the last one, in the list's own (unzoomed) pixels
+  function measure() {
+    const z = parseFloat(getComputedStyle(list).zoom) || 1;
+    const top = list.getBoundingClientRect().top;
+    ys = knots.map((k) => { const r = k.getBoundingClientRect(); return (r.top + r.height / 2 - top) / z; });
+    if (ys.length < 2) return;
+    len = ys[ys.length - 1] - ys[0];
+    spine.style.top = ys[0] + 'px';
+    spine.style.bottom = 'auto';
+    spine.style.height = len + 'px';
+  }
+
+  function fill(n) {
+    if (n === shown) return;
+    shown = n;
+    ticks.forEach((t, i) => t.classList.toggle('on', i < n));
+    count.textContent = n;
+  }
+
+  const ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+  function frame(now) {
+    const t = (now - t0) % CYCLE;
+    const p = Math.min(t / RUN, 1);
+    const y = ease(p) * len;
+    mark.style.transform = `translateY(${Math.max(0, Math.min(len - M, y - M / 2))}px)`;
+    mark.style.opacity = t < 600 ? t / 600 : (t < RUN ? (t > RUN - 900 ? (RUN - t) / 900 : 1) : 0);
+    // confirmations: from the Bitcoin step to the Ethereum step
+    const a = ys[1] - ys[0], b = ys[2] - ys[0];
+    if (t > CYCLE - 1500) fill(0);
+    else fill(Math.max(0, Math.min(24, Math.floor(((y - a) / (b - a)) * 25))));
+    raf = requestAnimationFrame(frame);
+  }
+
+  function still() {
+    cancelAnimationFrame(raf); raf = 0;
+    fill(24);
+    if (len) { mark.style.opacity = 1; mark.style.transform = `translateY(${(ys[2] - ys[0]) - M / 2}px)`; }
+  }
+
+  function sync() {
+    const on = seen && !root.hidden;
+    if (!root.hidden) measure();
+    if (reduce || !on) { still(); return; }
+    if (!raf) { t0 = performance.now(); fill(0); raf = requestAnimationFrame(frame); }
+  }
+
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(root);
+  document.addEventListener('tacit:show', sync);
+  new ResizeObserver(() => { if (!root.hidden) measure(); }).observe(list);
+  if (document.fonts) document.fonts.ready.then(() => { if (!root.hidden) measure(); });
+})();
+
+/* ---- how v11 ---- */
+/* How it works v11: the confirmations fill on Bitcoin, then one proof mark runs along each hairline in turn, Bitcoin to
+   Proof to Ethereum to Back, and rests. Runs only while this variant is on screen; a still frame for reduced motion. */
+(() => {
+  const root = document.querySelector('#how > .v[data-v="11"]');
+  if (!root) return;
+  const links = [...root.querySelectorAll('.h11-link')];
+  const marks = links.map((l) => l.querySelector('.h11-mark'));
+  const ticks = [...root.querySelectorAll('.h11-conf i')];
+  const count = root.querySelector('.h11-count');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FILL = 4800, START = 5400, LEG = 2600, PAUSE = 500, CYCLE = 22000, M = 22;
+  let seen = false, raf = 0, t0 = 0, shown = -1;
+
+  function fill(n) {
+    if (n === shown) return;
+    shown = n;
+    ticks.forEach((t, i) => t.classList.toggle('on', i < n));
+    count.textContent = n;
+  }
+
+  const ease = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+  function place(i, p, o) {
+    const l = links[i], m = marks[i];
+    const across = l.offsetWidth >= l.offsetHeight;
+    const len = (across ? l.offsetWidth : l.offsetHeight) - M;
+    m.style.transform = across ? `translateX(${ease(p) * len}px)` : `translateY(${ease(p) * len}px)`;
+    m.style.opacity = o;
+  }
+
+  function frame(now) {
+    const t = (now - t0) % CYCLE;
+    fill(t > CYCLE - 1400 ? 0 : Math.min(24, Math.floor((t / FILL) * 25)));
+    links.forEach((_, i) => {
+      const s = START + i * (LEG + PAUSE);
+      const p = (t - s) / LEG;
+      if (p < 0 || p > 1) { marks[i].style.opacity = 0; return; }
+      place(i, p, Math.min(1, p * 8, (1 - p) * 8));
+    });
+    raf = requestAnimationFrame(frame);
+  }
+
+  function still() {
+    cancelAnimationFrame(raf); raf = 0;
+    fill(24);
+    links.forEach((_, i) => { marks[i].style.opacity = 0; });
+    if (links[0]) place(0, .5, 1);
+  }
+
+  function sync() {
+    if (reduce || !seen || root.hidden) { still(); return; }
+    if (!raf) { t0 = performance.now(); fill(0); raf = requestAnimationFrame(frame); }
+  }
+
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(root);
   document.addEventListener('tacit:show', sync);
 })();
 
-/* ---- how v7 ---- */
-/* How it works v7: the proof mark crosses only while this variant is on screen; a still frame for reduced motion. */
+/* ---- verify v10 ---- */
+/* Verify v10: the seal turns only while this proposal is shown and on screen; Copy puts the pool address on the clipboard. */
 (() => {
-  const root = document.querySelector('#how > .v[data-v="7"]');
+  const root = document.querySelector('#verify > .v[data-v="10"]');
   if (!root) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false;
-  const sync = () => root.classList.toggle('h7-on', seen && !reduce && !root.hidden);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(root);
-  document.addEventListener('tacit:show', sync);
-})();
-
-/* ---- verify v6 ---- */
-/* Verify v6: Copy puts the pool address on the clipboard. */
-(() => {
-  const root = document.querySelector('#verify > .v[data-v="6"]');
-  if (!root) return;
-  const copy = root.querySelector('[data-role="copy"]');
-  const hex = root.querySelector('.a6v-hex').getAttribute('aria-label');
-  copy.addEventListener('click', () => {
-    navigator.clipboard?.writeText(hex).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy address'; }, 1600); }, () => {});
-  });
-})();
-
-/* ---- verify v7 ---- */
-/* Verify v7: the sheen on None runs only while the ledger is on screen; Copy puts the pool address on the clipboard. */
-(() => {
-  const root = document.querySelector('#verify > .v[data-v="7"]');
-  if (!root) return;
-  const hex = root.querySelector('.l7-hex').textContent.trim();
-  const copy = root.querySelector('[data-role="copy"]');
-  let seen = false, shown = true;
-  const sync = () => root.classList.toggle('l7-on', seen && shown);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }).observe(root);
-  } else { seen = true; sync(); }
+  let shown = false, seen = false;
+  const sync = () => root.classList.toggle('c10-on', shown && seen && !reduce);
   document.addEventListener('tacit:show', (e) => {
     const d = e.detail || {};
-    if (d.section === 'verify') { shown = d.v == 7; sync(); }
+    if (d.section === 'verify') shown = d.v == 10;
+    else if (d.section === '*') shown = !root.hidden && root.offsetParent !== null;
+    sync();
   });
+  new IntersectionObserver(([en]) => { seen = en.isIntersecting; sync(); }).observe(root);
+
+  const copy = root.querySelector('[data-role="copy"]');
+  const hex = root.querySelector('.c10-hex').textContent.trim();
   copy.addEventListener('click', () => {
     navigator.clipboard?.writeText(hex).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); }, () => {});
   });
+})();
+
+/* ---- verify v11 ---- */
+/* Verify v11: the mark's ring is a guilloché band, eight closed lines r(a) = R + A sin(k a + phase) with their phases
+   spread evenly, so they weave like the tint of a printed seal. Half drift one way and half the other, very slowly,
+   redrawn about 15 times a second, only while this proposal is shown and on screen. Reduced motion: a still frame. */
+(() => {
+  const root = document.querySelector('#verify > .v[data-v="11"]');
+  const band = root && root.querySelector('.s11-band');
+  if (!band) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L = 8, K = 12, R = 33, A = 3.4, N = 288, SPEED = 0.07;
+  const paths = Array.from({ length: L }, () => band.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')));
+  function draw(t) {
+    paths.forEach((p, i) => {
+      const ph = (i / L) * Math.PI * 2 + (i % 2 ? -1 : 1) * t * SPEED;
+      let d = '';
+      for (let j = 0; j < N; j++) {
+        const a = (j / N) * Math.PI * 2;
+        const r = R + A * Math.sin(K * a + ph);
+        d += (j ? 'L' : 'M') + (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2);
+      }
+      p.setAttribute('d', d + 'Z');
+    });
+  }
+  draw(0);
+  if (reduce) return;
+
+  let shown = false, seen = false, raf = 0, last = 0, t = 0;
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (now - last < 66) return;
+    const dt = last ? Math.min(now - last, 200) / 1000 : 0;
+    last = now; t += dt; draw(t);
+  }
+  const sync = () => {
+    const on = shown && seen;
+    if (on && !raf) { last = 0; raf = requestAnimationFrame(loop); }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+  };
+  document.addEventListener('tacit:show', (e) => {
+    const d = e.detail || {};
+    if (d.section === 'verify' || d.section === '*') { shown = !root.hidden; sync(); }
+  });
+  new IntersectionObserver(([en]) => { seen = en.isIntersecting; sync(); }).observe(root);
 })();
 
 /* ---- footer v6 ---- */

@@ -1,0 +1,38 @@
+/* Product v11: six small square tiles in the app's box style, sized like app icons: glyph on top, name and line below.
+   One strip of six on wide screens, three by two in between, two by three on phones. Hover lifts a tile the way the
+   app's main button lifts, with the orange offset under it. */
+#actions > .v[data-v="11"] {
+  padding-block: var(--sec);
+
+  .a11 { display: grid; justify-items: center; gap: clamp(40px, 5vw, 72px); }
+  .a11-head { display: grid; gap: 18px; justify-items: center; text-align: center; }
+
+  .a11-grid { --t: clamp(150px, 13vw, 184px); display: grid; grid-template-columns: repeat(6, var(--t)); gap: 12px; }
+  .a11-t {
+    display: grid; align-content: start; gap: 6px;
+    min-height: var(--t); padding: 16px 16px 14px; border-radius: 18px;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .a11-g { width: 26px; height: 26px; color: var(--ink-2); transition: color .25s var(--ease); }
+  .a11-g svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .a11-n { margin-top: 26px; font-size: var(--t-17); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+  .a11-l { font-size: 13.5px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+
+  .a11-t:hover, .a11-t:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 0 0 0 1px var(--line), 3px 3px 0 var(--signal);
+    .a11-g { color: var(--signal); }
+  }
+  .a11-t:focus-visible { outline: none; }
+
+  @media (max-width: 1180px) { .a11-grid { --t: 184px; grid-template-columns: repeat(3, var(--t)); } }
+  @media (max-width: 640px) {
+    .a11-grid { width: 100%; max-width: 400px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .a11-t { min-height: 0; padding: 14px; }
+    .a11-n { margin-top: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .a11-t { transition: none; }
+    .a11-t:hover, .a11-t:focus-visible { transform: none; }
+  }
+}

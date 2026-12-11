@@ -23,3 +23,11 @@ This pass removes, it does not add. Target: about a third of the current words i
 
 ## Unchanged
 LANDING.md rules, BRIEF.md facts only, the app's look and the shared background, files limited to your own.
+
+## Round 3 (2026-12-11, later)
+- Product: the wide boxes are far too big for so little text. Three new proposals v10, v11, v12.
+- Verify: still disliked (the giant "Admin key / None" ledger and the big address panel both). Two new: v10, v11.
+- How it works: the "same note on both chains" boxes do not explain HOW it works. Two new that show the actual
+  mechanism step by step, still minimal: v10, v11.
+- Hero: two more proposals v10, v11 (the current v6 and v7 stay).
+New variants are self-contained: they may reuse the app's classes and window.TacitAscii, but not d6/d7 helpers.
