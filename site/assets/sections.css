@@ -9,7 +9,10 @@
   }
 
   /* ---------- v1: the note ---------- */
-  [data-v="1"] { padding-bottom: clamp(64px, 8vw, 112px); }
+  [data-v="1"] { padding-bottom: clamp(64px, 8vw, 112px); overflow-x: clip; }
+  .hn-stage { position: relative; isolation: isolate; }
+  .hn-ascii { position: absolute; z-index: -1; top: 6%; bottom: 6%; left: calc(50% - 50vw); width: 100vw; }
+  .hn-stub { background: color-mix(in srgb, var(--tint) 7%, var(--white)); }
 
   .hn-note {
     position: relative; margin: clamp(48px, 6vw, 80px) auto 0; max-width: 1000px;
@@ -774,6 +777,7 @@
       position: relative; display: flex; flex-direction: column; gap: 14px;
       aspect-ratio: 3 / 4; padding: 9% 10%; overflow: hidden;
       background: var(--white); color: var(--ink); border-radius: 4px;
+      --white: #FFFFFF; --paper: #F2F3F5; --ink: #0D1424; --ink-2: #465066; --ink-3: #7A8296; --line: #D9DCE3; --line-2: #E6E8ED;
       --surface: var(--white); --tint: #4A5D94;
       transform: translateY(0); transition: transform .35s var(--ease);
     }
@@ -877,33 +881,6 @@
       width: min(900px, calc(100% - var(--gut) * 2)); margin: clamp(16px, 3vw, 40px) auto 0;
       aspect-ratio: 29 / 16.5; overflow: hidden;
     }
-    .f3-mark { position: relative; width: 100%; aspect-ratio: 29 / 26; }
-    .f3-mark i {
-      position: absolute; inset: 0;
-      -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-      animation: f3-drift 40s linear infinite;
-    }
-    .f3-a {
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.5 3 29 26'%3E%3Cpath d='M1.5 15a12 12 0 0 1 24 0z'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.5 3 29 26'%3E%3Cpath d='M1.5 15a12 12 0 0 1 24 0z'/%3E%3C/svg%3E");
-      background:
-        repeating-linear-gradient(45deg, color-mix(in srgb, var(--tint) 46%, transparent) 0 1px, transparent 1px 7px),
-        repeating-linear-gradient(-45deg, color-mix(in srgb, var(--tint) 26%, transparent) 0 1px, transparent 1px 7px),
-        color-mix(in srgb, var(--tint) 6%, var(--white));
-    }
-    .f3-b {
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.5 3 29 26'%3E%3Cpath d='M6.5 17a12 12 0 0 0 24 0z'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.5 3 29 26'%3E%3Cpath d='M6.5 17a12 12 0 0 0 24 0z'/%3E%3C/svg%3E");
-      background:
-        repeating-linear-gradient(45deg, color-mix(in srgb, var(--signal) 62%, transparent) 0 1px, transparent 1px 7px),
-        repeating-linear-gradient(-45deg, color-mix(in srgb, var(--signal) 36%, transparent) 0 1px, transparent 1px 7px),
-        color-mix(in srgb, var(--signal) 9%, var(--white));
-    }
     @media (max-width: 860px) { .f3-map { grid-template-columns: 1fr; } }
   }
-}
-@keyframes f3-drift {
-  from { background-position: 0 0, 0 0, 0 0; }
-  to { background-position: 99px 0, -99px 0, 0 0; }
 }

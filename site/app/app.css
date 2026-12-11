@@ -1,4 +1,4 @@
-/* Tacit app. Builds on ../assets/tokens.css. Light by default, night theme under [data-theme="dark"]. */
+/* Tacit app. Builds on ../assets/tokens.css. Black by default ([data-theme="dark"]), light under [data-theme="light"]. */
 
 :root {
   --field: #F5F6F8;
@@ -10,21 +10,21 @@
   --app-w: 1320px;
 }
 :root[data-theme="dark"] {
-  --paper: #0F1A33;
-  --white: #16234A;
-  --field: #1B2A55;
-  --hover: #1E2E5C;
-  --ind: #2A3B6E;
-  --ink: #EEF1F7;
-  --ink-2: #A9B2C7;
-  --ink-3: #7884A3;
-  --line: #2A3A68;
-  --line-2: #22315E;
-  --tint: #7C90CF;
+  --paper: #0A0C10;
+  --white: #12151C;
+  --field: #171B24;
+  --hover: #1A1F29;
+  --ind: #232936;
+  --ink: #ECEEF3;
+  --ink-2: #A2A9B8;
+  --ink-3: #6E7686;
+  --line: #242935;
+  --line-2: #1B1F29;
+  --tint: #6B7898;
   --ok: #5FC48A;
   --err: #F08A6C;
   --warn: #F7B25C;
-  --scrim: rgba(3, 8, 20, .62);
+  --scrim: rgba(0, 0, 0, .66);
   color-scheme: dark;
 }
 :root[data-theme="dark"] .btn-ink:hover { background: #FFFFFF; }
@@ -380,7 +380,7 @@ dialog.sheet::backdrop { background: var(--scrim); }
 .calc-l .fld input { font-variant-numeric: tabular-nums; background: var(--field); border-color: transparent; }
 .calc-l .fld input:focus { border-color: var(--ink-3); }
 .calc-r { --surface: var(--night); padding: 28px; background: var(--night); color: var(--n-ink); display: grid; align-content: center; gap: 10px; }
-:root[data-theme="dark"] .calc-r { background: #0B1430; }
+:root[data-theme="dark"] .calc-r { background: #0E1118; }
 .calc-k { font-size: var(--t-13); color: var(--n-ink-2); }
 .calc-v { font-size: var(--t-48); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
 .calc-v.dim { font-size: var(--t-21); color: var(--n-ink-2); letter-spacing: -0.02em; font-weight: 500; }

@@ -7,16 +7,14 @@
 <meta name="description" content="Tacit documentation: how to use, verify and build on private finance on Bitcoin, with the zero-knowledge bridge to Ethereum.">
 <meta property="og:title" content="Tacit docs">
 <meta property="og:description" content="Use, verify and build on Tacit. The protocol, the pool, the bridge, the Tacit chain and every deployed address.">
-<meta name="theme-color" content="#F2F3F5">
+<meta name="theme-color" content="#0A0C10">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
-<script>
-  try { if (localStorage.getItem('tacit-docs-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
-</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tacit-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="docs.css">
 </head>
-<body>
+<body class="ascii-bg">
 <a class="skip" href="#article">Skip to the page</a>
 <header class="dnav">
   <div class="dnav-in">
@@ -67,6 +65,7 @@
   </div>
 </div>
 
+<script src="../assets/ascii.js" defer></script>
 <script src="content.js" defer></script>
 <script src="docs.js" defer></script>
 </body>

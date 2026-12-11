@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tacit app</title>
 <meta name="description" content="Shield, swap, send, earn, bridge and borrow with the amounts sealed. One tacit1 ID for Bitcoin and Ethereum.">
-<meta name="theme-color" content="#F2F3F5">
+<meta name="theme-color" content="#0A0C10">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="app.css">
-<script>try{var t=localStorage.getItem('tacit-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tacit-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
-<body>
+<body class="ascii-bg">
 
 <!-- line icons, drawn by .ic (stroke, round caps) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -530,6 +530,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+<script src="../assets/ascii.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

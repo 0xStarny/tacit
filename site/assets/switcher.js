@@ -1,7 +1,7 @@
 /* Proposal switcher: one variant per section, a small control on each section, a global panel.
    Keys: 1 / 2 / 3 switch the section most in view, H hides every control. Picks persist in localStorage and the URL. */
 (() => {
-  const KEY = 'tacit-picks';
+  const KEY = 'tacit-picks-2';
   const HIDE = 'tacit-picks-hidden';
   const sections = [...document.querySelectorAll('.sec[data-section]')];
   if (!sections.length) return;
@@ -38,6 +38,7 @@
   document.head.appendChild(css);
 
   const variantsOf = (s) => [...s.querySelectorAll(':scope > .v')];
+  const def = (s) => +s.dataset.default || 1;
 
   function show(s, n, quiet) {
     const vs = variantsOf(s);
@@ -57,7 +58,7 @@
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {}
     const u = new URL(location.href);
-    sections.forEach((s) => { const n = picks[s.dataset.section]; if (n && n !== 1) u.searchParams.set(s.dataset.section, n); else u.searchParams.delete(s.dataset.section); });
+    sections.forEach((s) => { const n = picks[s.dataset.section]; if (n && n !== def(s)) u.searchParams.set(s.dataset.section, n); else u.searchParams.delete(s.dataset.section); });
     history.replaceState(null, '', u);
   }
 
@@ -96,11 +97,11 @@
   });
   const foot = document.createElement('div');
   foot.className = 'pk-foot';
-  foot.innerHTML = `<button type="button" data-a="copy">Copy link</button><button type="button" data-a="reset">All to 1</button><button type="button" data-a="hide">Hide</button>`;
+  foot.innerHTML = `<button type="button" data-a="copy">Copy link</button><button type="button" data-a="reset">Defaults</button><button type="button" data-a="hide">Hide</button>`;
   foot.addEventListener('click', (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (a === 'copy') { navigator.clipboard?.writeText(location.href); e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy link'), 1200); }
-    if (a === 'reset') sections.forEach((s) => show(s, 1));
+    if (a === 'reset') sections.forEach((s) => show(s, def(s)));
     if (a === 'hide') toggleHide(true);
   });
   panel.appendChild(foot);
@@ -130,6 +131,6 @@
     if (e.key === 'h' || e.key === 'H') toggleHide();
   });
 
-  sections.forEach((s) => show(s, picks[s.dataset.section] || 1, true));
+  sections.forEach((s) => show(s, picks[s.dataset.section] || def(s), true));
   window.TacitPicks = { show: (key, n) => { const s = sections.find((x) => x.dataset.section === key); if (s) show(s, n); } };
 })();

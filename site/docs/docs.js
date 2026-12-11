@@ -30,14 +30,15 @@
   const themeBtn = $('#theme');
   function syncTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
-    themeBtn.textContent = dark ? 'Light' : 'Dark';
+    themeBtn.textContent = dark ? 'Light' : 'Black';
     themeBtn.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0F1A33' : '#F2F3F5');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0A0C10' : '#F2F3F5');
   }
   themeBtn.addEventListener('click', () => {
     const dark = document.documentElement.dataset.theme !== 'dark';
-    if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
-    try { localStorage.setItem('tacit-docs-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('tacit-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('tacit:theme'));
     syncTheme();
   });
   syncTheme();

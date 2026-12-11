@@ -24,12 +24,22 @@
   const cv = sec.querySelector('[data-v="2"] .hc-cv');
   const chains = cv ? makeChains(cv) : null;
 
-  function makeChains(canvas) {
+  function makeChains(view) {
+    // the scene is painted off screen, then printed on the visible canvas as ASCII characters
+    const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
     const C = {
-      block: '#17244A', edge: '#2A3A68', fresh: '#5468A3', rail: '#22305A', seam: '#273459',
-      ink: '#EEF1F7', sig: '#F7931A', path: '#33467A', tx: '#4A5D94', rest: '#7884A3',
+      block: '#1B2130', edge: '#2E3546', fresh: '#7A88AA', rail: '#2A303C', seam: '#30374A',
+      ink: '#ECEEF3', sig: '#F7931A', path: '#3A4254', tx: '#6B7898', rest: '#8A93A6',
     };
+    const css = (n, fb) => getComputedStyle(view).getPropertyValue(n).trim() || fb;
+    function present() {
+      if (window.TacitAscii) {
+        TacitAscii.post(canvas, view, { W, H, dpr, size: W < 640 ? 10 : 12, base: css('--n-ink-2', '#A2A9B8'), ink: css('--n-ink', '#ECEEF3'), sig: css('--signal', '#F7931A') });
+      } else {
+        const v = view.getContext('2d'); v.setTransform(1, 0, 0, 1, 0, 0); v.clearRect(0, 0, view.width, view.height); v.drawImage(canvas, 0, 0);
+      }
+    }
     let W = 0, H = 0, dpr = 1, cx = 0, railY = 0, bx0 = 0, ex0 = 0;
     let B, E;
     let t = 0, last = 0, raf = 0, wanted = false, onScreen = true, ready = false;
@@ -151,7 +161,8 @@
       ctx.globalAlpha = 1;
     }
 
-    function draw() {
+    function draw() { paint(); present(); }
+    function paint() {
       ctx.clearRect(0, 0, W, H);
       // rails
       ctx.strokeStyle = C.rail; ctx.lineWidth = 1;
@@ -198,11 +209,12 @@
     }
 
     function resize() {
-      const r = canvas.getBoundingClientRect();
+      const r = view.getBoundingClientRect();
       if (!r.width) return false;
       dpr = Math.min(2, devicePixelRatio || 1);
       W = r.width; H = r.height;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      view.width = canvas.width; view.height = canvas.height;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sizes();
       return true;
@@ -230,8 +242,9 @@
     }
     function halt() { cancelAnimationFrame(raf); raf = 0; }
 
-    new ResizeObserver(() => { if (!wanted) return; const was = raf; halt(); if (resize()) { if (!ready) prefill(); draw(); } if (was || reduce) run(); }).observe(canvas);
-    new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; onScreen ? run() : halt(); }).observe(canvas);
+    new ResizeObserver(() => { if (!wanted) return; const was = raf; halt(); if (resize()) { if (!ready) prefill(); draw(); } if (was || reduce) run(); }).observe(view);
+    new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; onScreen ? run() : halt(); }).observe(view);
+    document.addEventListener('tacit:theme', () => { if (W) present(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else run(); });
 
     return {
@@ -517,14 +530,4 @@
 })();
 
 /* ---- footer ---- */
-(() => {
-  // Watermark: the tint only drifts while the footer is on screen.
-  const wm = document.querySelector('#footer .f3-mark');
-  if (!wm || !('IntersectionObserver' in window)) return;
-  const set = (on) => wm.querySelectorAll('i').forEach((i) => { i.style.animationPlayState = on ? 'running' : 'paused'; });
-  set(false);
-  new IntersectionObserver((es) => es.forEach((e) => set(e.isIntersecting)), { rootMargin: '80px' }).observe(wm);
-  document.addEventListener('tacit:show', (e) => {
-    if (e.detail.section === 'footer' && e.detail.v !== 3) set(false);
-  });
-})();
+/* Footer: the watermark is drawn by assets/ascii.js (data-ascii="mark"). */

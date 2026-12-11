@@ -1,15 +1,15 @@
 /* Tacit docs. Builds on ../assets/tokens.css. */
 
 html[data-theme="dark"] {
-  --paper: #0F1A33;
-  --white: #17244A;
-  --ink: #EEF1F7;
-  --ink-2: #A9B2C7;
-  --ink-3: #7884A3;
-  --line: #273459;
-  --line-2: #1F2E5A;
-  --tint: #6F84C4;
-  --surface: #0F1A33;
+  --paper: #0A0C10;
+  --white: #12151C;
+  --ink: #ECEEF3;
+  --ink-2: #A2A9B8;
+  --ink-3: #6E7686;
+  --line: #242935;
+  --line-2: #1B1F29;
+  --tint: #6B7898;
+  --surface: #0A0C10;
   color-scheme: dark;
 }
 :root {
@@ -20,7 +20,7 @@ html[data-theme="dark"] {
   --code-ink: #DCE2EF;
   --code-line: #273459;
 }
-html[data-theme="dark"] { --code-bg: #0A1328; --code-line: #22305A; }
+html[data-theme="dark"] { --code-bg: #050608; --code-line: #1D222C; }
 
 body { background: var(--paper); }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 14px; border-radius: var(--r-sm); background: var(--ink); color: var(--paper); }

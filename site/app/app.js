@@ -594,12 +594,13 @@
     const dark = document.documentElement.dataset.theme === 'dark';
     $('use', themeBtn).setAttribute('href', dark ? '#i-sun' : '#i-moon');
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    $('meta[name="theme-color"]').setAttribute('content', dark ? '#0F1A33' : '#F2F3F5');
+    $('meta[name="theme-color"]').setAttribute('content', dark ? '#0A0C10' : '#F2F3F5');
   }
   themeBtn.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('tacit-theme', next); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('tacit:theme'));
     renderTheme();
   });
 

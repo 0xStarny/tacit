@@ -1,3 +1,23 @@
+/* Theme: black by default, light on request, shared by every page under the key tacit-theme. */
+(() => {
+  const root = document.documentElement;
+  if (!root.dataset.theme) root.dataset.theme = 'dark';
+  const sync = () => {
+    const dark = root.dataset.theme !== 'light';
+    document.querySelectorAll('[data-theme-toggle]').forEach((b) => { b.textContent = dark ? 'Light' : 'Black'; b.setAttribute('aria-label', dark ? 'Switch to the light theme' : 'Switch to the black theme'); });
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0A0C10' : '#F2F3F5');
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-theme-toggle]')) return;
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('tacit-theme', root.dataset.theme); } catch (err) {}
+    sync();
+    document.dispatchEvent(new CustomEvent('tacit:theme'));
+    document.dispatchEvent(new CustomEvent('tacit:tone'));
+  });
+  sync();
+})();
+
 /* Nav: takes the tone of what sits under it, a hairline once scrolled, a menu on phones. */
 (() => {
   const nav = document.querySelector('.nav');

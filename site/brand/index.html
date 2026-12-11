@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brand: Tacit</title>
 <meta name="description" content="The Tacit brand: the split disc mark, colour, type, the seal that stands for a private value, token marks and voice.">
-<meta name="theme-color" content="#F2F3F5">
+<meta name="theme-color" content="#0A0C10">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tacit-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/tokens.css">
@@ -24,6 +25,7 @@
       <a href="https://github.com/src-company/tacit" rel="noopener">Source</a>
     </nav>
     <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <button class="nav-theme" type="button" data-theme-toggle>Light</button>
     <a class="btn btn-signal btn-sm" href="../app/">Open app</a>
   </div>
 </header>
@@ -359,6 +361,7 @@
   </div>
 </footer>
 
+<script src="../assets/ascii.js"></script>
 <script src="../assets/site.js"></script>
 <script src="brand.js"></script>
 </body>

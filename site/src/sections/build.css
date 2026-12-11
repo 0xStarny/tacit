@@ -63,6 +63,7 @@
       position: relative; display: flex; flex-direction: column; gap: 14px;
       aspect-ratio: 3 / 4; padding: 9% 10%; overflow: hidden;
       background: var(--white); color: var(--ink); border-radius: 4px;
+      --white: #FFFFFF; --paper: #F2F3F5; --ink: #0D1424; --ink-2: #465066; --ink-3: #7A8296; --line: #D9DCE3; --line-2: #E6E8ED;
       --surface: var(--white); --tint: #4A5D94;
       transform: translateY(0); transition: transform .35s var(--ease);
     }
