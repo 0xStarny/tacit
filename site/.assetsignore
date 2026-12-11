@@ -1,0 +1,8 @@
+.wrangler
+.assetsignore
+wrangler.jsonc
+build.py
+*.md
+src
+docs/build_docs.py
+__pycache__

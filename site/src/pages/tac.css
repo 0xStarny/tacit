@@ -14,9 +14,35 @@
   .tac-lo { bottom: 6px; }
   .tac-x { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-3); pointer-events: none; }
   .tac-facts { padding: 6px 18px 12px; border-top: 1px solid var(--line); }
+
+  /* your TAC, place by place */
+  .tac-tot { margin-left: auto; font: 400 12.5px/1 var(--mono); color: var(--ink-2); }
+  .tac-mine .box-body { padding-top: 8px; }
+
+  /* governance */
   .tac-gp { display: grid; gap: 8px; }
   .tac-gp[hidden] { display: none; }
   .tac-gov .box-body > .rows { padding-bottom: 4px; }
+  .tac-gf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tac-gf .seg.opts { flex-wrap: wrap; }
+  .tac-gp .empty { padding: 18px 12px 10px; }
+  .tac-opts { display: grid; gap: 8px; }
+  .tac-abs-t { font-size: var(--t-13); color: var(--ink-2); }
+  .tac-add { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .tac-add [hidden] { display: none; }
+  .tac-cnt { font: 400 12px/1 var(--mono); color: var(--ink-3); }
+  .tac-ta { resize: vertical; min-height: 84px; font: 400 14px/1.5 var(--sans); }
+
+  /* the limit order */
+  .tac-lim { display: grid; gap: 8px; }
+  .tac-limp { font: 400 18px/1.3 var(--mono); letter-spacing: -0.02em; }
+  .tac-lim .fld-bot { flex-wrap: wrap; row-gap: 6px; }
+  .tac-lim .fld-bot > span:last-child { font: 400 12px/1 var(--mono); color: var(--ink-3); }
+  .tac-act [data-role="vs"][data-z="warn"] { color: var(--risk); }
+
+  /* the bridge: a second recipient on request */
+  .tac-who { display: flex; justify-content: flex-end; margin: -2px 2px 0; }
+
   .tac-ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .tac-ul a { display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; background: var(--field); transition: background-color .15s; }
   .tac-ul a:hover { background: var(--raise); }

@@ -2,47 +2,54 @@
 
 The live app has 8 sections, about 30 tabs and a menu of 11 more pages. Most of them are the same few actions seen
 from different doors ($TAC > Bridge, Bridge > Bitcoin and Ethereum, Bridge > Fast TAC, $TAC > Fast bridge...).
-Here every action lives once, in one box, and every page is one box (or one list).
+Here every action lives once, in one box, and nothing is said twice: a list beside a box only holds what the box
+does not show.
 
 ## Menu
 
-| Menu | Opens | Box tabs, and what sits beside the box |
+| Menu | Opens | What is in it |
 |---|---|---|
-| Trade | `#/trade` | Swap, Shield, Bridge |
-| Portfolio | `#/portfolio` | Send, Request, Claim link; beside it, what you hold and one row of main buttons (Send, Request, Swap, Deposit, Bridge) |
-| Earn | `#/earn` | one box per way; beside it, the four ways side by side with what goes in and what comes back: Stake TAC, Add liquidity, Run a provider, Claim rewards |
-| Borrow | `#/borrow` | Against BTC, Against TAC; beside it, the loan now and after, room before liquidation, the market's terms |
-| TAC | `#/tac` | Buy, Sell, Bridge, Shield; beside it, price and chart, governance (Proposals, Delegate, Propose), what TAC is for |
-| More | Etch, Addresses, Build, Assets, Docs, Brand, Source |
+| Portfolio | `#/portfolio` | a wallet: the total and how much of it is private, six buttons (Send, Receive, Swap, Bridge, Deposit, Link) that open their box over the page, and four tabs: Assets (one line per asset with its live price; a line opens the asset's own sheet), Positions, Activity, Rewards (Points, Airdrop). Beside it: what waits on you, your ID |
+| Swap | `#/swap` | one box |
+| Shield | `#/shield` | one box: make private or take out, into the private pool, the Tacit chain or the pay pool |
+| Bridge | `#/bridge` | one box: Bridge, Your bridges, Bitcoin notes, Providers. The Bridge tab covers every route: BTC and ETH swap through a provider, TAC standard or fast, tETH standard or fast back, cBTC, cUSD, USDT, any token on Ethereum |
+| DeFi | `#/defi`, `#/borrow` | Liquidity providing (Farms, Borrow markets, Swap fees, Bridge liquidity), TAC staking (Stake TAC), Borrowing (Against BTC, Against TAC). Liquidity and staking share one page: every way, grouped, with live rates, and one box to act |
+| More | | Yours: TAC (price, trading, votes), Assets, Tacit chain, Pay pool. Make: Etch, Shop, FACE. Help build: Prove, Tasks, Praxis, Govern, Crowd. Learn: Docs, Help, Brand, Source |
+
+The Portfolio's six boxes are the same boxes as the Swap, Shield and Bridge pages: the box moves into the pop-up and
+back, so there is one of each. Their addresses (`#/portfolio/send`, `#/portfolio/bridge?a=tac`...) open the pop-up
+directly.
 
 ## Where each live page went
 
 | tacit.finance | Here |
 |---|---|
 | Portfolio | Portfolio |
-| $TAC > Price | TAC |
-| $TAC > Shield, Tacit chain | TAC > Shield, or Trade > Shield |
-| $TAC > Stake, DeFi > Stake | Earn > Stake TAC |
-| $TAC > Bridge, Bridge > Overview, Bridge > Bitcoin and Ethereum | TAC > Bridge, or Trade > Bridge |
-| $TAC > Fast bridge, Bridge > Fast TAC | TAC > Bridge, speed Fast |
-| $TAC > Manage, Bridge > Bitcoin notes | Trade > Bridge, "Your Bitcoin notes" |
-| $TAC > Vote, Govern | TAC > Governance |
-| DeFi > Swap | Trade > Swap |
-| Bridge > BTC and ETH swap | Trade > Swap (BTC to ETH picks the provider route) |
-| DeFi > Farm | Earn > Add liquidity |
-| Bridge > Providers | Earn > Run a provider |
-| Pay > Send, Pay pool | Portfolio > Send |
-| Pay > Request | Portfolio > Request |
-| Pay > Claim links | Portfolio > Claim link |
-| Borrow > Against BTC / Against TAC | Borrow |
-| Rewards | Earn > Claim rewards |
+| $TAC > Price | More > TAC |
+| $TAC > Shield, Tacit chain | Shield, into the Tacit chain |
+| $TAC > Stake, DeFi > Stake | DeFi > Stake TAC |
+| $TAC > Bridge, Bridge > Overview, Bridge > Bitcoin and Ethereum | Bridge, or Portfolio > Bridge |
+| $TAC > Fast bridge, Bridge > Fast TAC | Bridge, speed Fast |
+| $TAC > Manage, Bridge > Bitcoin notes | Bridge > Bitcoin notes |
+| Bridge > BTC and ETH swap | Bridge, with BTC or ETH picked |
+| Bridge > Providers | Bridge > Providers, and DeFi > Bridge liquidity to run one |
+| $TAC > Vote, Govern | More > Govern |
+| DeFi > Swap | Swap, or Portfolio > Swap |
+| DeFi > Farm | DeFi > Farms, Borrow markets, Swap fees |
+| Pay > Send, Pay pool | Portfolio > Send, Shield into the pay pool |
+| Pay > Request | Portfolio > Receive |
+| Pay > Claim links | Portfolio > Link |
+| Borrow > Against BTC / Against TAC | DeFi > Borrowing |
+| Rewards | Portfolio > Rewards |
 | Assets | More > Assets |
 | Etch | More > Etch |
-| Shop, FACE | More > Addresses |
-| Prove, Tasks, Praxis, Crowd | More > Build |
-| Q-Day | Account menu > Quantum-safe key |
+| Shop, FACE | More > Shop, More > FACE |
+| Prove, Tasks, Praxis, Crowd | More > Help build |
+| Help | More > Help |
+| Q-Day | Portfolio > Your ID > Quantum-safe key, and the account menu |
 
-Old addresses (`#/tac/price`, `#/defi/swap`, `#/pay/send`, `#/vote`, `#/chains/fast`...) redirect to their new place.
+Old addresses (`#/trade/swap`, `#/earn/farm`, `#/tac/price`, `#/defi/swap`, `#/pay/send`, `#/vote`, `#/chains/fast`...)
+redirect to their new place, with their options kept.
 
 ## Borrow, read as a CDP
 
@@ -54,8 +61,11 @@ for cUSD; 350%, 400% and 200% for TAC vaults, 1% fee once) and live public price
 
 ## Rules for every page
 
-- One action box per page, 2 to 4 tabs in its head. What helps decide sits in boxes beside it, never inside it.
+- One action box per page, at most 4 tabs in its head, none that repeats the menu. What helps decide sits beside it, never inside it, and is never
+  a copy of what the box already shows.
 - Labels of one or two words. At most one short line under the main button.
 - Every explanation goes in a `?` bubble next to the label it explains.
 - No figure that is not live or fixed by the code. Prices come from public market data (CoinGecko, DexScreener,
-  GeckoTerminal); what only tacit.finance can read (APYs, proposals, balances) shows "Live on tacit.finance".
+  GeckoTerminal, mempool.space for the Bitcoin fee rate); farm rates come from tacit.finance's public API, worked out
+  the way tacit.finance does; what only tacit.finance can read (balances, proposals, staking APY) shows
+  "Live on tacit.finance".

@@ -10,50 +10,36 @@
 
   /* ---------------- the map of the app ---------------- */
   const MENU = [
-    { key: 'trade', label: 'Trade', href: '#/trade', art: 'defi', items: [
-      ['#/trade/swap', 'Swap', 'Any asset, on either chain', 'defi'],
-      ['#/trade/shield', 'Shield', 'Make tokens private, or take them out', 'lock'],
-      ['#/trade/bridge', 'Bridge', 'Bitcoin and Ethereum, both ways', 'bridge'],
-    ] },
-    { key: 'portfolio', label: 'Portfolio', href: '#/portfolio', art: 'portfolio', items: [
-      ['#/portfolio', 'Overview', 'What you hold, on both chains', 'portfolio'],
-      ['#/portfolio/send', 'Send', 'To an ID, a name or an address', 'payments'],
-      ['#/portfolio/request', 'Request', 'A link or a code to pay you', 'paper'],
-      ['#/portfolio/link', 'Claim link', 'Leave TAC for anyone', 'rewards'],
-    ] },
-    { key: 'earn', label: 'Earn', href: '#/earn', art: 'farm', items: [
-      ['#/earn/stake', 'Stake TAC', 'A share of every fee on the network', 'chain'],
-      ['#/earn/farm', 'Add liquidity', 'Put ETH in a pool, earn TAC', 'farm'],
-      ['#/earn/provide', 'Run a provider', 'Pay out fast bridges and swaps for a fee', 'nodes'],
-      ['#/earn/rewards', 'Claim rewards', 'The airdrop and daily points', 'rewards'],
-    ] },
-    { key: 'borrow', label: 'Borrow', href: '#/borrow', art: 'borrow', items: [
-      ['#/borrow/btc', 'Against BTC', 'Lock BTC at your own address, borrow private dollars', 'lock'],
-      ['#/borrow/tac', 'Against TAC', 'Borrow TACD or TACE, no interest', 'borrow'],
-    ] },
-    { key: 'tac', label: 'TAC', href: '#/tac', art: 'tac', items: [
-      ['#/tac/buy', 'Buy and sell', 'Every venue, best price first', 'tac'],
-      ['#/tac/bridge', 'Bridge TAC', 'Bitcoin and Ethereum, fast or standard', 'bridge'],
-      ['#/tac/shield', 'Shield TAC', 'Onto the Tacit chain, or back out', 'lock'],
-      ['#/tac/vote', 'Vote', 'Proposals, delegation, new votes', 'govern'],
+    { key: 'portfolio', label: 'Portfolio', href: '#/portfolio', art: 'portfolio' },
+    { key: 'swap', label: 'Swap', href: '#/swap', art: 'defi' },
+    { key: 'shield', label: 'Shield', href: '#/shield', art: 'lock' },
+    { key: 'bridge', label: 'Bridge', href: '#/bridge', art: 'bridge' },
+    { key: 'defi', label: 'DeFi', href: '#/defi', art: 'farm', pages: ['defi', 'borrow'], groups: [
+      ['Liquidity providing', [['#/defi/farm', 'Farms', 'Six farms that pay TAC every second', 'farm'], ['#/defi/market', 'Borrow markets', 'Liquidity for TACE and TACD', 'borrow'], ['#/defi/lp', 'Swap fees', 'A private pool of any token', 'defi'], ['#/defi/provide', 'Bridge liquidity', 'Pay bridges and swaps first, for a fee', 'nodes']]],
+      ['TAC staking', [['#/defi/stake', 'Stake TAC', 'A share of every fee on the Tacit chain', 'chain']]],
+      ['Borrowing', [['#/borrow/btc', 'Against BTC', 'Lock BTC at your own address, borrow cUSD', 'lock'], ['#/borrow/tac', 'Against TAC', 'Borrow TACD or TACE, no interest', 'borrow']]],
     ] },
     { key: 'more', label: 'More', href: null, art: 'more', groups: [
-      ['Use', [['#/etch', 'Etch', 'Make a token', 'etch'], ['#/addresses', 'Addresses', 'Zero addresses and FACE', 'shop'], ['#/build', 'Build', 'Prove, tasks, ceremony, crowd', 'prove']]],
-      ['Learn', [['#/assets', 'Assets', 'Every Tacit asset', 'assets'], ['docs/', 'Docs', 'How Tacit works', 'paper'], ['brand/', 'Brand', 'Logo, colours, type', 'tac'], ['https://github.com/src-company/tacit', 'Source', 'Open source, MIT', 'build']]],
+      ['Yours', [['#/tac', 'TAC', 'Price, trading, bridge and votes', 'tac'], ['#/assets', 'Assets', 'Every Tacit asset, and where it lives', 'assets'], ['#/tac/shield', 'Tacit chain', 'Private TAC, sends for about a cent', 'chain'], ['#/shield?into=pay', 'Pay pool', 'ETH ready to pay anyone privately', 'payments']]],
+      ['Make', [['#/etch', 'Etch', 'Make a token on Bitcoin or Ethereum', 'etch'], ['#/addresses/shop', 'Shop', 'Zero addresses and NFTs', 'shop'], ['#/addresses/face', 'FACE', 'The FACE sale', 'face']]],
+      ['Help build', [['#/build/prove', 'Prove', 'Prove, relay, advance Bitcoin', 'prove'], ['#/build/tasks', 'Tasks', 'Jobs that repay their fees', 'tasks'], ['#/build/praxis', 'Praxis', 'The key ceremony', 'praxis'], ['#/tac/vote', 'Govern', 'Proposals and votes', 'govern'], ['#/build/crowd', 'Crowd', 'Everyone who helps', 'crowd']]],
+      ['Learn', [['docs/', 'Docs', 'How Tacit works', 'paper'], ['#/help', 'Help', 'Ask a question', 'paper'], ['brand/', 'Brand', 'Logo, colours, type', 'tac'], ['https://github.com/src-company/tacit', 'Source', 'Open source, MIT', 'build']]],
     ] },
   ];
   /* the live app's addresses, and this app's earlier ones, sent to their new place */
   const ALIAS = {
-    'defi': '#/trade/swap', 'defi/swap': '#/trade/swap', 'defi/farm': '#/earn/farm', 'defi/stake': '#/earn/stake',
-    'tac/price': '#/tac', 'tac/stake': '#/earn/stake', 'tac/fast': '#/tac/bridge?speed=fast', 'tac/notes': '#/trade/bridge?notes=1',
-    'pay': '#/portfolio/send', 'pay/send': '#/portfolio/send', 'pay/request': '#/portfolio/request', 'pay/link': '#/portfolio/link',
-    'payments': '#/portfolio/send', 'payments/send': '#/portfolio/send', 'payments/request': '#/portfolio/request', 'payments/links': '#/portfolio/link',
-    'chains': '#/trade/bridge', 'chains/overview': '#/trade/bridge', 'chains/bridge': '#/trade/bridge', 'chains/btc': '#/trade/swap?from=btc&to=eth',
-    'chains/notes': '#/trade/bridge?notes=1', 'chains/fast': '#/tac/bridge?speed=fast', 'chains/providers': '#/earn/provide',
+    'trade': '#/swap', 'trade/swap': '#/swap', 'trade/shield': '#/shield', 'trade/bridge': '#/bridge',
+    'defi/swap': '#/swap', 'earn/rewards': '#/portfolio/rewards', 'rewards': '#/portfolio/rewards',
+    'tac/price': '#/tac', 'tac/stake': '#/defi/stake', 'tac/fast': '#/bridge?a=tac&speed=fast', 'tac/notes': '#/bridge/notes',
+    'pay': '#/portfolio/send', 'pay/send': '#/portfolio/send', 'pay/request': '#/portfolio/receive', 'pay/link': '#/portfolio/link', 'portfolio/request': '#/portfolio/receive',
+    'payments': '#/portfolio/send', 'payments/send': '#/portfolio/send', 'payments/request': '#/portfolio/receive', 'payments/links': '#/portfolio/link',
+    'chains': '#/bridge', 'chains/overview': '#/bridge', 'chains/bridge': '#/bridge', 'chains/btc': '#/bridge?a=btc', 'chains/move': '#/shield',
+    'chains/notes': '#/bridge/notes', 'chains/fast': '#/bridge?a=tac&speed=fast', 'chains/providers': '#/bridge/providers', 'fast': '#/bridge?a=tac&speed=fast', 'btc': '#/bridge?a=btc', 'providers': '#/bridge/providers',
     'chain': '#/tac/shield', 'pool': '#/portfolio/send', 'govern': '#/tac/vote', 'vote': '#/tac/vote', 'vote/open': '#/tac/vote', 'vote/new': '#/tac/propose', 'vote/delegate': '#/tac/delegate',
-    'rewards': '#/earn/rewards', 'shop': '#/addresses/shop', 'face': '#/addresses/face',
-    'prove': '#/build/prove', 'tasks': '#/build/tasks', 'praxis': '#/build/ceremony', 'crowd': '#/build/crowd', 'quantum': '#/portfolio?quantum=1', 'menu': '#/trade',
+    'shop': '#/addresses/shop', 'face': '#/addresses/face', 'farm': '#/defi/farm', 'stake': '#/defi/stake', 'lend': '#/borrow',
+    'prove': '#/build/prove', 'tasks': '#/build/tasks', 'praxis': '#/build/praxis', 'relay': '#/build/relay', 'stats': '#/assets', 'crowd': '#/build/crowd', 'quantum': '#/portfolio?quantum=1', 'menu': '#/portfolio',
   };
+  const RENAMED = { earn: 'defi' };
 
   /* 24x24 line drawings for the menu art, drawn as ASCII (shapes after the app's own glyphs) */
   const G = {
@@ -84,7 +70,10 @@
     prove: [['r', 7, 7, 10, 10], ['p', 'M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4']],
     paper: [['p', 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'], ['p', 'M14 3v5h5'], ['p', 'M9 13h6M9 17h4']],
     lock: [['r', 5, 11, 14, 9], ['p', 'M8 11V8a4 4 0 0 1 8 0v3']],
+    receive: [['r', 4, 4, 6, 6], ['r', 14, 4, 6, 6], ['r', 4, 14, 6, 6], ['p', 'M14 14h2.5v2.5M20 14v6h-6M17 18.5V20']],
+    link: [['p', 'M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1 1'], ['p', 'M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1-1']],
   };
+  const svgOf = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true">${(G[key] || G.tac).map(([k, a, b, c, d]) => (k === 'p' ? `<path d="${a}"/>` : k === 'c' ? `<circle cx="${a}" cy="${b}" r="${c}"/>` : k === 'e' ? `<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}"/>` : `<rect x="${a}" y="${b}" width="${c}" height="${d}" rx="1"/>`)).join('')}</svg>`;
   const LOGO = '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>';
 
   function drawGlyph(canvas, key, accent, size) {
@@ -110,7 +99,7 @@
   }
 
   /* ---------------- assets ---------------- */
-  const A = (sym, name, icon, line) => ({ sym, name, icon: 'assets/tokens/' + icon + '.svg', line });
+  const A = (sym, name, icon, line) => ({ sym, name, icon: 'assets/tokens/' + icon + (icon.includes('.') ? '' : '.svg'), line });
   const ASSETS = {
     tac: A('TAC', 'TAC', 'tac', 'Private money born on Bitcoin'),
     teth: A('tETH', 'tETH', 'teth', 'ETH made private, 1:1'),
@@ -122,6 +111,7 @@
     eth: A('ETH', 'Ether', 'eth', 'On Ethereum'),
     usdt: A('USDT', 'Tether', 'usdt', 'Dollars'),
     usdc: A('USDC', 'USD Coin', 'usdc', 'Dollars'),
+    spx: A('SPX', 'SPX6900', 'spx.webp', 'Shield, farm or bridge it'),
   };
   const icon = (id, size = 24) => `<img class="tk" src="${(ASSETS[id] || ASSETS.tac).icon}" width="${size}" height="${size}" alt="">`;
 
@@ -131,17 +121,19 @@
   /* ---------------- prices: public market prices, read once, for the ≈ $ lines and the loan maths ---------------- */
   /* tacit.finance prices with its own oracles; here they come from CoinGecko (BTC, ETH, wstETH) and DexScreener (TAC). */
   const TAC_ERC20 = '0xA1313eb9f3A445606D9583bcAc3ebeB56a858279';
-  const PRICE_OF = { tac: 'tac', eth: 'eth', teth: 'eth', tace: 'eth', btc: 'btc', cbtc: 'btc', cusd: 'usd', tacd: 'usd', usdc: 'usd', usdt: 'usd', wsteth: 'wsteth' };
+  const PRICE_OF = { tac: 'tac', eth: 'eth', teth: 'eth', tace: 'eth', btc: 'btc', cbtc: 'btc', cusd: 'usd', tacd: 'usd', usdc: 'usd', usdt: 'usd', wsteth: 'wsteth', spx: 'spx' };
   let PX = null, pxWait = null;
   const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   function prices() {
     if (pxWait) return pxWait;
     pxWait = Promise.all([
-      getJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,wrapped-steth&vs_currencies=usd'),
+      getJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,wrapped-steth,spx6900&vs_currencies=usd'),
       getJson('https://api.dexscreener.com/latest/dex/tokens/' + TAC_ERC20),
-    ]).then(([cg, ds]) => {
+      getJson('https://mempool.space/api/v1/fees/recommended'),
+    ]).then(([cg, ds, fee]) => {
       const p = { usd: 1 };
-      if (cg) { p.btc = cg.bitcoin?.usd; p.eth = cg.ethereum?.usd; p.wsteth = cg['wrapped-steth']?.usd; }
+      if (cg) { p.btc = cg.bitcoin?.usd; p.eth = cg.ethereum?.usd; p.wsteth = cg['wrapped-steth']?.usd; p.spx = cg.spx6900?.usd; }
+      if (Number(fee?.fastestFee) > 0) p.satvb = Number(fee.fastestFee);   /* the Bitcoin fee rate tacit.finance reads for its bridge fees */
       const pairs = (ds?.pairs || []).filter((x) => x.baseToken?.address?.toLowerCase() === TAC_ERC20.toLowerCase() && +x.priceUsd > 0)
         .sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
       if (pairs[0]) { p.tac = +pairs[0].priceUsd; p.tacPair = pairs[0]; p.tacPairs = pairs; }
@@ -294,7 +286,8 @@
     wallet: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.2h9.6a1.4 1.4 0 0 1 1.4 1.4v6.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4V3.6a1.4 1.4 0 0 1 1.4-1.4h7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="9" r=".95" fill="currentColor"/></svg>',
     private: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
   };
-  const srcIcon = (where) => (/private|pool|tacit chain|vault|farm/i.test(where || '') ? SRC_ICON.private : SRC_ICON.wallet);
+  const PRIV = /private|tacit chain|\bpool\b/i;
+  const srcIcon = (where) => (PRIV.test(where || '') ? SRC_ICON.private : SRC_ICON.wallet);
   function assetBtn(btn, id) {
     const a = ASSETS[id] || ASSETS.tac;
     btn.dataset.asset = id;
@@ -304,29 +297,117 @@
     const s = $('.src[data-auto]', f);
     if (s) s.innerHTML = btn.dataset.chain ? srcIcon(btn.dataset.chain) + `<span>${esc(btn.dataset.chain)}</span>` : '';
     usdLine(f);
+    side(f);
     if (f.hasAttribute('data-stamp')) requestAnimationFrame(() => stamp(f));
   }
-  /* the mark of what a field holds, struck across it in glyphs, as on tacit.finance's "To" side */
+  /* ---------------- each side of a move, as tacit.finance draws it (dapp/swap/card.css, dapp/glyphs.js) ----------------
+     A breath of the asset's colour behind its coin (--tone); a private side wears a dashed outline and a glyph texture (--cipher);
+     the side a move goes into has its asset's mark struck across it in glyphs, its colour kept. Their glyph ramp, less its dots. */
+  const TONE = { eth: '#627EEA', teth: '#627EEA', tace: '#627EEA', btc: '#F7931A', cbtc: '#F7931A', tac: '#F7931A', usdc: '#2775CA', usdt: '#26A17B', cusd: '#26A17B', tacd: '#26A17B' };
+  const GRAMP = "'-+/\\|!*=%#&$@", GLIGHT = "'-+/\\|";
+  const GART = { w: 4, h: 7, levels: 8, floor: 0.22, cutoff: 0.07, grey: 12 };
+  const GMONO = '"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace';
+  const inkRgb = () => {
+    const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--ink').trim());
+    return m ? m.slice(1).map((h) => parseInt(h, 16)).join(',') : '228,228,225';
+  };
+  function side(f) {
+    const id = $('[data-asset]', f)?.dataset.asset;
+    f.style.setProperty('--tone', TONE[id] || 'transparent');
+    const where = ($$('.src', f).find((x) => !x.hidden && x.textContent.trim())?.textContent || '').trim();
+    f.classList.toggle('priv', PRIV.test(where));
+  }
+  /* the mark as paint: a coloured disc with a pale figure has the disc dimmed by its saturation, so the figure is what reads */
+  const gspan = (d, i) => { const hi = Math.max(d[i], d[i + 1], d[i + 2]), lo = Math.min(d[i], d[i + 1], d[i + 2]); return { hi, lo, sat: hi ? (hi - lo) / hi : 0 }; };
+  const paints = new Map();
+  const paintOf = (src) => paints.get(src) || paints.set(src, new Promise((done) => {
+    const img = new Image(), n = 192;
+    img.onload = () => {
+      const c = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(img, 0, 0, n, n);
+      const px = x.getImageData(0, 0, n, n), d = px.data;
+      let strong = 0, pale = 0, all = 0;
+      for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 128) continue; all++; const p = gspan(d, i); if (p.hi > 90 && p.sat > 0.45) strong++; else if (p.hi > 200) pale++; }
+      const whiteDisc = pale / Math.max(1, all) > 0.45, colourDisc = !whiteDisc && strong / Math.max(1, all) > 0.3;
+      if (whiteDisc || colourDisc) for (let i = 0; i < d.length; i += 4) {
+        const p = gspan(d, i);
+        if (whiteDisc) { const sa = Math.min(1, p.sat * 1.25), pure = p.lo * 0.85 * sa, top = p.hi - pure, k = top > 0 ? ((0.52 + 0.48 * sa) * 255) / top : 0; d[i] = (d[i] - pure) * k; d[i + 1] = (d[i + 1] - pure) * k; d[i + 2] = (d[i + 2] - pure) * k; }
+        else { const k = Math.max(0.36, 1 - 0.78 * p.sat); d[i] *= k; d[i + 1] *= k; d[i + 2] *= k; }
+      }
+      x.putImageData(px, 0, 0);
+      done(c);
+    };
+    img.onerror = () => done(null);
+    img.src = src;
+  })).get(src);
+  /* the stamp: right of centre, turned about 22 degrees, a quarter taller than the side, so its disc runs off the edge */
   function stamp(f) {
-    if (!window.TacitAscii) return;
     const id = $('[data-asset]', f)?.dataset.asset, a = ASSETS[id];
     const W = f.offsetWidth, H = f.offsetHeight;
     if (!a || !W || !H) return;
     let cv = $('.fld-stamp', f);
-    if (!cv) { cv = document.createElement('canvas'); cv.className = 'fld-stamp'; cv.setAttribute('aria-hidden', 'true'); f.prepend(cv); }
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    const img = new Image();
-    img.onload = () => {
-      if ($('[data-asset]', f)?.dataset.asset !== id) return;
-      const src = document.createElement('canvas'); src.width = W; src.height = H;
-      const x = src.getContext('2d'), s = Math.min(H * 1.2, 210);
-      x.drawImage(img, W * 0.56 - s / 2, (H - s) / 2, s, s);
-      const css = getComputedStyle(f);
-      TacitAscii.post(src, cv, { W, H, dpr, size: 7, base: css.getPropertyValue('--ink-2').trim() || '#9A9BA1', ink: css.getPropertyValue('--ink').trim() || '#E4E4E1', sig: css.getPropertyValue('--signal').trim() || '#F7931A' });
-    };
-    img.src = a.icon;
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.className = 'fld-stamp'; cv.setAttribute('aria-hidden', 'true'); f.prepend(cv);
+      new ResizeObserver(() => { if (f.offsetWidth && cv.dataset.w !== String(f.offsetWidth)) stamp(f); }).observe(f);
+    }
+    cv.dataset.w = String(W);
+    paintOf(a.icon).then((paint) => {
+      if (!paint || $('[data-asset]', f)?.dataset.asset !== id) return;
+      const dpr = Math.min(2, devicePixelRatio || 1), cols = Math.floor(W / GART.w), rows = Math.floor(H / GART.h);
+      cv.width = W * dpr; cv.height = H * dpr;
+      const small = Object.assign(document.createElement('canvas'), { width: cols, height: rows }), sx = small.getContext('2d', { willReadFrequently: true });
+      sx.fillStyle = '#000'; sx.fillRect(0, 0, cols, rows);
+      sx.scale(cols / W, rows / H);
+      const d = Math.min(Math.max(H * 1.275, 133), W * 0.6);
+      sx.translate(W * 0.66, H * 0.5); sx.rotate(0.38); sx.drawImage(paint, -d / 2, -d / 2, d, d);
+      const px = sx.getImageData(0, 0, cols, rows).data, padX = (W - cols * GART.w) / 2, padY = (H - rows * GART.h) / 2, rgb = inkRgb(), inks = new Map();
+      const inkOf = (c) => inks.get(c) || inks.set(c, Array.from({ length: GART.levels }, (_, i) => `rgba(${c},${(GART.floor + ((1 - GART.floor) * (i + 1)) / GART.levels).toFixed(2)})`)).get(c);
+      const cells = [];
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = (r * cols + c) * 4, R = px[i], G = px[i + 1], B = px[i + 2], peak = Math.max(R, G, B), light = peak / 255;
+        if (light < GART.cutoff) continue;
+        const base = Math.min(GRAMP.length - 1, Math.floor(light * GRAMP.length));
+        const hue = peak - Math.min(R, G, B) < Math.max(GART.grey, peak * 0.12) ? rgb : [R, G, B].map((v) => Math.round((v / peak) * 255)).join(',');
+        cells.push({ x: padX + c * GART.w + GART.w / 2, y: padY + r * GART.h + GART.h / 2, style: inkOf(hue)[Math.min(GART.levels - 1, Math.floor(light * GART.levels))], base, at: base });
+      }
+      const ctx = cv.getContext('2d');
+      const draw = () => {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        ctx.font = `7px ${GMONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const c of cells) { ctx.fillStyle = c.style; ctx.fillText(GRAMP[c.at], c.x, c.y); }
+      };
+      draw();
+      clearInterval(cv._t);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) cv._t = setInterval(() => {
+        if (document.hidden || !cv.getClientRects().length || !cells.length) return;
+        for (let n = Math.ceil(cells.length * 0.025); n > 0; n--) { const c = cells[(Math.random() * cells.length) | 0]; c.at = Math.max(0, Math.min(GRAMP.length - 1, c.base + ((Math.random() * 3) | 0) - 1)); }
+        draw();
+      }, 150);
+    });
   }
+  /* the cipher: a seamless tile of light glyphs, 20 by 7, laid under every private side; a few glyphs move while one is on screen */
+  let cipherT = 0;
+  function cipher() {
+    const T = { w: 11, h: 18, cols: 20, rows: 7 }, c = Object.assign(document.createElement('canvas'), { width: T.w * T.cols * 2, height: T.h * T.rows * 2 }), ctx = c.getContext('2d');
+    const at = Array.from({ length: T.cols * T.rows }, () => (Math.random() * GLIGHT.length) | 0);
+    const draw = () => {
+      const rgb = inkRgb(), strong = document.documentElement.dataset.theme === 'light' ? 0.14 : 0.11;
+      ctx.setTransform(2, 0, 0, 2, 0, 0); ctx.clearRect(0, 0, c.width, c.height);
+      ctx.font = `11px ${GMONO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = `rgba(${rgb},${strong})`;
+      at.forEach((g, i) => ctx.fillText(GLIGHT[g], (i % T.cols) * T.w + T.w / 2, Math.floor(i / T.cols) * T.h + T.h / 2));
+      const url = c.toDataURL(), img = new Image();
+      img.onload = () => document.documentElement.style.setProperty('--cipher', `url(${url})`);
+      img.src = url;
+    };
+    draw();
+    clearInterval(cipherT);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) cipherT = setInterval(() => {
+      if (document.hidden || !$$('.fld.priv').some((x) => x.getClientRects().length)) return;
+      for (let n = 4; n > 0; n--) { const i = (Math.random() * at.length) | 0; at[i] = Math.max(0, Math.min(GLIGHT.length - 1, at[i] + (Math.random() < 0.5 ? -1 : 1))); }
+      draw();
+    }, 700);
+  }
+  document.addEventListener('tacit:theme', () => { cipher(); $$('.fld[data-stamp]').forEach(stamp); });
   /* the main button waits for an amount: grey "Enter an amount" until the box's first amount is above 0 */
   function goState(go) {
     const scope = go.closest('[data-view]') || go.closest('.box');
@@ -357,7 +438,7 @@
     $$('.fld', tix).filter(shown).forEach((f) => {
       const lab = $('.fld-l', f)?.textContent.trim();
       if (!lab) return;
-      const amt = $('.fld-amt', f), a = $('[data-asset]', f)?.dataset.asset, to = $('.fld-to', f), tx = $('.fld-txt', f), src = $('.src', f);
+      const amt = $('.fld-amt', f), a = $('[data-asset]', f)?.dataset.asset, to = $('.fld-to', f), tx = $('.fld-txt', f), src = $$('.src', f).find(shown);
       if (amt && a) {
         const v = amt.value ?? amt.textContent;
         rows.push([lab, `<span class="num">${esc(v || (/\d/.test(amt.placeholder || '') ? '0' : amt.placeholder || '0'))}</span> ${esc(ASSETS[a]?.sym || a)}`]);
@@ -493,6 +574,7 @@
     btn.dataset.value = v;
     const lab = btn.querySelector('.rp-v') || btn;
     lab.innerHTML = (btn.classList.contains('src') ? (['wallet', 'bitcoin', 'other'].includes(v) ? SRC_ICON.wallet : SRC_ICON.private) : c[3] ? icon(c[3], 20) : '') + `<span>${esc(c[1])}</span>`;
+    if (btn.classList.contains('src') && btn.closest('.fld')) side(btn.closest('.fld'));
     btn.dispatchEvent(new CustomEvent('tacit:choose', { bubbles: true, detail: { value: v, name: c[1] } }));
   }
 
@@ -501,12 +583,12 @@
   const all = [];
   MENU.forEach((m) => {
     if (m.items) m.items.forEach((i) => all.push({ sec: m.key, href: i[0], name: i[1], line: i[2], art: i[3] }));
-    if (m.groups) m.groups.forEach(([, l]) => l.forEach((i) => all.push({ sec: 'more', href: i[0], name: i[1], line: i[2], art: i[3] })));
+    if (m.groups) m.groups.forEach(([, l]) => l.forEach((i) => all.push({ sec: m.key, href: i[0], name: i[1], line: i[2], art: i[3] })));
   });
   const ext = (h) => !h.startsWith('#');
   function item(i) { return `<a class="mm-i" href="${i[0]}" data-art="${i[3]}"${/^https?:/.test(i[0]) ? ' rel="noopener"' : ''}><b>${esc(i[1])}</b><span>${esc(i[2])}</span></a>`; }
   if (links) {
-    links.innerHTML = MENU.map((m) => m.href && !m.items ? `<a class="nl" href="${m.href}" data-sec="${m.key}">${esc(m.label)}</a>`
+    links.innerHTML = MENU.map((m) => m.href && !m.items && !m.groups ? `<a class="nl" href="${m.href}" data-sec="${m.key}">${esc(m.label)}</a>`
       : `<a class="nl" ${m.href ? `href="${m.href}"` : 'href="#" role="button"'} data-sec="${m.key}" data-menu="${m.key}" aria-haspopup="true" aria-expanded="false">${esc(m.label)}</a>`).join('');
   }
   let openKey = null, closeT = 0;
@@ -516,7 +598,7 @@
     if (!m || !mm) return;
     if (openKey !== key) {
       const list = m.items ? `<div class="mm-list">${m.items.map(item).join('')}</div>`
-        : `<div class="mm-cols">${m.groups.map(([g, l]) => `<div class="mm-col"><p class="mm-g">${esc(g)}</p>${l.map(item).join('')}</div>`).join('')}</div>`;
+        : `<div class="mm-cols" style="--cols:${m.groups.length}">${m.groups.map(([g, l]) => `<div class="mm-col"><p class="mm-g">${esc(g)}</p>${l.map(item).join('')}</div>`).join('')}</div>`;
       mm.innerHTML = `<div class="mm-in${m.groups ? ' mm-wide' : ''}">${list}<div class="mm-art" aria-hidden="true"><canvas></canvas></div></div>`;
       mm.hidden = false;
       const cv = $('canvas', mm);
@@ -563,7 +645,7 @@
   if (sheet) {
     sheet.innerHTML = `<div class="ns-in">${MENU.map((m) => {
       const its = m.items || (m.groups ? m.groups.flatMap(([, l]) => l) : null);
-      return `<div class="ns-sec"><a class="ns-h" href="${m.href || '#/assets'}">${esc(m.label)}</a>${its ? `<div class="ns-items">${its.map((i) => `<a href="${i[0]}">${esc(i[1])}</a>`).join('')}</div>` : ''}</div>`;
+      return `<div class="ns-sec"><a class="ns-h" href="${m.href || its?.[0]?.[0] || '#/assets'}">${esc(m.label)}</a>${its ? `<div class="ns-items">${its.map((i) => `<a href="${i[0]}">${esc(i[1])}</a>`).join('')}</div>` : ''}</div>`;
     }).join('')}</div>`;
     sheet.addEventListener('click', (e) => { if (e.target.closest('a')) closeSheet(); });
     menuBtn?.addEventListener('click', () => {
@@ -602,27 +684,33 @@
       return;
     }
     const al = ALIAS[r.parts.slice(0, 2).join('/')] || ALIAS[r.parts[0]];
-    if (al && !(r.parts.length === 1 && $(`.page[data-page="${CSS.escape(r.parts[0])}"]`, pages))) { location.replace(al); return; }
+    const qs = r.q.toString();
+    if (al && !(r.parts.length === 1 && $(`.page[data-page="${CSS.escape(r.parts[0])}"]`, pages))) { location.replace(al + (qs ? (al.includes('?') ? '&' : '?') + qs : '')); return; }
+    if (RENAMED[r.parts[0]]) { location.replace('#/' + [RENAMED[r.parts[0]], ...r.parts.slice(1)].join('/') + (qs ? '?' + qs : '')); return; }
     let [pk, view] = r.parts;
     let page = pages && $(`.page[data-page="${CSS.escape(pk)}"]`, pages);
     if (!page) { page = pages && $('.page[data-page="missing"]', pages); }
     document.body.classList.add('in-app');
     if (landing) landing.hidden = true;
     if (foot) foot.hidden = false;
+    const was = !!page && !page.hidden;
     $$('.page', pages).forEach((p) => (p.hidden = p !== page));
     if (!page) return;
-    const views = $$('[data-view]', page).filter((v) => v.closest('.page') === page && v.tagName !== 'A');
+    const views = $$('[data-view]', page).filter((v) => v.closest('.page') === page && v.tagName !== 'A' && !v.closest('[data-stash]'));
     const nm = (v) => v.dataset.view.split(' ');
     if (views.length) {
-      const names = views.flatMap(nm), extra = (page.dataset.extraViews || '').split(' ').filter(Boolean);
+      const pop = (page.dataset.popViews || '').split(' ').filter(Boolean);
+      const names = views.flatMap(nm), extra = [...(page.dataset.extraViews || '').split(' ').filter(Boolean), ...pop];
       if (!view || !(names.includes(view) || extra.includes(view))) view = page.dataset.defaultView || names[0];
       const show = names.includes(view) ? view : page.dataset.defaultView || names[0];
-      views.forEach((v) => (v.hidden = !nm(v).includes(show)));
-      $$('a[data-view]', page).forEach((a) => (a.dataset.view === show ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+      if (!(was && pop.includes(view))) {
+        views.forEach((v) => (v.hidden = !nm(v).includes(show)));
+        $$('a[data-view]', page).forEach((a) => (a.dataset.view === show ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+      }
     }
     const tab = view && $(`a[data-view="${CSS.escape(view)}"]`, page);
     document.title = `${tab ? (tab.dataset.label || (tab.querySelector('b') || tab).textContent.trim()) + ', ' : ''}${page.dataset.title || pk} | Tacit`;
-    const sec = MENU.find((m) => m.key === pk) ? pk : (all.find((i) => i.href === '#/' + pk) ? 'more' : '');
+    const sec = (MENU.find((m) => m.key === pk || (m.pages || []).includes(pk)) || {}).key || (all.find((i) => i.href.split(/[/?]/)[1] === pk) ? 'more' : '');
     $$('[data-sec]', links).forEach((a) => (a.dataset.sec === sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     const key = pk + '/' + (view || '');
     if (key !== last) {
@@ -644,7 +732,7 @@
   document.addEventListener('tacit:theme', () => { const p = $('.page:not([hidden])', pages); if (p) $$('canvas[data-glyph]', p).forEach((c) => drawGlyph(c, c.dataset.glyph, true, +c.dataset.size || 0)); });
 
   /* ---------------- boot ---------------- */
-  window.Tacit = { assets: ASSETS, icon, session, signIn: () => signIn(), account, pick, review, toast, go: (h) => (location.hash = h), menu: MENU, logo: LOGO, esc, glyph: drawGlyph, setChoice, assetBtn, quantum, dialog, prices, usdOf, fmtUsd, fmtNum, refreshGo, usdLine };
+  window.Tacit = { stamp, svg: svgOf, px: () => PX, assets: ASSETS, icon, session, signIn: () => signIn(), account, pick, review, toast, go: (h) => (location.hash = h), menu: MENU, logo: LOGO, esc, glyph: drawGlyph, setChoice, assetBtn, quantum, dialog, prices, usdOf, fmtUsd, fmtNum, refreshGo, usdLine };
   function ground() {
     const p = pages && $('.page:not([hidden])', pages);
     if (!p) return [];
@@ -657,6 +745,7 @@
       document.body.prepend(cv);
       TacitAscii.field(cv, ground);
     }
+    cipher();
     document.documentElement.classList.toggle('signed-in', session.in);
     $$('.ab[data-asset]').forEach((b) => assetBtn(b, b.dataset.asset));
     $$('.rp[data-value]').forEach((b) => { if (!b.querySelector('.rp-v')?.children.length && b.classList.contains('src')) setChoice(b, b.dataset.value); });

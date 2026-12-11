@@ -17,23 +17,25 @@ and is proven; only the key holder reads it. Spend boldness there and keep every
 
 ## Tokens (assets/tokens.css)
 
-| Name | Hex | Role |
-| --- | --- | --- |
-| `--paper` | `#F2F3F5` | page background, cool grey (never cream, never warm) |
-| `--white` | `#FFFFFF` | raised surfaces: the app card, sheets, tables |
-| `--ink` | `#0D1424` | text, blue-black like banknote ink |
-| `--night` | `#0F1A33` | dark sections, envelope navy |
-| `--night-2` | `#17244A` | raised surfaces on night |
-| `--tint` | `#4A5D94` | the security tint lines |
-| `--signal` | `#F7931A` | Bitcoin orange: the primary action and anything that is *yours* |
+The palette and the two faces are the live app's own theme, Graphite. Dark is the default; light stays available.
 
-Greys: `--ink-2 #465066`, `--ink-3 #7A8296`, `--line #D9DCE3`. On night: `--n-ink #EEF1F7`, `--n-ink-2 #A9B2C7`, `--n-line #273459`.
-Asset colours: BTC `#F7931A`, ETH `#627EEA`, USD `#1F9D6B`.
+| Name | Dark | Light | Role |
+| --- | --- | --- | --- |
+| `--paper` | `#131417` | `#E6E6E4` | page background |
+| `--white` | `#1A1B1F` | `#F1F1EF` | boxes and sheets |
+| `--field` | `#232428` | `#E7E7E6` | fields inside a box |
+| `--raise` | `#2A2B31` | `#FFFFFF` | the picked tab, hovered rows |
+| `--ink` | `#E4E4E1` | `#17181B` | text |
+| `--ink-2` | `#9A9BA1` | `#5C5D62` | secondary text |
+| `--ink-3` | `#86878D` | `#636468` | quiet labels |
+| `--signal` | `#F7931A` | `#F7931A` | Bitcoin orange: the primary action and anything that is *yours* |
 
-Type: **Switzer** (Fontshare) for everything, **Geist Mono** only for addresses, hashes, ids and code (never for labels).
-Scale: 13 / 15 / 17 (body) / 21 / 28 / 36 / 48 / 64 / 88. Display 600 weight, tracking -0.035em; body 400.
-Radii: boxes 10px, buttons 8px, small 6px. Surfaces are flat colours (aplats); contrast comes from clear steps
-between paper, white and night, not from shadows or gradients.
+Asset colours: BTC `#F7931A`, ETH `#627EEA`, USD `#2775CA`.
+
+Type: **Schibsted Grotesk** for words, **IBM Plex Mono** for amounts, addresses and code, both served from
+`assets/fonts/` (OFL). Scale: 13 / 15 / 17 (body) / 21 / 28 / 36 / 48 / 64 / 88.
+Boxes: 20px radius, a soft top-to-bottom shade and a 1px line, as in the live app. Fields carry the app's glyph
+texture; a private field is outlined with a dashed line.
 
 Layout: a 1160px container (`.wrap`), ~140px of margin at 1440. Content mostly centred on the axis, but paragraphs
 are left-aligned inside their block. Section headers are stacked (title full width, one line on desktop, then the
@@ -41,10 +43,10 @@ text). Section padding `var(--sec)`. Mobile down to 360px.
 
 ## Logo
 
-The mark is a disc split in two along its equator, the halves slid apart: **one note, two chains**, and a seal that
-is broken only by its owner. Top half ink, bottom half signal orange. Wordmark: `tacit` lowercase, Switzer 600,
-tight. Private assets reuse the split disc in their own colour (TAC ink/orange, cBTC orange, tETH blue, cUSD green);
-public assets (BTC, ETH, USDT) are whole discs. Files in `assets/logo/` and `assets/tokens/`.
+Tacit's own mark, kept as it is: a ring in the ink with a lowercase **t** drawn inside in signal orange (ring stroke
+2.5 on a 32 grid, the t's stem 2.8 and its bar 2.4, round caps). The ring follows the ink of the surface, the t stays
+orange; on an orange surface everything is drawn in the ink. Wordmark: `tacit` lowercase, Schibsted Grotesk 600,
+tight. Token marks are the protocol's own icons, in `assets/tokens/`; the mark files are in `assets/logo/`.
 
 ## House rules (non-negotiable, from the client)
 

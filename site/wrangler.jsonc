@@ -1,0 +1,7 @@
+// Cloudflare hosting: the static site, served by the Worker "tacit-site".
+// Deploy: python build.py, then npx wrangler deploy (from site/). Files listed in .assetsignore stay local.
+{
+  "name": "tacit-site",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash" }
+}
