@@ -5,6 +5,10 @@
   --h6-z: 1;
   --h6-gap: clamp(12px, 1.4vw, 20px);
   padding: calc(var(--nav-h) + var(--h6-gap)) 0 var(--h6-gap);
+  /* the hero fills the whole first screen; the panel sits centred between the nav and the bottom edge */
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: grid; align-content: center;
 
   .h6-panel {
     display: grid; grid-template-rows: auto minmax(0, 1fr);

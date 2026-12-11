@@ -9,14 +9,20 @@
   .a11-head { display: grid; gap: 18px; justify-items: center; text-align: center; }
   .a11-head .h2, .a11-head .lead { text-wrap: balance; }
 
+  /* the six tiles span exactly the width of the hero panel (1160px, zoomed like it on large screens) */
+  --a11-z: 1;
+  @media (min-width: 1800px) { --a11-z: 1.18; }
+  @media (min-width: 2200px) { --a11-z: 1.36; }
+  @media (min-width: 2800px) { --a11-z: 1.62; }
+  .a11 { max-width: calc(1160px * var(--a11-z) + var(--gut) * 2); }
   .a11-grid {
-    width: 100%; max-width: 1160px;
+    width: 100%; max-width: calc(1160px * var(--a11-z));
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
   }
   .a11-grid > li { display: grid; }
   .a11-t {
     display: grid; align-content: start; gap: 10px;
-    min-height: 248px; padding: 30px 30px 28px; overflow: hidden; isolation: isolate;
+    min-height: 208px; padding: 26px 26px 24px; overflow: hidden; isolation: isolate;
     transition: transform .3s var(--ease), box-shadow .3s var(--ease);
   }
   .a11-n {
@@ -44,15 +50,15 @@
   }
   .a11-t:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
-  @media (min-width: 1900px) {
-    .a11 { max-width: calc(1720px + var(--gut) * 2); }
-    .a11-grid { max-width: 1720px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .a11-t { min-height: 300px; }
-    .a11-g { width: 78%; }
+  @media (min-width: 1800px) {
+    .a11-t { min-height: calc(208px * var(--a11-z)); padding: calc(26px * var(--a11-z)); }
+    .a11-n { font-size: calc(22px * var(--a11-z)); }
+    .a11-l { font-size: calc(15px * var(--a11-z)); }
+    .a11-g { max-width: calc(200px * var(--a11-z)); }
   }
   @media (max-width: 980px) {
-    .a11-grid { max-width: 720px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .a11-t { min-height: 220px; padding: 26px; }
+    .a11-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .a11-t { min-height: 196px; padding: 24px; }
   }
   @media (max-width: 560px) {
     .a11-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
