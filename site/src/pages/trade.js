@@ -4,35 +4,56 @@
   const $ = (s, r = page) => r.querySelector(s);
   const $$ = (s, r = page) => [...r.querySelectorAll(s)];
   const T = () => window.Tacit;
-  const goText = (b, out, inn) => { b.dataset.out = out; b.dataset.in = inn; b.textContent = T().session.in ? inn : out; };
-  const ring = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const goText = (b, out, inn) => { b.dataset.out = out; b.dataset.in = inn; T().refreshGo(); };
+  const QUICK = { eth: ['0.1', '0.5', '1'], teth: ['0.1', '0.5', '1'], tac: ['500', '1000', '5000'], btc: ['0.001', '0.01'], cbtc: ['0.001', '0.01'], cusd: ['100', '500'], usdc: ['100', '500'], usdt: ['100', '500'] };
+  const chips = (id) => (QUICK[id] || []).map((v) => `<button type="button" data-fill="${v}">${Number(v).toLocaleString('en-US')}</button>`).join('');
 
   /* ---------- swap ---------- */
   const sw = $('[data-role="swap"]');
   const pay = $('[data-role="pay"]', sw), get = $('[data-role="get"]', sw);
-  const lands = $('[data-role="lands"]', sw), landsBtn = $('.rp', lands);
-  const LANDS = { pool: 'Private', chain: 'Tacit chain', pay: 'Pay pool', wallet: 'Ethereum', other: 'Ethereum' };
+  const fromSrc = $('[data-role="from-src"]', sw), toSrc = $('[data-role="to-src"]', sw);
+  const priv = $('[data-role="priv"]', sw), payIn = $('.fld-amt', pay.closest('.fld')), getIn = $('.fld-amt', get.closest('.fld'));
+  let guard = false;
   function swapSync() {
-    const a = pay.dataset.asset, b = get.dataset.asset;
-    const btcSide = a === 'btc' || b === 'btc';
-    const other = a === 'btc' ? b : a;
-    let route = 'Confidential AMM';
-    if (btcSide && other === 'tac') route = 'Bitcoin order book';
-    else if (btcSide) route = 'BTC and ETH swap, 15 to 30 min';
-    $('[data-role="route"]', sw).textContent = route;
-    lands.hidden = b === 'btc';
-    $('[data-role="to"]', sw).hidden = b === 'btc' || landsBtn.dataset.value !== 'other';
-    pay.dataset.chain = a === 'btc' ? 'Bitcoin' : 'Ethereum';
-    get.dataset.chain = b === 'btc' ? 'Bitcoin' : LANDS[landsBtn.dataset.value] || 'Private';
-    [pay, get].forEach((x) => window.Tacit.assetBtn(x, x.dataset.asset));
+    if (guard) return;
+    guard = true;
+    const a = pay.dataset.asset, b = get.dataset.asset, on = priv.checked;
+    /* where each side sits follows the asset: BTC is on Bitcoin, the Tacit chain holds only TAC */
+    if (a === 'btc') T().setChoice(fromSrc, 'bitcoin');
+    else if (fromSrc.dataset.value === 'bitcoin' || (fromSrc.dataset.value === 'chain' && a !== 'tac')) T().setChoice(fromSrc, 'wallet');
+    if (b === 'btc') T().setChoice(toSrc, 'bitcoin');
+    else if (toSrc.dataset.value === 'bitcoin' || (toSrc.dataset.value === 'chain' && b !== 'tac')) T().setChoice(toSrc, on ? 'pool' : 'wallet');
+    if (!on && toSrc.dataset.value !== 'wallet' && toSrc.dataset.value !== 'bitcoin') T().setChoice(toSrc, 'wallet');
+    guard = false;
+    $('[data-role="quick"]', sw).innerHTML = chips(a);
+    $('[data-role="hint"]', sw).textContent = on ? 'Private: nothing links the two sides.' : 'Best onchain price. Turn on Swap privately to hide where it goes.';
+    $('[data-role="priv-line"]', sw).textContent = on ? 'your wallet and the address are not linked' : 'a public route, seen onchain';
+    const btcSide = a === 'btc' || b === 'btc', other = a === 'btc' ? b : a;
+    $('[data-role="route"]', sw).textContent = btcSide ? (other === 'tac' ? 'Bitcoin order book' : 'BTC and ETH swap, 15 to 30 min') : on ? 'Confidential AMM' : 'Best onchain price';
+    $('[data-role="gas"]', sw).textContent = on || btcSide ? 'Paid by the relay' : 'Ethereum gas, from your wallet';
+    quote();
+  }
+  /* the amount you get, estimated from public prices; the signed quote comes from tacit.finance */
+  function quote() {
+    const v = parseFloat(payIn.value) || 0, pa = T().usdOf(pay.dataset.asset), pb = T().usdOf(get.dataset.asset);
+    $('[data-role="quote"]', sw).hidden = !(v > 0);
+    getIn.value = v > 0 && pa && pb ? T().fmtNum((v * pa) / pb).replace(/,/g, '') : '';
+    T().usdLine(get.closest('.fld'));
+    const ra = T().assets[pay.dataset.asset].sym, rb = T().assets[get.dataset.asset].sym;
+    $('[data-role="rate"]', sw).textContent = pa && pb ? `1 ${ra} ≈ ${T().fmtNum(pa / pb)} ${rb}` : 'Live on tacit.finance';
   }
   sw.addEventListener('tacit:pick', swapSync);
   sw.addEventListener('tacit:flip', swapSync);
-  sw.addEventListener('tacit:choose', swapSync);
-  sw.addEventListener('input', (e) => {
-    if (!e.target.matches('.fld-amt')) return;
-    $('[data-role="rate"]', sw).textContent = parseFloat(e.target.value) > 0 ? 'Live on tacit.finance' : 'Enter an amount';
+  sw.addEventListener('tacit:choose', (e) => {
+    if (guard) return;
+    if (e.target === toSrc && e.detail.value === 'chain' && get.dataset.asset !== 'tac') T().assetBtn(get, 'tac');
+    if (e.target === fromSrc && e.detail.value === 'chain' && pay.dataset.asset !== 'tac') T().assetBtn(pay, 'tac');
+    if ((e.target === toSrc && ['pool', 'chain'].includes(e.detail.value)) || (e.target === fromSrc && ['pool', 'chain'].includes(e.detail.value))) priv.checked = true;
+    swapSync();
   });
+  priv.addEventListener('change', swapSync);
+  payIn.addEventListener('input', quote);
+  document.addEventListener('tacit:prices', quote);
 
   /* ---------- shield ---------- */
   const sh = $('[data-role="shield"]');
@@ -41,13 +62,13 @@
   function shieldSync() {
     $$('[data-dir]', sh).forEach((r) => (r.hidden = r.dataset.dir !== dir));
     $('[data-role="amt-l"]', sh).textContent = dir === 'in' ? 'You shield' : 'You take out';
-    shAb.dataset.chain = dir === 'in' ? 'Your wallet' : 'Private';
+    shAb.dataset.chain = dir === 'in' ? 'Wallet' : 'Private';
     T().assetBtn(shAb, shAb.dataset.asset);
     $('[data-role="fee"]', sh).textContent = dir === 'in' ? 'None' : 'From 0.1%';
     $('[data-role="to"]', sh).hidden = !(dir === 'out' && dest.dataset.value === 'other');
     const go = $('.go', sh);
-    goText(go, dir === 'in' ? 'Sign in to shield' : 'Sign in to take out', 'Review');
     go.dataset.action = dir === 'in' ? 'Shield' : 'Take out';
+    goText(go, dir === 'in' ? 'Sign in to shield' : 'Sign in to take out', 'Review');
   }
   sh.addEventListener('tacit:seg', (e) => { if (e.target.closest('[data-role="dir"]')) { dir = e.detail.value; shieldSync(); } });
   sh.addEventListener('tacit:choose', (e) => {
@@ -61,7 +82,7 @@
   const [from, to] = $$('.rp.chain', br);
   const brAb = $('.ab', br);
   const speedRow = $('[data-role="speed"]', br), speedSeg = $('[data-role="speed-seg"]', br);
-  let speed = 'std', guard = false;
+  let speed = 'std', bguard = false;
   function setSpeed(v) {
     speed = v;
     $$('button', speedSeg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
@@ -78,14 +99,14 @@
     $('[data-role="time-tip"]', br).dataset.tip = inbound
       ? 'Waits for 24 Bitcoin confirmations, then one proof is checked on Ethereum. No multisig, federation or attestors.'
       : 'Burned on Ethereum, proven for Bitcoin, then sent to your address. Going to Bitcoin needs at least 20 TAC, 10 cUSD or 1,000 sats of cBTC.';
-    brAb.dataset.chain = inbound ? 'Bitcoin' : 'Ethereum';
+    brAb.dataset.chain = inbound ? 'Bitcoin' : 'Private, Ethereum';
     T().assetBtn(brAb, brAb.dataset.asset);
   }
   br.addEventListener('tacit:choose', (e) => {
-    if (guard) return;
+    if (bguard) return;
     const me = e.target, other = me === from ? to : from;
     if (me.classList.contains('chain') && other.dataset.value === me.dataset.value) {
-      guard = true; T().setChoice(other, me.dataset.value === 'bitcoin' ? 'ethereum' : 'bitcoin'); guard = false;
+      bguard = true; T().setChoice(other, me.dataset.value === 'bitcoin' ? 'ethereum' : 'bitcoin'); bguard = false;
     }
     bridgeSync();
   });

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <script>
   // The app now lives in the main page. Old links keep working.
-  var map = { '#/trade': '#/trade/swap', '#/portfolio': '#/portfolio', '#/tac': '#/tac', '#/pay': '#/pay/send', '#/bridge': '#/trade/bridge', '#/borrow': '#/borrow', '#/rewards': '#/earn/rewards' };
+  var map = { '#/trade': '#/trade/swap', '#/portfolio': '#/portfolio', '#/tac': '#/tac', '#/pay': '#/portfolio/send', '#/vote': '#/tac/vote', '#/bridge': '#/trade/bridge', '#/borrow': '#/borrow', '#/rewards': '#/earn/rewards' };
   var h = location.hash.split('?')[0];
   location.replace('../' + (map[h] || '#/trade/swap'));
 </script>

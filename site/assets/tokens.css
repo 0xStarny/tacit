@@ -1,34 +1,43 @@
-/* Tacit design tokens and base. Fonts: production would vendor these as woff2 under dapp/fonts/. */
-@import url('https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap');
+/* Tacit design tokens and base. The palette and the two faces are the live app's own (Graphite):
+   Schibsted Grotesk for words, IBM Plex Mono for amounts, both vendored from dapp/fonts (OFL). */
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 400 700; font-display: swap; src: url('fonts/schibsted-grotesk-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-mono-400-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-mono-500-latin.woff2') format('woff2'); }
 
 :root {
-  --paper: #F2F3F5;
-  --white: #FFFFFF;
-  --ink: #0D1424;
-  --ink-2: #465066;
-  --ink-3: #7A8296;
-  --line: #D9DCE3;
-  --line-2: #E6E8ED;
-  --night: #0F1A33;
-  --night-2: #17244A;
-  --night-3: #1F2E5A;
-  --n-ink: #EEF1F7;
-  --n-ink-2: #A9B2C7;
-  --n-ink-3: #7884A3;
-  --n-line: #273459;
-  --tint: #4A5D94;
+  /* Graphite, light */
+  --paper: #E6E6E4;
+  --white: #F1F1EF;
+  --field: #E7E7E6;
+  --raise: #FFFFFF;
+  --card-top: #F7F7F6;
+  --ink: #17181B;
+  --ink-2: #5C5D62;
+  --ink-3: #636468;
+  --line: rgba(23, 24, 27, .10);
+  --line-2: rgba(23, 24, 27, .07);
+  --line-3: rgba(23, 24, 27, .24);
+  --night: #131417;
+  --night-2: #1A1B1F;
+  --night-3: #232428;
+  --n-ink: #E4E4E1;
+  --n-ink-2: #9A9BA1;
+  --n-ink-3: #86878D;
+  --n-line: rgba(228, 228, 225, .09);
+  --tint: #7C7D85;
   --signal: #F7931A;
   --signal-2: #E5820C;
   --signal-ink: #1C1204;
   --btc: #F7931A;
   --eth: #627EEA;
-  --usd: #1F9D6B;
-  --ok: #17803F;
+  --usd: #2775CA;
+  --ok: #2F7D55;
   --err: #C23A22;
+  --risk: #D9822B;
+  --float: 0 1px 2px rgba(23, 24, 27, .05), 0 30px 70px -50px rgba(23, 24, 27, .45);
 
-  --sans: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --t-13: 13px; --t-15: 15px; --t-17: 17px; --t-21: 21px; --t-28: 28px;
   --t-36: clamp(28px, 3.2vw, 36px);
@@ -47,28 +56,34 @@
   --surface: var(--white);
 }
 
-/* Black theme: the default. Light stays available with data-theme="light". */
+/* Graphite, dark: the default, as on tacit.finance. Light stays available with data-theme="light". */
 html[data-theme="dark"] {
-  --paper: #0A0C10;
-  --white: #12151C;
-  --ink: #ECEEF3;
-  --ink-2: #A2A9B8;
-  --ink-3: #6E7686;
-  --line: #242935;
-  --line-2: #1B1F29;
-  --night: #050608;
-  --night-2: #111419;
-  --night-3: #191D25;
-  --n-ink: #ECEEF3;
-  --n-ink-2: #A2A9B8;
-  --n-ink-3: #6E7686;
-  --n-line: #22262F;
-  --tint: #6B7898;
-  --ok: #5FC48A;
-  --err: #F08A6C;
+  --paper: #131417;
+  --white: #1A1B1F;
+  --field: #232428;
+  --raise: #2A2B31;
+  --card-top: #2A2B2F;
+  --ink: #E4E4E1;
+  --ink-2: #9A9BA1;
+  --ink-3: #86878D;
+  --line: rgba(228, 228, 225, .09);
+  --line-2: rgba(228, 228, 225, .06);
+  --line-3: rgba(228, 228, 225, .22);
+  --night: #0F1013;
+  --night-2: #1A1B1F;
+  --night-3: #232428;
+  --n-ink: #E4E4E1;
+  --n-ink-2: #9A9BA1;
+  --n-ink-3: #86878D;
+  --n-line: rgba(228, 228, 225, .09);
+  --tint: #7C7D85;
+  --ok: #7FB89A;
+  --err: #E5735C;
+  --risk: #E39A4B;
+  --float: 0 0 0 1px rgba(228, 228, 225, .04), 0 40px 90px -50px #000;
   color-scheme: dark;
 }
-html[data-theme="dark"] .v[data-tone="night"] { --tint: #7A88AA; }
+html[data-theme="dark"] .v[data-tone="night"] { --tint: #7C7D85; }
 html[data-theme="dark"] .btn-ink:hover { background: #FFFFFF; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -76,9 +91,8 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-t
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font: 400 var(--t-17)/1.55 var(--sans); letter-spacing: -0.006em;
+  font: 400 var(--t-17)/1.55 var(--sans); letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'ss01', 'cv11';
 }
 img, svg, canvas, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -118,7 +132,7 @@ ul, ol { list-style: none; }
 .v[hidden] { display: none !important; }
 .v[data-tone="paper"] { background: var(--paper); --surface: var(--paper); }
 .v[data-tone="white"] { background: var(--white); --surface: var(--white); }
-.v[data-tone="night"] { background: var(--night); color: var(--n-ink); --surface: var(--night); --line: var(--n-line); --ink-2: var(--n-ink-2); --ink-3: var(--n-ink-3); --tint: #6F84C4; }
+.v[data-tone="night"] { background: var(--night); color: var(--n-ink); --surface: var(--night); --line: var(--n-line); --ink-2: var(--n-ink-2); --ink-3: var(--n-ink-3); --tint: #7C7D85; }
 .pad { padding-block: var(--sec); }
 .sh { display: grid; gap: 18px; justify-items: center; text-align: center; margin-bottom: clamp(40px, 5vw, 64px); }
 .sh .lead, .sh .body { max-width: 52rem; }
@@ -136,7 +150,7 @@ ul, ol { list-style: none; }
 .btn-signal { background: var(--signal); color: var(--signal-ink); }
 .btn-signal:hover { background: var(--signal-2); }
 .btn-ink { background: var(--ink); color: var(--white); }
-.btn-ink:hover { background: #1E2840; }
+.btn-ink:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
 .btn-line { box-shadow: inset 0 0 0 1px var(--line); color: inherit; }
 .btn-line:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .v[data-tone="night"] .btn-ink { background: var(--n-ink); color: var(--night); }

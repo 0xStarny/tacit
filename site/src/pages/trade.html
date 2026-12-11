@@ -13,31 +13,34 @@
       <!-- swap -->
       <div data-view="swap" data-role="swap">
         <div class="box-body">
+          <p class="box-hint" data-role="hint">Private: nothing links the two sides.</p>
           <div class="fld">
-            <div class="fld-top"><span class="fld-l">You pay</span><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span></div>
-            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You pay"><button type="button" class="ab" data-role="pay" data-pick="eth,teth,tac,btc,cbtc,cusd,usdt,usdc" data-asset="eth" data-chain="Ethereum"></button></div>
-            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+            <div class="fld-top"><span class="fld-l">From</span>
+              <button type="button" class="rp src" data-role="from-src" data-title="Paid from" data-value="wallet" data-choices='[["wallet","Wallet","Public, on Ethereum"],["pool","Private pool","Your private notes on Ethereum"],["chain","Tacit chain","Private TAC"],["bitcoin","Bitcoin","Your Bitcoin wallet"]]'><span class="rp-v"></span></button></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount you pay"><button type="button" class="ab" data-role="pay" data-pick="eth,teth,tac,btc,cbtc,cusd,usdt,usdc" data-asset="eth"></button></div>
+            <div class="fld-bot"><span class="fld-chips" data-role="quick"></span><span class="fld-bal"></span></div>
           </div>
-          <button type="button" class="flip" aria-label="Switch what you pay and what you get"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-          <div class="fld">
-            <div class="fld-top"><span class="fld-l">You get</span><span>about</span></div>
-            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You get" readonly><button type="button" class="ab" data-role="get" data-pick="tac,teth,eth,btc,cbtc,cusd,usdt,usdc" data-asset="tac" data-chain="Private"></button></div>
-            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+          <button type="button" class="flip" aria-label="Swap the two sides"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <div class="fld" data-stamp>
+            <div class="fld-top"><span class="fld-l">To</span>
+              <button type="button" class="rp src" data-role="to-src" data-title="Lands in" data-value="wallet" data-choices='[["wallet","Wallet","Your address, public"],["pool","Private pool","Hidden, ready to swap, farm or borrow"],["chain","Tacit chain","Private TAC, sends cost about a cent"],["bitcoin","Bitcoin","Your Bitcoin address"]]'><span class="rp-v"></span></button></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="Amount you get" readonly><button type="button" class="ab" data-role="get" data-pick="tac,teth,eth,btc,cbtc,cusd,usdt,usdc" data-asset="usdc"></button></div>
+            <div class="fld-bot"><span class="fld-usd">≈ $0</span><button type="button" class="lnk" data-addr aria-expanded="false">to an address</button></div>
+            <input class="fld-to well" placeholder="Address it goes to: a new 0x… or name.eth" spellcheck="false" autocomplete="off" aria-label="Address it goes to" hidden>
           </div>
-          <dl class="rows">
-            <div data-role="lands"><dt>Lands in <button type="button" class="qi" aria-label="About where it lands" data-tip="The private pool keeps it hidden and ready to swap, farm or borrow. Taking it out to your wallet makes it public and costs 0.30%, or 0.25 / 0.20 / 0.15% if you hold 100 / 1,000 / 10,000 TAC."></button></dt>
-              <dd><button type="button" class="rp" data-title="Lands in" data-value="pool" data-choices='[["pool","Private pool","Swap again, farm or borrow"],["chain","Tacit chain","Private TAC, sends cost about a cent"],["pay","Pay pool","Pay anyone, on either chain"],["wallet","Your wallet","Public, on Ethereum"],["other","Another address","Sent on for you"]]'><span class="rp-v">Private pool</span></button></dd></div>
+          <label class="tg"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="var(--signal)" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <span class="tg-t"><b>Swap privately</b><small data-role="priv-line">your wallet and the address are not linked</small></span>
+            <input type="checkbox" role="switch" data-role="priv" checked aria-label="Swap privately"></label>
+          <dl class="rows" data-role="quote" hidden>
+            <div><dt>Rate <button type="button" class="qi" aria-label="About the rate" data-tip="Estimated here from public market prices. The quote you sign comes live from the venues on tacit.finance."></button></dt><dd class="n" data-role="rate"></dd></div>
             <div><dt>Route <button type="button" class="qi" aria-label="About the route" data-tip="Private swaps go through the confidential AMM inside the pool, over up to four pools in one route. Swaps in the same batch clear at one price, and their sizes stay hidden, even from the prover."></button></dt><dd data-role="route">Confidential AMM</dd></div>
-            <div><dt>Rate <button type="button" class="qi" aria-label="About the rate" data-tip="Quotes come live from tacit.finance. This preview has no data feed, so no rate is shown."></button></dt><dd class="mute" data-role="rate">Enter an amount</dd></div>
-            <div><dt>Network fee <button type="button" class="qi" aria-label="About the network fee" data-tip="The relay proves your swap, settles it and pays the gas. Its fee is bound inside the proof, so it cannot take more than you signed for."></button></dt><dd>Paid by the relay</dd></div>
-            <div><dt>Slippage <button type="button" class="qi" aria-label="About slippage" data-tip="The most the price may move before the swap stops. If it stops, nothing moves."></button></dt>
-              <dd><button type="button" class="rp" data-title="Slippage" data-value="0.5" data-choices='[["0.1","0.1%"],["0.5","0.5%"],["1","1%"],["3","3%"]]'><span class="rp-v">0.5%</span></button></dd></div>
+            <div><dt>Network fee <button type="button" class="qi" aria-label="About the network fee" data-tip="A private swap is proved, settled and paid for by a relay. Its fee is bound inside the proof, so it cannot take more than you signed for."></button></dt><dd data-role="gas">Paid by the relay</dd></div>
           </dl>
-          <div class="fld sm" data-role="to" hidden>
-            <div class="fld-top"><span class="fld-l">To</span></div>
-            <input class="fld-to" placeholder="0x..., tacit1... or name.wei" spellcheck="false" aria-label="Send to">
-          </div>
-          <button type="button" class="btn btn-signal go" data-out="Sign in to swap" data-in="Review swap" data-review-title="Review swap" data-action="Swap" data-note="Proved in about a minute. Nothing moves until you sign.">Sign in to swap</button>
+          <button type="button" class="btn go" data-out="Sign in to swap" data-in="Review swap" data-review-title="Review swap" data-action="Swap" data-note="Proved in about a minute. Nothing moves until you sign.">Enter an amount</button>
+          <dl class="rows">
+            <div><dt>Slippage <button type="button" class="qi" aria-label="About slippage" data-tip="The most the price may move before the swap stops. If it stops, nothing moves."></button></dt>
+              <dd><span class="seg opts" data-role="slip"><button type="button" data-v="0.1%" aria-pressed="false">0.1%</button><button type="button" data-v="0.5%" aria-pressed="true">0.5%</button><button type="button" data-v="1%" aria-pressed="false">1%</button><button type="button" data-v="3%" aria-pressed="false">3%</button></span></dd></div>
+          </dl>
         </div>
       </div>
 
@@ -46,9 +49,9 @@
         <div class="box-body">
           <div class="seg full" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Make private</button><button type="button" data-v="out" aria-pressed="false">Take out</button></div>
           <div class="fld">
-            <div class="fld-top"><span class="fld-l" data-role="amt-l">You shield</span><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span></div>
-            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="Amount"><button type="button" class="ab" data-pick="eth,tac,usdc,usdt" data-asset="eth" data-chain="Your wallet"></button></div>
-            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+            <div class="fld-top"><span class="fld-l" data-role="amt-l">You shield</span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount"><button type="button" class="ab" data-pick="eth,tac,usdc,usdt" data-asset="eth" data-chain="Your wallet"></button></div>
+            <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span><span class="fld-bal"></span></div>
           </div>
           <dl class="rows">
             <div data-dir="in"><dt>Into <button type="button" class="qi" aria-label="About where it goes" data-tip="The private pool on Ethereum holds ETH, TAC and dollars as hidden notes: swap, farm and borrow from there. The Tacit chain is a zk-rollup for private TAC: sends cost about a cent and land in about a minute."></button></dt>
@@ -57,14 +60,14 @@
               <dd><button type="button" class="rp" data-title="From" data-value="pool" data-choices='[["pool","Private pool"],["chain","Tacit chain"],["pay","Pay pool"]]'><span class="rp-v">Private pool</span></button></dd></div>
             <div data-dir="out" hidden><dt>To</dt>
               <dd><button type="button" class="rp" data-role="dest" data-title="To" data-value="wallet" data-choices='[["wallet","Your wallet","The address you signed in with"],["other","Another address","Any Ethereum address"]]'><span class="rp-v">Your wallet</span></button></dd></div>
-            <div><dt>Fee <button type="button" class="qi" aria-label="About the fee" data-tip="Going in is free, and shielding TAC from an Ethereum wallet needs no ETH. Taking out costs 0.30% from the pool (less if you hold TAC) or 0.1% from the Tacit chain, at least 0.002 TAC."></button></dt><dd data-role="fee">None</dd></div>
+            <div><dt>Fee <button type="button" class="qi" aria-label="About the fee" data-tip="Going in is free, and shielding TAC from an Ethereum wallet needs no ETH. Taking out costs 0.30% from the pool (0.25 / 0.20 / 0.15% if you hold 100 / 1,000 / 10,000 TAC) or 0.1% from the Tacit chain, at least 0.002 TAC."></button></dt><dd data-role="fee">None</dd></div>
             <div><dt>Time</dt><dd>About a minute</dd></div>
           </dl>
           <div class="fld sm" data-role="to" hidden>
             <div class="fld-top"><span class="fld-l">To</span></div>
             <input class="fld-to" placeholder="0x... or name.wei" spellcheck="false" aria-label="Send to">
           </div>
-          <button type="button" class="btn btn-signal go" data-out="Sign in to shield" data-in="Review" data-review-title="Review" data-action="Shield" data-note="Proved on your device. Nothing moves until you sign.">Sign in to shield</button>
+          <button type="button" class="btn go" data-out="Sign in to shield" data-in="Review" data-review-title="Review" data-action="Shield" data-note="Proved on your device. Nothing moves until you sign.">Enter an amount</button>
         </div>
       </div>
 
@@ -77,9 +80,9 @@
             <button type="button" class="rp chain" data-title="To" data-value="ethereum" data-choices='[["bitcoin","Bitcoin","","btc"],["ethereum","Ethereum","","eth"]]'><span class="rp-l">To</span><span class="rp-v"></span></button>
           </div>
           <div class="fld">
-            <div class="fld-top"><span class="fld-l">You send <button type="button" class="qi" aria-label="About what crosses" data-tip="TAC, tETH, cBTC, cUSD and USDT cross both ways with no provider fee. To turn BTC into ETH, use Swap."></button></span><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span></div>
-            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You send"><button type="button" class="ab" data-pick="tac,teth,cbtc,cusd,usdt" data-asset="tac" data-chain="Bitcoin"></button></div>
-            <div class="fld-bot"><span class="fld-usd"></span><span class="fld-bal">Sign in to see your balance</span></div>
+            <div class="fld-top"><span class="fld-l">You send <button type="button" class="qi" aria-label="About what crosses" data-tip="TAC, tETH, cBTC, cUSD and USDT cross both ways with no provider fee. To turn BTC into ETH, use Swap."></button></span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="You send"><button type="button" class="ab" data-pick="tac,teth,cbtc,cusd,usdt" data-asset="tac" data-chain="Bitcoin"></button></div>
+            <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span><span class="fld-bal"></span></div>
           </div>
           <dl class="rows">
             <div data-role="speed"><dt>Speed <button type="button" class="qi" aria-label="About speed" data-tip="Fast: a provider pays you on Ethereum within minutes and takes your TAC when it lands. Providers quote 0 to 5%. At least 10 TAC."></button></dt>
@@ -88,11 +91,11 @@
             <div><dt>Time <button type="button" class="qi" aria-label="About the time" data-role="time-tip" data-tip="Waits for 24 Bitcoin confirmations, then one proof is checked on Ethereum. No multisig, federation or attestors."></button></dt><dd data-role="time">A few hours</dd></div>
             <div><dt>Fee</dt><dd data-role="fee">Bitcoin network fee, in sats</dd></div>
           </dl>
-          <button type="button" class="btn btn-signal go" data-out="Sign in to bridge" data-in="Review bridge" data-review-title="Review bridge" data-action="Bridge" data-note="You can follow it under Bridges under way.">Sign in to bridge</button>
+          <button type="button" class="btn go" data-out="Sign in to bridge" data-in="Review bridge" data-review-title="Review bridge" data-action="Bridge" data-note="You can follow it under Bridges under way.">Enter an amount</button>
         </div>
         <div class="box-sub"><button type="button" class="link" data-open="notes">Your Bitcoin notes</button><button type="button" class="link" data-open="moving">Bridges under way</button></div>
       </div>
     </div>
-    <div class="stage-links"><a href="#/tac">TAC chart</a><button type="button" data-open="contracts">Contracts</button><a href="docs/">How it works</a></div>
+    <div class="stage-links"><a href="#/tac">TAC</a><button type="button" data-open="contracts">Contracts</button><a href="docs/">How it works</a></div>
   </div>
 </section>

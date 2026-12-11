@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 SECTIONS = ["hero", "actions", "privacy", "assets", "how", "verify", "build", "footer"]
 # app pages, each one <section class="page" data-page="<key>"> in src/pages/<key>.html (+ optional .css and .js)
-PAGES = ["portfolio", "trade", "pay", "earn", "borrow", "tac", "vote", "etch", "addresses", "build", "assets", "missing"]
+PAGES = ["portfolio", "trade", "earn", "borrow", "tac", "etch", "addresses", "build", "assets", "missing"]
 
 
 def main() -> None:

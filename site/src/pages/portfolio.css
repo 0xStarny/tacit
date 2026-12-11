@@ -1,9 +1,17 @@
 .page[data-page="portfolio"] {
-  .pf-top { gap: 12px; padding-top: 20px; }
+  .pf-top { gap: 12px; padding-top: 16px; }
   .pf-out { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .pf-seal { font-family: var(--mono); font-weight: 400; letter-spacing: -0.04em; color: var(--ink-3); }
-  .pf-split { display: flex; align-items: center; gap: 14px; font-size: var(--t-13); color: var(--ink-3); }
+  .pf-seal { color: var(--ink-3); }
+  .pf-split { display: flex; align-items: center; gap: 14px; font-size: var(--t-13); color: var(--ink-2); }
   .pf-split .bar { flex: 1; }
-  .pf-list { padding-top: 4px; border-top: 1px solid var(--line-2); }
+  .pf-acts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+  .pf-a { display: grid; place-items: center; height: 48px; border-radius: 12px; background: var(--field); font: 500 14px/1 var(--sans); color: var(--ink); transition: background-color .15s, transform .2s var(--ease), box-shadow .2s; }
+  .pf-a:hover { background: var(--raise); }
+  .pf-a[aria-current] { background: var(--ink); color: var(--white); }
+  @media (max-width: 520px) { .pf-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pf-list { padding-top: 0; }
+  .pf-list .li-v { text-align: right; }
+  .pf-list .list { border-top: 1px solid var(--line); }
   .box-sub > span { display: inline-flex; align-items: center; gap: 7px; }
+  #pf-act { scroll-margin-top: calc(var(--nav-h) + 12px); }
 }

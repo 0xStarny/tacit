@@ -15,33 +15,43 @@
       ['#/trade/shield', 'Shield', 'Make tokens private, or take them out', 'lock'],
       ['#/trade/bridge', 'Bridge', 'Bitcoin and Ethereum, both ways', 'bridge'],
     ] },
-    { key: 'pay', label: 'Pay', href: '#/pay', art: 'payments', items: [
-      ['#/pay/send', 'Send', 'To an ID, a name or an address', 'payments'],
-      ['#/pay/request', 'Request', 'A link or a code to pay you', 'paper'],
-      ['#/pay/link', 'Claim link', 'Leave TAC for anyone', 'rewards'],
+    { key: 'portfolio', label: 'Portfolio', href: '#/portfolio', art: 'portfolio', items: [
+      ['#/portfolio', 'Overview', 'What you hold, on both chains', 'portfolio'],
+      ['#/portfolio/send', 'Send', 'To an ID, a name or an address', 'payments'],
+      ['#/portfolio/request', 'Request', 'A link or a code to pay you', 'paper'],
+      ['#/portfolio/link', 'Claim link', 'Leave TAC for anyone', 'rewards'],
     ] },
     { key: 'earn', label: 'Earn', href: '#/earn', art: 'farm', items: [
-      ['#/earn/stake', 'Stake', 'TAC on the Tacit chain', 'chain'],
-      ['#/earn/farm', 'Farm', 'Put ETH in, earn TAC', 'farm'],
-      ['#/earn/provide', 'Provide', 'Run bridges and swaps for a fee', 'nodes'],
-      ['#/rewards', 'Rewards', 'Your airdrop and points', 'rewards'],
+      ['#/earn/stake', 'Stake TAC', 'A share of every fee on the network', 'chain'],
+      ['#/earn/farm', 'Add liquidity', 'Put ETH in a pool, earn TAC', 'farm'],
+      ['#/earn/provide', 'Run a provider', 'Pay out fast bridges and swaps for a fee', 'nodes'],
+      ['#/earn/rewards', 'Claim rewards', 'The airdrop and daily points', 'rewards'],
     ] },
-    { key: 'borrow', label: 'Borrow', href: '#/borrow', art: 'borrow', items: null },
-    { key: 'tac', label: 'TAC', href: '#/tac', art: 'tac', items: null },
+    { key: 'borrow', label: 'Borrow', href: '#/borrow', art: 'borrow', items: [
+      ['#/borrow/btc', 'Against BTC', 'Lock BTC at your own address, borrow private dollars', 'lock'],
+      ['#/borrow/tac', 'Against TAC', 'Borrow TACD or TACE, no interest', 'borrow'],
+    ] },
+    { key: 'tac', label: 'TAC', href: '#/tac', art: 'tac', items: [
+      ['#/tac/buy', 'Buy and sell', 'Every venue, best price first', 'tac'],
+      ['#/tac/bridge', 'Bridge TAC', 'Bitcoin and Ethereum, fast or standard', 'bridge'],
+      ['#/tac/shield', 'Shield TAC', 'Onto the Tacit chain, or back out', 'lock'],
+      ['#/tac/vote', 'Vote', 'Proposals, delegation, new votes', 'govern'],
+    ] },
     { key: 'more', label: 'More', href: null, art: 'more', groups: [
-      ['Use', [['#/vote', 'Vote', 'Proposals for TAC holders', 'govern'], ['#/etch', 'Etch', 'Make a token', 'etch'], ['#/addresses', 'Addresses', 'Zero addresses and FACE', 'shop'], ['#/build', 'Build', 'Prove, tasks, ceremony, crowd', 'prove']]],
+      ['Use', [['#/etch', 'Etch', 'Make a token', 'etch'], ['#/addresses', 'Addresses', 'Zero addresses and FACE', 'shop'], ['#/build', 'Build', 'Prove, tasks, ceremony, crowd', 'prove']]],
       ['Learn', [['#/assets', 'Assets', 'Every Tacit asset', 'assets'], ['docs/', 'Docs', 'How Tacit works', 'paper'], ['brand/', 'Brand', 'Logo, colours, type', 'tac'], ['https://github.com/src-company/tacit', 'Source', 'Open source, MIT', 'build']]],
     ] },
   ];
-  /* the live app's addresses, sent to their new place */
+  /* the live app's addresses, and this app's earlier ones, sent to their new place */
   const ALIAS = {
     'defi': '#/trade/swap', 'defi/swap': '#/trade/swap', 'defi/farm': '#/earn/farm', 'defi/stake': '#/earn/stake',
-    'tac/price': '#/tac', 'tac/shield': '#/trade/shield?a=tac', 'tac/stake': '#/earn/stake', 'tac/bridge': '#/trade/bridge?a=tac',
-    'tac/fast': '#/trade/bridge?a=tac&speed=fast', 'tac/notes': '#/trade/bridge?notes=1', 'tac/vote': '#/vote',
-    'payments': '#/pay/send', 'payments/send': '#/pay/send', 'payments/request': '#/pay/request', 'payments/links': '#/pay/link',
+    'tac/price': '#/tac', 'tac/stake': '#/earn/stake', 'tac/fast': '#/tac/bridge?speed=fast', 'tac/notes': '#/trade/bridge?notes=1',
+    'pay': '#/portfolio/send', 'pay/send': '#/portfolio/send', 'pay/request': '#/portfolio/request', 'pay/link': '#/portfolio/link',
+    'payments': '#/portfolio/send', 'payments/send': '#/portfolio/send', 'payments/request': '#/portfolio/request', 'payments/links': '#/portfolio/link',
     'chains': '#/trade/bridge', 'chains/overview': '#/trade/bridge', 'chains/bridge': '#/trade/bridge', 'chains/btc': '#/trade/swap?from=btc&to=eth',
-    'chains/notes': '#/trade/bridge?notes=1', 'chains/fast': '#/trade/bridge?a=tac&speed=fast', 'chains/providers': '#/earn/provide',
-    'chain': '#/trade/shield?a=tac', 'pool': '#/pay/send', 'govern': '#/vote', 'shop': '#/addresses/shop', 'face': '#/addresses/face',
+    'chains/notes': '#/trade/bridge?notes=1', 'chains/fast': '#/tac/bridge?speed=fast', 'chains/providers': '#/earn/provide',
+    'chain': '#/tac/shield', 'pool': '#/portfolio/send', 'govern': '#/tac/vote', 'vote': '#/tac/vote', 'vote/open': '#/tac/vote', 'vote/new': '#/tac/propose', 'vote/delegate': '#/tac/delegate',
+    'rewards': '#/earn/rewards', 'shop': '#/addresses/shop', 'face': '#/addresses/face',
     'prove': '#/build/prove', 'tasks': '#/build/tasks', 'praxis': '#/build/ceremony', 'crowd': '#/build/crowd', 'quantum': '#/portfolio?quantum=1', 'menu': '#/trade',
   };
 
@@ -117,6 +127,41 @@
 
   /* ---------------- events ---------------- */
   const emit = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
+
+  /* ---------------- prices: public market prices, read once, for the ≈ $ lines and the loan maths ---------------- */
+  /* tacit.finance prices with its own oracles; here they come from CoinGecko (BTC, ETH, wstETH) and DexScreener (TAC). */
+  const TAC_ERC20 = '0xA1313eb9f3A445606D9583bcAc3ebeB56a858279';
+  const PRICE_OF = { tac: 'tac', eth: 'eth', teth: 'eth', tace: 'eth', btc: 'btc', cbtc: 'btc', cusd: 'usd', tacd: 'usd', usdc: 'usd', usdt: 'usd', wsteth: 'wsteth' };
+  let PX = null, pxWait = null;
+  const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  function prices() {
+    if (pxWait) return pxWait;
+    pxWait = Promise.all([
+      getJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,wrapped-steth&vs_currencies=usd'),
+      getJson('https://api.dexscreener.com/latest/dex/tokens/' + TAC_ERC20),
+    ]).then(([cg, ds]) => {
+      const p = { usd: 1 };
+      if (cg) { p.btc = cg.bitcoin?.usd; p.eth = cg.ethereum?.usd; p.wsteth = cg['wrapped-steth']?.usd; }
+      const pairs = (ds?.pairs || []).filter((x) => x.baseToken?.address?.toLowerCase() === TAC_ERC20.toLowerCase() && +x.priceUsd > 0)
+        .sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
+      if (pairs[0]) { p.tac = +pairs[0].priceUsd; p.tacPair = pairs[0]; p.tacPairs = pairs; }
+      PX = p;
+      $$('.fld').forEach(usdLine);
+      emit('tacit:prices', p);
+      return p;
+    });
+    return pxWait;
+  }
+  const usdOf = (id) => (PX ? PX[PRICE_OF[id] || id] : undefined);
+  const fmtUsd = (v) => (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v > 0 ? v.toPrecision(2) : '0');
+  const fmtNum = (v, d = 4) => (!isFinite(v) || v <= 0 ? '0' : v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? (+v.toFixed(2)).toLocaleString('en-US') : String(+v.toPrecision(d)));
+  function usdLine(f) {
+    const u = $('.fld-usd', f);
+    if (!u) return;
+    const a = $('[data-asset]', f)?.dataset.asset, i = $('.fld-amt', f);
+    const v = parseFloat(i ? (i.value ?? i.textContent) : '') || 0, p = usdOf(a);
+    u.textContent = p ? '≈ $' + fmtUsd(v * p) : v ? '' : '≈ $0';
+  }
 
   /* ---------------- session (a preview account, nothing is connected) ---------------- */
   const session = { in: false, how: '', id: '' };
@@ -245,18 +290,62 @@
   }
 
   /* ---------------- tickets: behaviour from markup ---------------- */
+  const SRC_ICON = {
+    wallet: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.2h9.6a1.4 1.4 0 0 1 1.4 1.4v6.6a1.4 1.4 0 0 1-1.4 1.4H3.9a1.4 1.4 0 0 1-1.4-1.4V3.6a1.4 1.4 0 0 1 1.4-1.4h7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="9" r=".95" fill="currentColor"/></svg>',
+    private: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  };
+  const srcIcon = (where) => (/private|pool|tacit chain|vault|farm/i.test(where || '') ? SRC_ICON.private : SRC_ICON.wallet);
   function assetBtn(btn, id) {
     const a = ASSETS[id] || ASSETS.tac;
     btn.dataset.asset = id;
-    btn.innerHTML = `${icon(id, 24)}<span class="ab-t"><b>${esc(a.sym)}</b>${btn.dataset.chain ? `<small>${esc(btn.dataset.chain)}</small>` : ''}</span>`;
+    btn.innerHTML = `${icon(id, 32)}<span class="ab-t"><b>${esc(a.sym)}</b>${btn.dataset.chain ? `<small>${esc(btn.dataset.chain)}</small>` : ''}</span>`;
+    const f = btn.closest('.fld');
+    if (!f) return;
+    const s = $('.src[data-auto]', f);
+    if (s) s.innerHTML = btn.dataset.chain ? srcIcon(btn.dataset.chain) + `<span>${esc(btn.dataset.chain)}</span>` : '';
+    usdLine(f);
+    if (f.hasAttribute('data-stamp')) requestAnimationFrame(() => stamp(f));
   }
+  /* the mark of what a field holds, struck across it in glyphs, as on tacit.finance's "To" side */
+  function stamp(f) {
+    if (!window.TacitAscii) return;
+    const id = $('[data-asset]', f)?.dataset.asset, a = ASSETS[id];
+    const W = f.offsetWidth, H = f.offsetHeight;
+    if (!a || !W || !H) return;
+    let cv = $('.fld-stamp', f);
+    if (!cv) { cv = document.createElement('canvas'); cv.className = 'fld-stamp'; cv.setAttribute('aria-hidden', 'true'); f.prepend(cv); }
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const img = new Image();
+    img.onload = () => {
+      if ($('[data-asset]', f)?.dataset.asset !== id) return;
+      const src = document.createElement('canvas'); src.width = W; src.height = H;
+      const x = src.getContext('2d'), s = Math.min(H * 1.2, 210);
+      x.drawImage(img, W * 0.56 - s / 2, (H - s) / 2, s, s);
+      const css = getComputedStyle(f);
+      TacitAscii.post(src, cv, { W, H, dpr, size: 7, base: css.getPropertyValue('--ink-2').trim() || '#9A9BA1', ink: css.getPropertyValue('--ink').trim() || '#E4E4E1', sig: css.getPropertyValue('--signal').trim() || '#F7931A' });
+    };
+    img.src = a.icon;
+  }
+  /* the main button waits for an amount: grey "Enter an amount" until the box's first amount is above 0 */
+  function goState(go) {
+    const scope = go.closest('[data-view]') || go.closest('.box');
+    if (!scope) return;
+    const shown = (el) => { for (let n = el; n && n !== scope; n = n.parentElement) if (n.hidden) return false; return true; };
+    const amt = $$('input.fld-amt:not([readonly])', scope).filter(shown).find((i) => i.placeholder === '0');
+    const idle = !!amt && !(parseFloat(amt.value) > 0);
+    go.classList.toggle('idle', idle);
+    go.textContent = idle ? (go.dataset.idle || 'Enter an amount') : session.in ? (go.dataset.in || go.textContent) : (go.dataset.out || 'Sign in');
+  }
+  const refreshGo = () => $$('.go').forEach(goState);
   function syncTickets() {
     $$('.tix-go, .go').forEach((b) => {
       const out = b.dataset.out || 'Sign in', inn = b.dataset.in || b.textContent;
       if (!b.dataset.in) b.dataset.in = inn;
       b.textContent = session.in ? b.dataset.in : out;
+      if (b.classList.contains('go')) goState(b);
     });
-    $$('.fld-bal').forEach((el) => { el.textContent = session.in ? `Balance 0` : 'Sign in to see your balance'; });
+    $$('.fld-bal').forEach((el) => { el.textContent = session.in ? 'Balance 0' : ''; });
     $$('[data-when="in"]').forEach((el) => (el.hidden = !session.in));
     $$('[data-when="out"]').forEach((el) => (el.hidden = session.in));
   }
@@ -268,8 +357,13 @@
     $$('.fld', tix).filter(shown).forEach((f) => {
       const lab = $('.fld-l', f)?.textContent.trim();
       if (!lab) return;
-      const amt = $('.fld-amt', f), a = $('[data-asset]', f)?.dataset.asset, to = $('.fld-to', f), tx = $('.fld-txt', f);
-      if (amt && a) rows.push([lab, `<span class="num">${esc(amt.value || (/\d/.test(amt.placeholder) ? '0' : amt.placeholder))}</span> ${esc(ASSETS[a]?.sym || a)}`]);
+      const amt = $('.fld-amt', f), a = $('[data-asset]', f)?.dataset.asset, to = $('.fld-to', f), tx = $('.fld-txt', f), src = $('.src', f);
+      if (amt && a) {
+        const v = amt.value ?? amt.textContent;
+        rows.push([lab, `<span class="num">${esc(v || (/\d/.test(amt.placeholder || '') ? '0' : amt.placeholder || '0'))}</span> ${esc(ASSETS[a]?.sym || a)}`]);
+        if (src && src.dataset.title && src.textContent.trim()) rows.push([src.dataset.title, esc(src.textContent.trim())]);
+        if (to && shown(to)) rows.push(['To', `<span class="mono">${esc(to.value || 'not set')}</span>`]);
+      }
       else if (to) rows.push([lab, `<span class="mono">${esc(to.value || 'not set')}</span>`]);
       else if (tx && tx.value) rows.push([lab, /pin/i.test(lab) ? 'Set' : esc(tx.value)]);
     });
@@ -279,6 +373,7 @@
       const v = $('.rp .rp-v', dd)?.textContent || $('.seg [aria-pressed="true"]', dd)?.textContent || dd.textContent;
       rows.push([($('dt', r)?.textContent || '').trim(), esc(v.trim())]);
     });
+    $$('.tg', tix).filter(shown).forEach((g) => rows.push([$('b', g).textContent.trim(), $('input', g).checked ? 'On' : 'Off']));
     return rows;
   }
   document.addEventListener('click', (e) => {
@@ -304,6 +399,7 @@
       if (a && b) { const x = a.dataset.asset, y = b.dataset.asset, cx = a.dataset.chain, cy = b.dataset.chain; a.dataset.chain = cy || ''; b.dataset.chain = cx || ''; assetBtn(a, y); assetBtn(b, x); }
       if (ia && ib) { const v = ia.value; ia.value = ib.value; ib.value = v; }
       tix.dispatchEvent(new CustomEvent('tacit:flip', { bubbles: true }));
+      f.forEach(usdLine); refreshGo();
       return;
     }
     const sg = t.closest('.seg > button');
@@ -319,8 +415,19 @@
       if (inp) { inp.value = session.in && /%|max/i.test(ch.dataset.fill) ? '0' : ch.dataset.fill.replace(/[^\d.]/g, '') || inp.value; inp.dispatchEvent(new Event('input', { bubbles: true })); }
       return;
     }
+    const ad = t.closest('[data-addr]');
+    if (ad) {
+      const f = ad.closest('.fld'), w = f && $('.fld-to.well', f);
+      if (w) { w.hidden = !w.hidden; ad.setAttribute('aria-expanded', String(!w.hidden)); if (!w.hidden) w.focus(); f.dispatchEvent(new CustomEvent('tacit:addr', { bubbles: true, detail: { on: !w.hidden } })); }
+      return;
+    }
     const go = t.closest('.tix-go, .go');
     if (go) {
+      if (go.classList.contains('idle')) {
+        const scope = go.closest('[data-view]') || go.closest('.box');
+        $$('input.fld-amt:not([readonly])', scope).find((i) => i.offsetParent !== null)?.focus();
+        return;
+      }
       if (!session.in) return signIn();
       const tix = go.closest('[data-view]') || go.closest('.tix') || go.closest('.box');
       review({ title: go.dataset.reviewTitle || 'Review', what: go.dataset.what || '', rows: collect(tix), note: go.dataset.note || '', action: go.dataset.action || 'Sign and send' });
@@ -337,6 +444,10 @@
     if (!i) return;
     const v = i.value.replace(',', '.').replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1');
     if (v !== i.value) i.value = v;
+    const f = i.closest('.fld');
+    if (f) usdLine(f);
+    const scope = i.closest('[data-view]') || i.closest('.box');
+    if (scope) $$('.go', scope).forEach(goState);
   });
   document.addEventListener('click', (e) => {
     const row = e.target.closest('tr[data-href]');
@@ -381,7 +492,7 @@
     if (!c) return;
     btn.dataset.value = v;
     const lab = btn.querySelector('.rp-v') || btn;
-    lab.innerHTML = (c[3] ? icon(c[3], 20) : '') + `<span>${esc(c[1])}</span>`;
+    lab.innerHTML = (btn.classList.contains('src') ? (['wallet', 'bitcoin', 'other'].includes(v) ? SRC_ICON.wallet : SRC_ICON.private) : c[3] ? icon(c[3], 20) : '') + `<span>${esc(c[1])}</span>`;
     btn.dispatchEvent(new CustomEvent('tacit:choose', { bubbles: true, detail: { value: v, name: c[1] } }));
   }
 
@@ -453,7 +564,7 @@
     sheet.innerHTML = `<div class="ns-in">${MENU.map((m) => {
       const its = m.items || (m.groups ? m.groups.flatMap(([, l]) => l) : null);
       return `<div class="ns-sec"><a class="ns-h" href="${m.href || '#/assets'}">${esc(m.label)}</a>${its ? `<div class="ns-items">${its.map((i) => `<a href="${i[0]}">${esc(i[1])}</a>`).join('')}</div>` : ''}</div>`;
-    }).join('')}<div class="ns-sec"><a class="ns-h" href="#/portfolio">Portfolio</a></div></div>`;
+    }).join('')}</div>`;
     sheet.addEventListener('click', (e) => { if (e.target.closest('a')) closeSheet(); });
     menuBtn?.addEventListener('click', () => {
       const open = sheet.hidden;
@@ -484,7 +595,6 @@
       if (foot) foot.hidden = true;
       document.title = TITLE;
       $$('[data-sec]', links).forEach((a) => a.removeAttribute('aria-current'));
-      $('.nav-pf')?.removeAttribute('aria-current');
       if (was && !location.hash.slice(1)) scrollTo(0, 0);
       if (was) emit('tacit:show', { section: '*' });
       last = '';
@@ -502,24 +612,29 @@
     $$('.page', pages).forEach((p) => (p.hidden = p !== page));
     if (!page) return;
     const views = $$('[data-view]', page).filter((v) => v.closest('.page') === page && v.tagName !== 'A');
+    const nm = (v) => v.dataset.view.split(' ');
     if (views.length) {
-      const names = views.map((v) => v.dataset.view);
-      if (!view || !names.includes(view)) view = page.dataset.defaultView || names[0];
-      views.forEach((v) => (v.hidden = v.dataset.view !== view));
-      $$('a[data-view]', page).forEach((a) => (a.dataset.view === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+      const names = views.flatMap(nm), extra = (page.dataset.extraViews || '').split(' ').filter(Boolean);
+      if (!view || !(names.includes(view) || extra.includes(view))) view = page.dataset.defaultView || names[0];
+      const show = names.includes(view) ? view : page.dataset.defaultView || names[0];
+      views.forEach((v) => (v.hidden = !nm(v).includes(show)));
+      $$('a[data-view]', page).forEach((a) => (a.dataset.view === show ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     }
     const tab = view && $(`a[data-view="${CSS.escape(view)}"]`, page);
-    document.title = `${tab ? tab.textContent.trim() + ', ' : ''}${page.dataset.title || pk} | Tacit`;
-    const sec = pk === 'rewards' ? 'earn' : MENU.find((m) => m.key === pk) ? pk : (all.find((i) => i.href === '#/' + pk) ? 'more' : '');
+    document.title = `${tab ? (tab.dataset.label || (tab.querySelector('b') || tab).textContent.trim()) + ', ' : ''}${page.dataset.title || pk} | Tacit`;
+    const sec = MENU.find((m) => m.key === pk) ? pk : (all.find((i) => i.href === '#/' + pk) ? 'more' : '');
     $$('[data-sec]', links).forEach((a) => (a.dataset.sec === sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    pk === 'portfolio' ? $('.nav-pf')?.setAttribute('aria-current', 'page') : $('.nav-pf')?.removeAttribute('aria-current');
     const key = pk + '/' + (view || '');
     if (key !== last) {
       if (last.split('/')[0] !== pk) scrollTo(0, 0);
       const h = $('h1', page); if (h && last && last.split('/')[0] !== pk) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     }
     last = key;
-    requestAnimationFrame(() => $$('canvas[data-glyph]', page).forEach((c) => drawGlyph(c, c.dataset.glyph, true, +c.dataset.size || 0)));
+    requestAnimationFrame(() => {
+      $$('canvas[data-glyph]', page).forEach((c) => drawGlyph(c, c.dataset.glyph, true, +c.dataset.size || 0));
+      $$('.fld[data-stamp]', page).forEach(stamp);
+    });
+    prices();
     syncTickets();
     emit('tacit:view', { page: pk, view, parts: r.parts, q: r.q });
     emit('tacit:show', { section: '*' });
@@ -529,10 +644,22 @@
   document.addEventListener('tacit:theme', () => { const p = $('.page:not([hidden])', pages); if (p) $$('canvas[data-glyph]', p).forEach((c) => drawGlyph(c, c.dataset.glyph, true, +c.dataset.size || 0)); });
 
   /* ---------------- boot ---------------- */
-  window.Tacit = { assets: ASSETS, icon, session, signIn: () => signIn(), account, pick, review, toast, go: (h) => (location.hash = h), menu: MENU, logo: LOGO, esc, glyph: drawGlyph, setChoice, assetBtn, quantum, dialog };
+  window.Tacit = { assets: ASSETS, icon, session, signIn: () => signIn(), account, pick, review, toast, go: (h) => (location.hash = h), menu: MENU, logo: LOGO, esc, glyph: drawGlyph, setChoice, assetBtn, quantum, dialog, prices, usdOf, fmtUsd, fmtNum, refreshGo, usdLine };
+  function ground() {
+    const p = pages && $('.page:not([hidden])', pages);
+    if (!p) return [];
+    return [...$$('.box, .stage-links', p), $('.nav')].filter(Boolean).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.bottom > 0 && r.top < innerHeight);
+  }
   function boot() {
+    if (window.TacitAscii?.field) {
+      const cv = document.createElement('canvas');
+      cv.className = 'gx-field'; cv.setAttribute('aria-hidden', 'true');
+      document.body.prepend(cv);
+      TacitAscii.field(cv, ground);
+    }
     document.documentElement.classList.toggle('signed-in', session.in);
     $$('.ab[data-asset]').forEach((b) => assetBtn(b, b.dataset.asset));
+    $$('.rp[data-value]').forEach((b) => { if (!b.querySelector('.rp-v')?.children.length && b.classList.contains('src')) setChoice(b, b.dataset.value); });
     syncSign();
     route();
     if (parse()?.q.get('quantum') === '1') quantum();

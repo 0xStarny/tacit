@@ -9,7 +9,7 @@
 (() => {
   const RAMP = ' -~=+*x%#@';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FONT = (s) => `500 ${s}px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+  const FONT = (s) => `500 ${s}px "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
   const metrics = new Map();
   function measure(size) {
     if (metrics.has(size)) return metrics.get(size);
@@ -266,12 +266,120 @@
     document.documentElement.classList.add('ascii-ready');
   }
 
+  /* the field behind the app, as on tacit.finance: a quiet sheet of glyphs fixed to the window,
+     each one on a spring, pushed aside by the pointer and sent out in a ring by a press.
+     It keeps clear of whatever the page holds (ground() lists those boxes) and is off under 700 px.
+     Hatch strokes only, no dots, so it never reads as a dot grid. */
+  const FIELD = { w: 11, h: 18, size: 13, reach: 110, fps: 45, rest: 2 };
+  const LIGHT = '-+/\\|~=*';
+  const strokeOf = (dx, dy) => { const a = ((Math.atan2(dy, dx) * 180) / Math.PI + 180) % 180; return a < 22.5 || a >= 157.5 ? '-' : a < 67.5 ? '\\' : a < 112.5 ? '|' : '/'; };
+  const pick = (s) => s[(Math.random() * s.length) | 0];
+  function field(canvas, ground) {
+    const ctx = canvas.getContext('2d');
+    const ptr = { x: -9999, y: -9999, vx: 0, vy: 0, px: -9999, py: -9999, on: false }, rings = [];
+    let cells = [], raf = 0, last = 0, awake = 0, rgb = '228,228,225', rects = [], on = false;
+    const inkRgb = () => {
+      const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue('--ink').trim());
+      return m ? m.slice(1).map((h) => parseInt(h, 16)).join(',') : '228,228,225';
+    };
+    function place() {
+      rects = ground();
+      for (const c of cells) {
+        let d = 1e9;
+        for (const r of rects) {
+          const dx = Math.max(r.left - c.hx, 0, c.hx - r.right), dy = Math.max(r.top - c.hy, 0, c.hy - r.bottom);
+          d = Math.min(d, Math.hypot(dx, dy));
+        }
+        c.to = smooth(10, 110, d);
+        if (reduce) c.fade = c.to;
+      }
+    }
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = document.documentElement.clientWidth, h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr; canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+      rgb = inkRgb();
+      cells = [];
+      on = w >= 700;
+      if (on) for (let r = 0; r < Math.ceil(h / FIELD.h); r++) for (let c = 0; c < Math.ceil(w / FIELD.w); c++)
+        cells.push({ hx: c * FIELD.w + FIELD.w / 2, hy: r * FIELD.h + FIELD.h / 2, ox: 0, oy: 0, vx: 0, vy: 0, ch: pick(LIGHT), fade: 0, to: 0 });
+      place();
+      for (const c of cells) c.fade = c.to;
+      draw();
+    }
+    function physics() {
+      if (ptr.px > -9000) { ptr.vx = ptr.vx * 0.5 + (ptr.x - ptr.px) * 0.5; ptr.vy = ptr.vy * 0.5 + (ptr.y - ptr.py) * 0.5; }
+      ptr.px = ptr.x; ptr.py = ptr.y;
+      for (const g of rings) { g.r += 14; g.life -= 1; }
+      for (let i = rings.length - 1; i >= 0; i--) if (rings[i].life <= 0) rings.splice(i, 1);
+      const R = FIELD.reach, R2 = R * R;
+      let moving = rings.length > 0;
+      for (const c of cells) {
+        if (c.fade !== c.to) { c.fade += (c.to - c.fade) * 0.22; if (Math.abs(c.to - c.fade) < 0.01) c.fade = c.to; else moving = true; }
+        if (c.fade <= 0 && !c.ox && !c.oy) continue;
+        const x = c.hx + c.ox, y = c.hy + c.oy;
+        if (ptr.on) {
+          const dx = x - ptr.x, dy = y - ptr.y, d2 = dx * dx + dy * dy;
+          if (d2 < R2 && d2 > 0.01) { const d = Math.sqrt(d2), f = (1 - d / R) ** 2; c.vx += (dx / d) * f * 3.2 + ptr.vx * f * 0.12; c.vy += (dy / d) * f * 3.2 + ptr.vy * f * 0.12; }
+        }
+        for (const g of rings) {
+          const dx = x - g.x, dy = y - g.y, d = Math.hypot(dx, dy) || 1, band = Math.abs(d - g.r);
+          if (band < 26) { const f = (1 - band / 26) * (g.life / 40) * 4; c.vx += (dx / d) * f; c.vy += (dy / d) * f; }
+        }
+        c.vx = (c.vx - c.ox * 0.07) * 0.84; c.vy = (c.vy - c.oy * 0.07) * 0.84;
+        c.ox += c.vx; c.oy += c.vy;
+        if (Math.abs(c.vx) + Math.abs(c.vy) + Math.abs(c.ox) + Math.abs(c.oy) > 0.05) moving = true;
+        else c.ox = c.oy = c.vx = c.vy = 0;
+      }
+      return moving;
+    }
+    function draw() {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
+      if (!on) return;
+      ctx.font = FONT(FIELD.size).replace('500 ', '400 ');
+      for (const c of cells) {
+        if (c.fade < 0.02) continue;
+        const off = Math.hypot(c.ox, c.oy), speed = Math.hypot(c.vx, c.vy);
+        const ch = speed > 0.9 ? strokeOf(c.vx, c.vy) : off > 3 ? strokeOf(c.ox, c.oy) : c.ch;
+        ctx.fillStyle = `rgba(${rgb},${Math.min(0.5, 0.06 + off * 0.006 + speed * 0.02) * c.fade})`;
+        ctx.fillText(ch, c.hx + c.ox, c.hy + c.oy);
+      }
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      if (!on || !canvas.getClientRects().length) return;
+      const resting = now > awake;
+      if (now - last < 1000 / (resting ? FIELD.rest : FIELD.fps) - 2) return;
+      last = now;
+      if (physics()) awake = now + 600;
+      for (let i = 0; i < cells.length * (resting ? 0.04 : 0.01); i++) { const c = cells[(Math.random() * cells.length) | 0]; if (c && Math.abs(c.ox) + Math.abs(c.oy) < 1) c.ch = pick(LIGHT); }
+      draw();
+    }
+    const wake = () => { awake = performance.now() + 600; };
+    let pend = 0;
+    const again = () => { cancelAnimationFrame(pend); pend = requestAnimationFrame(() => { place(); wake(); if (reduce) draw(); }); };
+    resize();
+    addEventListener('resize', resize);
+    addEventListener('scroll', again, { passive: true });
+    new ResizeObserver(again).observe(document.body);
+    document.addEventListener('tacit:view', again);
+    document.addEventListener('tacit:theme', () => { rgb = inkRgb(); draw(); });
+    if (!reduce) {
+      addEventListener('pointermove', (e) => { if (ptr.px < -9000) { ptr.px = e.clientX; ptr.py = e.clientY; } ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; wake(); }, { passive: true });
+      addEventListener('pointerdown', (e) => { rings.push({ x: e.clientX, y: e.clientY, r: 0, life: 40 }); wake(); }, { passive: true });
+      document.addEventListener('pointerleave', () => { ptr.on = false; ptr.vx = ptr.vy = 0; });
+      document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(tick); });
+      raf = requestAnimationFrame(tick);
+    }
+    return { again };
+  }
+
   function boot() {
     metrics.clear();
     tile();
     document.querySelectorAll('[data-ascii]').forEach((el) => { if (!el._ascii) el._ascii = Host(el); });
   }
-  window.TacitAscii = { post, measure, boot };
+  window.TacitAscii = { post, measure, boot, field };
   const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready.then(boot) : boot());
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
